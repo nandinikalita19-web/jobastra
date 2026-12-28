@@ -23,3 +23,5 @@ Sarkari naukri, result ke official link aur sarkari yojana ek jagah.
 3. App ke liye `android/build.sh`. App ki key is project mein nahi hai aur kabhi nahi daalni hai.
 
 JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.
+
+- `data/news.txt`: swipe wali naukri ki khabar. Har line ek khabar hai, `~` se alag. Paanchwi jagah ki tareekh ke baad khabar khud hat jaati hai.

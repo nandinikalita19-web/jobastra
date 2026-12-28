@@ -74,6 +74,18 @@ json.dump(Q,open('../docs/quiz.json','w'),ensure_ascii=False)
 print('quiz',{q['k']:len(q['q']) for q in Q})
 if os.path.exists('extra.json'):
     have={j['id'] for j in jobs};jobs=[j for j in json.load(open('extra.json')) if j['id'] not in have]+jobs
+N=[]
+for p in R('news.txt','~'):
+    if p[0][0]=='#':continue
+    assert len(p)==15 and (p[1]=='IN' or p[1] in D) and p[2] in('elaan','notice','form','exam','cal'),p[0]
+    n=dict(id='n-'+p[0],s=p[1],k=p[2],d=p[3],h=p[4],v=int(p[5]),t=p[7:9],b=p[9:11],w=p[11:13])
+    if p[6]:n['j']=next((j['id'] for j in jobs if j['t']==p[6] and j['s'] in(p[1],'IN')),None);assert n['j'],p[6]
+    n['r']=[x.split('|') for x in p[13].split(';') if x];n['u']=p[14].split('|')
+    assert n['u'][1:] or n['r'],p[0];assert all(x[1].startswith('https://') for x in n['r']+([n['u']] if n['u'][1:] else [])),p[0]
+    N.append(n)
+assert len({n['id'] for n in N})==len(N)
+json.dump(dict(news=N),open('../docs/news.json','w'),ensure_ascii=False)
+print('news',len(N),len({n['s'] for n in N}))
 json.dump(dict(checked='2026-12-28',jobs=jobs),open('../docs/jobs.json','w'),ensure_ascii=False)
 json.dump(dict(schemes=S,links=L),open('../docs/schemes.json','w'),ensure_ascii=False)
 json.dump(P,open('../docs/places.json','w'),ensure_ascii=False)
