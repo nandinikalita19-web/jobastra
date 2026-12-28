@@ -2,6 +2,8 @@
 
 Sarkari naukri, result ke official link aur sarkari yojana ek jagah.
 
+© 2026 Nandini Kalita (GitHub: nandinikalita19). Sab haq surakshit. Yeh JobAstra ka asli, copyright wala kaam hai — code, text, data aur design. Project public hai lekin iska matlab yeh nahi ki koi bhi copy kar sakta hai. Bina likhit anumati ke copy, republish, re-brand ya bechna mana hai. Nakli copy apne aap pehchani jaati hai. Dekhein: [`LICENSE`](LICENSE).
+
 - **Website:** `docs/` (page `web/index.html` se banta hai)
 - **Android app:** `android/`
 - **Naukri, yojana aur link ka data:** `data/`

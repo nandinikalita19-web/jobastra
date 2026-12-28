@@ -1,3 +1,4 @@
+# (c) 2026 Nandini Kalita - JobAstra. All rights reserved. See the LICENSE file.
 """Writes one plain page for every job and every news item, one for every state, list pages, sitemap.xml and 404.html into docs/.
 Runs on GitHub twice a day, so a job whose last date has passed shows as closed. Needs only Python."""
 import os, json, re, html, shutil, pathlib, datetime, urllib.parse
@@ -125,6 +126,7 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
 <p class="nt">{e(warn or T('warn'))}</p>
 {'<div><p class="soft">Follow JobAstra here too</p><div class="ch" style="margin-top:6px">' + ''.join(f'<a href="{e(ND["ch"][k])}" target="_blank" rel="noopener">{v}</a>' for k, v in CHN) + '</div></div>' if CHN else ''}
 <p class="soft">JobAstra is not a government site. Always confirm on the official site before you fill a form. Jobs checked on {dm(CHECK)}. <a href="{up}about/">About and sources</a>, <a href="{up}privacy/">privacy policy</a>.</p>
+<p class="soft">&copy; 2026 JobAstra &middot; Nandini Kalita. All rights reserved.</p>
 </main>
 </body>
 </html>

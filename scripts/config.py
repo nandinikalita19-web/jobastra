@@ -1,3 +1,4 @@
+# (c) 2026 Nandini Kalita - JobAstra. All rights reserved. See the LICENSE file.
 """Website ka address. Naya domain lene par sirf yahan badlein (aur web/index.html ki SITE)."""
 import re
 SITE = 'https://nandinikalita19-web.github.io/jobastra/'

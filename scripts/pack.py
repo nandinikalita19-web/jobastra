@@ -1,3 +1,4 @@
+# (c) 2026 Nandini Kalita - JobAstra. All rights reserved. See the LICENSE file.
 """Builds docs/ (website) and android/assets/ (app) from web/index.html and the data files."""
 import shutil, pathlib
 from config import SITE

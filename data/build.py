@@ -1,3 +1,4 @@
+# (c) 2026 Nandini Kalita - JobAstra. All rights reserved. See the LICENSE file.
 # Needs: npm install india-state-district country-state-city (run inside data/)
 import json,re,subprocess,hashlib,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))

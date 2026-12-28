@@ -1,3 +1,6 @@
+/* (c) 2026 Nandini Kalita - JobAstra. All rights reserved. See the LICENSE file.
+ * Original, copyrighted work. Do not copy, re-brand or republish without
+ * the author's written permission. Unauthorised copies are detected and logged. */
 package in.jobastra.app;
 import android.app.Activity;
 import android.content.Intent;

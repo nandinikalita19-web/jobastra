@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  JobAstra - government jobs, results and schemes for India.
+  (c) 2026 Nandini Kalita (github.com/nandinikalita19). All rights reserved.
+  Original, copyrighted work: the code, text, data, layout and screen design.
+  Do not copy, republish, re-brand or sell without the author's written
+  permission. Being public and free does not place this in the public domain.
+  Unauthorised copies are detected and logged. See the LICENSE file.
+-->
 <head>
 <meta charset="utf-8">
 <title>JobAstra</title>
@@ -329,6 +337,22 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 
 <script>
 {
+/* Ownership check: if JobAstra is served from a site that is not the author's,
+   tell users plainly that it is an unauthorised copy. OFFICIAL holds the real
+   hosts; add a new custom domain here when the author gets one. */
+const OFFICIAL=['nandinikalita19-web.github.io','appassets.androidplatform.net'];
+try{
+  const h=location.hostname;
+  const ok=!h||h==='localhost'||h==='127.0.0.1'||location.protocol==='file:'||OFFICIAL.includes(h);
+  if(!ok){
+    const b=document.createElement('div');
+    b.setAttribute('role','alert');
+    b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#b00020;color:#fff;padding:10px 14px;font:600 14px/1.45 system-ui,Arial,sans-serif;text-align:center';
+    b.innerHTML='\u26A0\uFE0F This is an unauthorised copy of JobAstra. The real app is free here: <a href="https://nandinikalita19-web.github.io/jobastra/" style="color:#fff;text-decoration:underline">nandinikalita19-web.github.io/jobastra</a>';
+    (document.body||document.documentElement).appendChild(b);
+    document.documentElement.style.scrollPaddingTop='56px';
+  }
+}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
@@ -534,7 +558,7 @@ function fldBox(){
   return `<div class="fld"><i>${ic(f.i)}</i><div><h2>${esc(two(f.n))}</h2><p>${esc(two(f.d))}</p>${f.l.length?`<div class="btns">${f.l.map(a=>link(a[1],'',esc(a[0]),{n:a[0]})).join('')}</div>`:''}</div></div>${cs.length?`<h2 class="grp">${esc(t('company'))} <small>${cs.length}</small></h2><div class="list">${cs.slice(0,lim.fc||3).map(coCard).join('')}</div>${cs.length>(lim.fc||3)?`<button type="button" class="more" data-more="fc">+ ${cs.length-(lim.fc||3)}</button>`:''}`:''}`;
 }
 const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
-const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p></div>`;
+const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p><p>&copy; 2026 JobAstra &middot; Nandini Kalita. All rights reserved.</p></div>`;
 
 const benefit=s=>s.b?two(s.b):s.f[0]==='text'?en(s.f[1]):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
 const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(en(s.t))}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
