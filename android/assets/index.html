@@ -96,6 +96,16 @@ header{background:var(--bar);color:var(--on-bar)}
 .sv[aria-pressed=true]{color:var(--gold)}.sv[aria-pressed=true] svg{fill:currentColor}
 .more{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:12px;background:var(--card);color:var(--blue);font-weight:600}
 .note{background:var(--goldbg);border-radius:12px;padding:12px 14px;margin-top:12px;margin-bottom:12px;font-size:15.5px}
+.on.me{margin:0 0 10px}.on.me button{white-space:normal;text-align:start}
+.fld{background:var(--card);border-radius:14px;padding:14px;margin-top:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.fld>i,.fg i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--blue)}
+.fld h2{font-size:19px;font-weight:600;line-height:1.2}.fld p{margin:4px 0 8px;color:var(--soft)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+
+.fg button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:center;text-align:start;background:var(--bg);border-radius:14px;padding:9px;min-height:64px;line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+.fg small{display:block;color:var(--soft);font-size:14.5px;font-weight:400;margin-top:2px}.fg [aria-pressed=true]{background:var(--tint)}.fg i{background:var(--card);width:38px;height:42px}
+.es{display:flex;align-items:center;gap:9px;background:var(--bg);border-radius:12px;padding:0 13px;min-height:48px;color:var(--soft)}.es input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;outline:0}.es:focus-within{box-shadow:0 0 0 2px var(--blue)}
+#el{display:grid;gap:14px}#el .f h3{margin-bottom:8px}
 .tg{display:flex;flex-wrap:wrap}
 .fit{margin:6px 7px 0 0;background:var(--okbg);color:var(--ok);border-radius:7px;padding:1px 8px;font-size:14px;font-weight:600}
 .fit.ct{background:var(--tint);color:var(--ink)}
@@ -267,6 +277,24 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
   <symbol id="psu" viewBox="0 0 24 24"><path d="M4 20V10l5 3.500V10l5 3.500V5h5.500v15Z"/></symbol>
   <symbol id="court" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5ZM19 7l-2.500 6h5Z"/></symbol>
   <symbol id="research" viewBox="0 0 24 24"><path d="M9.500 3.500h5M10.500 3.500V10L5 19a1 1 0 0 0 .9 1.500h12.200A1 1 0 0 0 19 19l-5.500-9V3.500M8 15h8"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M3 9.500 12 5l9 4.500-9 4.500ZM7 11.800V16c0 1.200 2.500 2.500 5 2.500s5-1.300 5-2.500v-4.200M21 9.500V15"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M10.500 13.500 4 11l1.500-1.500 7 .500L17 5.500c1-1 2.500-1.500 3-1s0 2-1 3L14.500 12l.500 7-1.500 1.500-2.500-6.500-3 3v2.500L6.500 21 5 18.500 3 17.500 4.500 16H7Z"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M3 6.500h11V16H3ZM14 10h4l3 3.200V16h-7Z"/><circle cx="7.500" cy="17.500" r="1.900"/><circle cx="17" cy="17.500" r="1.900"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3.500c3.500 4 6 7 6 10.500a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-10.500ZM9 14.500a3 3 0 0 0 2.500 2.800"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 14.500-12 13.500M5 20c1-4.500 4-8 8.500-10"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><circle cx="6" cy="11" r="1.900"/><circle cx="10" cy="6.500" r="1.900"/><circle cx="14.500" cy="6.500" r="1.900"/><circle cx="18.300" cy="11" r="1.900"/><path d="M12.200 11.500c2.300 0 4.800 2.900 4.800 5.200 0 1.700-1.300 2.500-2.600 2.500-.900 0-1.300-.400-2.200-.400s-1.300.400-2.200.400c-1.300 0-2.600-.800-2.600-2.500 0-2.300 2.500-5.200 4.800-5.200Z"/></symbol>
+  <symbol id="tree" viewBox="0 0 24 24"><path d="M12 3.500 6.500 11H9l-4 5.500h14L15 11h2.500ZM12 16.500V21"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><path d="M4 5h16v10.500H4ZM12 15.500V20M8 20h8"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3.500h8.500L19 8v12.500H6ZM14 3.500V8.500h5M9 12.500h7M9 16h7"/></symbol>
+  <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2.300"/><path d="M12 14.300v6.200M9.800 11.200 4 9.500M14.200 11.200 20 9.500"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500Z"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3.500c.500 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2.200-4.500.300 1.500 1 2.300 1.800 2.500C10 9 10.500 6 12 3.500Z"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v3M12 17.500v3M3.500 12h3M17.500 12h3M6 6l2.100 2.100M15.900 15.900 18 18M18 6l-2.100 2.100M8.100 15.900 6 18"/></symbol>
+  <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.500 9.500 5 19l1.500 1.500 9.500-9.500a4.500 4.500 0 0 0 5-6L18 8l-2.500-.500L15 5l3-3a4.500 4.500 0 0 0-3.500 7.500Z"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5ZM17 10.500h1.500a2.200 2.200 0 0 1 0 4.500H17M8.500 3.500v2.500M12.500 3.500v2.500"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M3 5h2.500l2 10h10l2-7.500H6.200"/><circle cx="9" cy="19" r="1.500"/><circle cx="16.500" cy="19" r="1.500"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 4.500h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3ZM5 16.500a3 3 0 0 1 3-3h11"/></symbol>
   <symbol id="panch" viewBox="0 0 24 24"><path d="M3.500 11.500 12 5l8.500 6.500M6 10v10h12V10M10 20v-5.500h4V20"/></symbol>
   <symbol id="angan" viewBox="0 0 24 24"><circle cx="8.500" cy="6.500" r="3"/><circle cx="16.800" cy="10.500" r="2.200"/><path d="M3.500 20v-3a5 5 0 0 1 9.500-2v5M13.500 20v-1.500a3.300 3.300 0 0 1 6.600 0V20"/></symbol>
   <symbol id="company" viewBox="0 0 24 24"><path d="M5 20.500V4h9v16.500M14 9.500h5v11M3 20.500h18M8 8h3M8 12h3M8 16h3"/></symbol>
@@ -281,6 +309,8 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 <div class="searchbar"><div class="wrap"><label><svg aria-hidden="true"><use href="#search"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"></label></div></div>
 <main class="wrap" id="view"></main>
 <nav><div id="tabs"></div></nav>
+<dialog class="sheet" id="eduD"></dialog>
+<dialog class="sheet" id="fldD"></dialog>
 <dialog class="sheet" id="filterD"></dialog>
 <dialog class="sheet" id="placeD"></dialog>
 <dialog class="sheet" id="langD"></dialog>
@@ -310,10 +340,10 @@ const EXAMS=[
 const FONT={hi:'Anek+Devanagari',mr:'Anek+Devanagari',as:'Anek+Bangla',bn:'Anek+Bangla',gu:'Anek+Gujarati',pa:'Anek+Gurmukhi',or:'Anek+Odia',ta:'Anek+Tamil',te:'Anek+Telugu',kn:'Anek+Kannada',ml:'Anek+Malayalam',ur:'Noto+Naskh+Arabic'};
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ja_'+k,JSON.stringify(v))}catch{}}};
-const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],types:[],quals:[],modes:[],ver:false,only:false,week:false,ct:false,hp:false,sort:'rec',sk:'',lang:'en',lp:false};
-let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;if(!S.lp&&S.lang==='hl')S.lang='en';S.types=S.types.filter(k=>k in TYPES);
+const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],mine:true,fld:'',types:[],modes:[],ver:false,only:false,week:false,ct:false,hp:false,sort:'rec',sk:'',lang:'en',lp:false};
+let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;if(!S.lp&&S.lang==='hl')S.lang='en';S.types=S.types.filter(k=>k in TYPES);delete S.quals;
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],CO=[],TR={},PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
+let J=[],SC=[],LK=[],CO=[],TR={},PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null,DG={},FL={},ED=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -339,25 +369,48 @@ function sync(){ // the Android app keeps a copy for its notifications
 }
 window.jaNotify=ok=>{ntf.on=ok;store.set('ntf',ok);sync();draw()};
 
-const fits=j=>S.me.length>0&&j.q.some(q=>S.me.includes(q));
+/* Education. DG: code -> [level, name, stream, codes it also counts as, other words]. A job lists the degrees it names (g) and the levels open to every subject (any).
+   fitOf: 1 the degree is named, 2 open to every subject at the user's own level, 3 open at a lower level, 4 the subject is not known here, 0 not for this education. */
+const LV=['phd','pg','grad','dip','iti','12','10','8','5'];
+const up=(c,o=new Set())=>{if(!o.has(c)){o.add(c);(DG[c]?.[3]||[]).forEach(x=>up(x,o))}return o};
+let mc={k:null};
+const mine=()=>{const k=S.me.join();if(mc.k!==k||mc.d!==DG){const a=new Set(),top=new Set();S.me.forEach(c=>{const u=up(c);u.forEach(x=>a.add(x));top.add(LV.find(l=>u.has(l)))});mc={k,d:DG,a,top}}return mc};
+function fitOf(j){
+  if(!S.me.length)return 0;
+  const {a,top}=mine(),g=j.g||[],any=j.any||[];
+  if(g.some(c=>a.has(c)&&(DG[c][0]!=='12'||top.has('12'))))return 1;
+  const o=LV.find(l=>any.includes(l)&&a.has(l));
+  if(o)return top.has(o)||o==='pg'||o==='grad'?2:3;
+  if(g.some(c=>a.has(c)))return 3;
+  if(g.some(c=>{const u=up(c);return S.me.some(m=>u.has(m)&&DG[m][0]===DG[c][0])}))return 4;
+  if(!j.q.length)return 4;
+  return ['phd','pg','grad','dip','iti','12'].some(l=>j.q.includes(l)&&a.has(l)&&!g.some(c=>DG[c]?.[0]===l))?4:0;
+}
+const fits=j=>{const n=fitOf(j);return n===1||n===2};
+const dgN=c=>DG[c]?.[1]||c;
+const meN=()=>S.me.map(dgN).join(', ');
+const dnOf=j=>{if(!j.dn||!S.me.length)return'';const k=Object.keys(j.dn).find(c=>mine().a.has(c));return k?`${dgN(k)}: ${t('posts',{n:num(j.dn[k])})}`:''};
 const score=j=>{let s=Math.log10(j.n+2)*2;if(j.q.some(q=>['8','10','12'].includes(q)))s+=2;else if(j.q.includes('grad'))s+=1.6;else if(j.q.some(q=>q==='iti'||q==='dip'))s+=1;if(j.l&&days(j.l)<=10)s+=.8;if(j.v===1)s+=.6;if(/deputation|^Sirf unke liye/.test(j.x?.note||''))s-=2.5;if(j.k==='company')s+=1.2;if(fits(j))s+=3;return s};
 const SORTS={rec:(a,b)=>score(b)-score(a),last:(a,b)=>(a.l||'9')<(b.l||'9')?-1:1,neu:(a,b)=>((b.a||'')>(a.a||'')?1:-1),posts:(a,b)=>b.n-a.n};
-const hay=j=>`${j.t} ${j.o} ${j.d} ${j.c} ${sName(j.s)} ${j.q.map(q=>QUAL[q]).join(' ')} ${TYPES[j.k]}${j.ct?' contract temporary samvida asthayi':''}`.toLowerCase();
+const hay=j=>`${j.t} ${j.o} ${j.d} ${j.c} ${sName(j.s)} ${j.q.map(q=>QUAL[q]).join(' ')} ${TYPES[j.k]}${j.ct?' contract temporary samvida asthayi':''} ${(j.g||[]).map(c=>dgN(c)+' '+(DG[c]?.[4]||'')).join(' ')} ${(j.f||[]).map(k=>FL[k]?.n.join(' ')||'').join(' ')}`;
+const norm=s=>s.toLowerCase().replace(/[.&']/g,'');
 const money=j=>j.p?t('pm',{n:j.p.map(a=>'₹'+num(a)).join(' - ')}):'';
 /* Everything on screen follows the chosen place. z = only people of these states can apply; w = a central body in another state, open to all of India. */
 const mineS=c=>!S.st||far||c===S.st||c==='IN';
 const canApply=j=>!S.st||j.s===S.st||(j.s==='IN'?!j.z||j.z.includes(S.st):!!j.w);
+let noMe=false;
 function match(j){
   if(!alive(j))return false;
   if(!far&&!canApply(j))return false;
   if(S.only&&(j.s==='IN'||(S.st&&j.s!==S.st)))return false;
   if(S.types.length&&!S.types.includes(j.k))return false;
-  if(S.quals.length&&!j.q.some(q=>S.quals.includes(q)))return false;
+  if(S.fld&&!(j.f||[]).includes(S.fld))return false;
+  if(S.me.length&&S.mine&&!noMe&&!fitOf(j))return false;
   if(S.modes.length&&!S.modes.includes(j.m))return false;
   if(S.ver&&j.v!==1)return false;
   if(S.ct&&!j.ct||S.hp&&!j.hp)return false;
   if(S.week&&(!j.l||days(j.l)>7||isSoon(j)))return false;
-  if(S.q){const h=hay(j);if(!S.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w)))return false}
+  if(S.q){const h=norm(hay(j));if(!norm(S.q).split(/\s+/).filter(Boolean).every(w=>h.includes(w)))return false}
   return true;
 }
 const daysTxt=l=>{const n=days(l);return n<=0?t('today'):n===1?t('tom'):t('left',{n})};
@@ -369,13 +422,13 @@ function dateBox(j){
 const when=j=>j.a==='soon'?t('soon'):isSoon(j)?`${t('opens')}: ${dm(j.a)}`:j.l?daysTxt(j.l):t('see');
 const where=j=>j.c&&j.d&&j.c!==j.d?`${j.c}, ${sName(j.s)}`:j.d||j.c?`${j.d||j.c}${sName(j.s)===(j.d||j.c)?'':', '+sName(j.s)}`:sName(j.s);
 const saveBtn=id=>`<button type="button" class="sv" data-save="${id}" aria-pressed="${saved.includes(id)}" aria-label="${esc(t(saved.includes(id)?'unsave':'save'))}">${ic('save')}</button>`;
-const card=j=>`<article class="job"><a href="#${j.id}">${dateBox(j)}<div><h3>${esc(tt(j.t))}</h3><p class="org">${esc(tt(j.o))}</p><div class="m">${j.n?`<b>${esc(t('posts',{n:num(j.n)}))}</b>`:''}${j.sp?.[S.st]?`<b>${esc(sName(S.st))}: ${j.sp[S.st]}</b>`:''}<span>${esc(where(j))}</span>${j.q.length?`<span>${esc(j.q.slice(0,3).map(q=>QUAL[q]).join(', '))}</span>`:''}${j.p?`<b>${esc(money(j))}</b>`:''}<span class="d">${esc(when(j))}</span></div><p class="tr${j.v===1?' v':''}">${ic(j.v===1?'ok':'info')}${esc(t(j.v===1?'ver':'rep'))}</p>${j.ct||fits(j)?`<div class="tg">${fits(j)?`<span class="fit">${esc(t('fit'))}</span>`:''}${j.ct?`<span class="fit ct">${esc(t('ct'))}</span>`:''}</div>`:''}</div></a>${saveBtn(j.id)}</article>`;
+const card=j=>`<article class="job"><a href="#${j.id}">${dateBox(j)}<div><h3>${esc(tt(j.t))}</h3><p class="org">${esc(tt(j.o))}</p><div class="m">${j.n?`<b>${esc(t('posts',{n:num(j.n)}))}</b>`:''}${j.sp?.[S.st]?`<b>${esc(sName(S.st))}: ${j.sp[S.st]}</b>`:''}<span>${esc(where(j))}</span>${j.q.length?`<span>${esc(j.q.slice(0,3).map(q=>QUAL[q]).join(', '))}</span>`:''}${j.p?`<b>${esc(money(j))}</b>`:''}${dnOf(j)?`<b>${esc(dnOf(j))}</b>`:''}<span class="d">${esc(when(j))}</span></div><p class="tr${j.v===1?' v':''}">${ic(j.v===1?'ok':'info')}${esc(t(j.v===1?'ver':'rep'))}</p>${j.ct||(!S.mine&&fits(j))?`<div class="tg">${!S.mine&&fits(j)?`<span class="fit">${esc(t('fit'))}</span>`:''}${j.ct?`<span class="fit ct">${esc(t('ct'))}</span>`:''}</div>`:''}</div></a>${saveBtn(j.id)}</article>`;
 function group(key,title,list){
   if(!list.length)return'';
   const n=lim[key]||(key==='soon'||key==='out'?8:20);
   return `<h2 class="grp">${esc(title)} <small>${list.length}</small></h2><div class="list">${list.slice(0,n).map(card).join('')}</div>${list.length>n?`<button type="button" class="more" data-more="${key}">+ ${list.length-n}</button>`:''}`;
 }
-const nFilters=()=>S.types.length+S.quals.length+S.modes.length+(S.ver?1:0)+(S.only?1:0)+(S.week?1:0)+(S.ct?1:0)+(S.hp?1:0);
+const nFilters=()=>S.types.length+S.modes.length+(S.ver?1:0)+(S.only?1:0)+(S.week?1:0)+(S.ct?1:0)+(S.hp?1:0);
 
 /* Job news: cards to swipe on the first page, and a full page for each that swipes to the next. */
 const NTAG={elaan:['Bharti ka elaan','Announced'],notice:['Notice ka intezaar','Notice awaited'],form:['Form ki tareekh','Form dates'],exam:['Exam','Exam'],cal:['Calendar','Calendar'],new:['Naya notice','New notice'],post:['JobAstra ki suchna','From JobAstra']};
@@ -437,12 +490,24 @@ function viewJobs(){
   const all=J.filter(match),srt=SORTS[S.sort]||SORTS.rec;
   const open=all.filter(j=>!isSoon(j)).sort(srt),soon=all.filter(isSoon).sort(srt);
   const nf=nFilters();
-  let h=(NEWV?`<div class="note" style="display:grid;gap:9px"><span>${ci()?`A new version of the app (${esc(NEWV)}) is ready. Your saved jobs will stay.`:`App ka naya version (${esc(NEWV)}) aa gaya hai. Aapki saved naukri bani rahegi.`}</span><a class="bt p" href="${SITE}JobAstra.apk" target="_blank" rel="noopener">${ci()?'Download the new app':'Naya app download karein'} ${ic('next')}</a></div>`:'')+types+(S.types.length||S.quals.length||S.week||S.ct||S.hp?'':newsStrip()+(S.q?'':`<div class="duo">${['company','course'].map(k=>`<button type="button" data-type="${k}">${ic(TICON[k]||k)}<span>${esc(t(k))}<small>${coFind(k).length}</small></span></button>`).join('')}</div>`))+`<div class="chips scroll quick">${['ct','hp'].map(k=>`<button type="button" data-fl="${k}" aria-pressed="${S[k]}">${esc(t(k))}</button>`).join('')}<button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-qq="${q}" aria-pressed="${S.quals.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div><div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
+  let h=(NEWV?`<div class="note" style="display:grid;gap:9px"><span>${ci()?`A new version of the app (${esc(NEWV)}) is ready. Your saved jobs will stay.`:`App ka naya version (${esc(NEWV)}) aa gaya hai. Aapki saved naukri bani rahegi.`}</span><a class="bt p" href="${SITE}JobAstra.apk" target="_blank" rel="noopener">${ci()?'Download the new app':'Naya app download karein'} ${ic('next')}</a></div>`:'')+types+(S.types.length||S.week||S.ct||S.hp||S.fld?'':newsStrip()+(S.q?'':`<div class="duo"><button type="button" data-edu="home">${ic('cap')}<span>${esc(t('ed'))}<small>${esc(S.me.length?meN().replace(/ \([^)]*\)/g,''):'B.V.Sc, B.Com, ITI')}</small></span></button><button type="button" data-open="fld">${ic('grid')}<span>${esc(t('fl'))}<small>${ci()?'Airport, courier, water':'Airport, courier, paani'}</small></span></button>${['company','course'].map(k=>`<button type="button" data-type="${k}">${ic(TICON[k]||k)}<span>${esc(t(k))}<small>${coFind(k).length}</small></span></button>`).join('')}</div>`))+`<div class="chips scroll quick">${['ct','hp'].map(k=>`<button type="button" data-fl="${k}" aria-pressed="${S[k]}">${esc(t(k))}</button>`).join('')}<button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${S.me.length?'':['8','10','12','iti','dip','grad','pg'].map(q=>`<button type="button" data-lv="${q}">${esc(QUAL[q])}</button>`).join('')}</div>${S.me.length||S.fld?`<div class="on me">${S.me.length?`<button type="button" data-edu="home">${ic('cap')}${esc(meN())}</button><button type="button" data-nome aria-label="${esc(t('clear'))}: ${esc(meN())}">${ic('x')}</button>`:''}${S.fld&&FL[S.fld]?`<button type="button" data-fld="">${ic(FL[S.fld].i)}${esc(two(FL[S.fld].n))}${ic('x')}</button>`:''}</div>`:''}<div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
   const age=-days(CHECK);
   if(age>2)h+=`<p class="note">${ci()?`This list was checked on ${dm(CHECK)}. For jobs announced after that, use the official links in the ${t('links')} tab.`:`Yeh list ${dm(CHECK)} ko check hui thi. Uske baad aayi naukri ke liye ${t('links')} tab ke official link dekhein.`}</p>`;
   if(S.modes.length||S.ver||S.only)h+=`<div class="on">${S.modes.map(m=>`<button type="button" data-rm="modes:${m}">${esc(t(m))}${ic('x')}</button>`).join('')}${S.ver?`<button type="button" data-rm="ver">${esc(t('ver'))}${ic('x')}</button>`:''}${S.only?`<button type="button" data-rm="only">${esc(t('only'))}${ic('x')}</button>`:''}</div>`;
-  if(S.q&&!S.types.length&&!S.quals.length&&!S.week){const c=coFind('');if(c.length)h+=`<h2 class="grp">${esc(t('company'))}, course <small>${c.length}</small></h2><div class="list">${c.slice(0,lim.co||4).map(coCard).join('')}</div>${c.length>(lim.co||4)?`<button type="button" class="more" data-more="co">+ ${c.length-(lim.co||4)}</button>`:''}`}
-  if(!all.length)return h+(h.includes('class="co"')?'':`<p class="empty">${esc(t('none'))}</p>`)+farBtn();
+  if(S.fld)h+=fldBox();
+  if(S.q&&!S.types.length&&!S.week){const c=coFind('');if(c.length)h+=`<h2 class="grp">${esc(t('company'))}, course <small>${c.length}</small></h2><div class="list">${c.slice(0,lim.co||4).map(coCard).join('')}</div>${c.length>(lim.co||4)?`<button type="button" class="more" data-more="co">+ ${c.length-(lim.co||4)}</button>`:''}`}
+  const moreMe=S.me.length?`<button type="button" class="bt" data-mine style="width:100%;margin-top:12px">${ic(S.mine?'jobs':'cap')}${esc(t(S.mine?'edX':'edM'))}</button>`:'';
+  if(!all.length)return h+(h.includes('class="co"')?'':`<p class="empty">${esc(t('none'))}</p>`)+moreMe+farBtn();
+  if(S.me.length&&S.mine){
+    const near=j=>(S.di&&j.d===S.di?6:0)+(S.st&&j.s===S.st?3:0),by=a=>S.sort==='rec'?[...a].sort((x,y)=>near(y)+score(y)-near(x)-score(x)):a;
+    const G=[[],[],[],[],[]];open.forEach(j=>G[fitOf(j)].push(j));
+    const {a,top}=mine(),sp=S.me.filter(c=>DG[c]&&!['5','8','10','12','grad','pg','dip'].includes(c)),lvN=l=>(DG[l]?.[1]||l).replace(/ \(.*\)/,'');
+    if(sp.length)h+=G[1].length?group('m1',t('edA',{d:sp.map(dgN).join(', ')}),by(G[1])):`<p class="note" style="margin-top:12px">${esc(t('edN',{d:sp.map(dgN).join(', ')}))}</p>`;else if(G[1].length)h+=group('m1',t('edA',{d:meN()}),by(G[1]));
+    for(const l of LV){const b=G[2].filter(j=>LV.find(x=>(j.any||[]).includes(x)&&a.has(x))===l);if(b.length)h+=group('m2'+l,t('edB',{d:lvN(l)}),by(b))}
+    if(G[4].length)h+=group('m4',t('edD'),by(G[4]));
+    if(G[3].length)h+=group('m3',t('edC'),by(G[3])).replace('</h2>',`</h2><p class="foot" style="margin:-4px 0 9px">${esc(t('edL'))}</p>`);
+    return h+group('soon',t('soon'),soon)+moreMe+farBtn()+foot();
+  }
   if(S.st&&!far){
     const mine=open.filter(j=>j.s===S.st),inC=j=>S.ci&&j.c===S.ci,inD=j=>S.di&&j.d===S.di;
     const near=mine.filter(j=>inC(j)||inD(j)),wide=mine.filter(j=>!near.includes(j)&&!j.d),oth=mine.filter(j=>!near.includes(j)&&j.d);
@@ -451,7 +516,11 @@ function viewJobs(){
     h+=group('in',t('india'),open.filter(j=>j.s==='IN'));
     const w=open.filter(j=>j.w&&j.s!==S.st);if(w.length)h+=group('out',t('outC'),w).replace('</h2>',`</h2><p class="foot" style="margin:-4px 0 9px">${ci()?`These are central institutes, so people of ${esc(sName(S.st))} can usually apply too. Check the notice for any state condition.`:`Yeh Central sansthan hain, isliye aam taur par ${esc(sName(S.st))} ke log bhi apply kar sakte hain. Notice mein rajya ki koi shart ho to zaroor padhein.`}</p>`);
   }else h+=group('all',t('jobs'),open);
-  return h+group('soon',t('soon'),soon)+farBtn()+foot();
+  return h+group('soon',t('soon'),soon)+moreMe+farBtn()+foot();
+}
+function fldBox(){
+  const f=FL[S.fld];if(!f)return'';const cs=CO.filter(c=>coIn(c)&&(c.fl||[]).includes(S.fld));
+  return `<div class="fld"><i>${ic(f.i)}</i><div><h2>${esc(two(f.n))}</h2><p>${esc(two(f.d))}</p>${f.l.length?`<div class="btns">${f.l.map(a=>link(a[1],'',esc(a[0]),{n:a[0]})).join('')}</div>`:''}</div></div>${cs.length?`<h2 class="grp">${esc(t('company'))} <small>${cs.length}</small></h2><div class="list">${cs.slice(0,lim.fc||3).map(coCard).join('')}</div>${cs.length>(lim.fc||3)?`<button type="button" class="more" data-more="fc">+ ${cs.length-(lim.fc||3)}</button>`:''}`:''}`;
 }
 const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
 const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p></div>`;
@@ -560,18 +629,44 @@ const opt=(a,v)=>`<option value="">${esc(t('all'))}</option>`+a.map(x=>{const[k,
 function drawFilter(){
   const keep=$('#filterD .bd')?.scrollTop||0,job=S.tab==='jobs';
   const chips=(key,m)=>`<div class="chips">${Object.entries(m).map(([k,n])=>`<button type="button" data-f="${key}:${k}" aria-pressed="${S[key].includes(k)}">${esc(n)}</button>`).join('')}</div>`;
-  $('#filterD').innerHTML=`<div class="hd"><h2>${esc(t('filter'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd"><button type="button" class="bt" data-place style="justify-content:flex-start;text-align:start">${ic('pin')}<span style="flex:1">${esc(S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('india'))}</span>${esc(t('change'))}</button>${job?`<div class="f"><h3>${esc(t('qual'))}</h3>${chips('quals',Object.fromEntries(['8','10','12','iti','dip','grad','eng','pg','med','law','phd'].map(k=>[k+'',QUAL[k]])))}</div><div class="f"><h3>${esc(t('type'))}</h3>${chips('types',Object.fromEntries(Object.entries(TYPES).filter(([k])=>k!=='company'&&k!=='course')))}</div><div class="f"><h3>${esc(t('mode'))}</h3>${chips('modes',{online:t('online'),offline:t('offline'),walkin:t('walkin')})}</div><div>${['ct','hp'].map(k=>`<label class="sw">${esc(t(k))}<input type="checkbox" data-b="${k}"${S[k]?' checked':''}></label>`).join('')}<label class="sw">${esc(t('verOnly'))}<input type="checkbox" data-b="ver"${S.ver?' checked':''}></label><label class="sw">${esc(t('only'))}<input type="checkbox" data-b="only"${S.only?' checked':''}></label></div>`:''}</div><div class="ft"><button type="button" class="bt" data-clear>${esc(t('clear'))}</button><button type="button" class="bt p" data-close>${esc(job?t('show',{n:J.filter(match).length}):'OK')}</button></div>`;
+  $('#filterD').innerHTML=`<div class="hd"><h2>${esc(t('filter'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd"><button type="button" class="bt" data-place style="justify-content:flex-start;text-align:start">${ic('pin')}<span style="flex:1">${esc(S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('india'))}</span>${esc(t('change'))}</button>${job?`<button type="button" class="bt" data-edu="filter" style="justify-content:flex-start;text-align:start">${ic('cap')}<span style="flex:1">${esc(S.me.length?meN():t('ed'))}</span>${S.me.length?esc(t('change')):''}</button><button type="button" class="bt" data-open="fld" style="justify-content:flex-start;text-align:start">${ic(S.fld?FL[S.fld].i:'grid')}<span style="flex:1">${esc(S.fld?two(FL[S.fld].n):t('fl'))}</span></button><div class="f"><h3>${esc(t('type'))}</h3>${chips('types',Object.fromEntries(Object.entries(TYPES).filter(([k])=>k!=='company'&&k!=='course')))}</div><div class="f"><h3>${esc(t('mode'))}</h3>${chips('modes',{online:t('online'),offline:t('offline'),walkin:t('walkin')})}</div><div>${['ct','hp'].map(k=>`<label class="sw">${esc(t(k))}<input type="checkbox" data-b="${k}"${S[k]?' checked':''}></label>`).join('')}<label class="sw">${esc(t('verOnly'))}<input type="checkbox" data-b="ver"${S.ver?' checked':''}></label><label class="sw">${esc(t('only'))}<input type="checkbox" data-b="only"${S.only?' checked':''}></label></div>`:''}</div><div class="ft"><button type="button" class="bt" data-clear>${esc(t('clear'))}</button><button type="button" class="bt p" data-close>${esc(job?t('show',{n:J.filter(match).length}):'OK')}</button></div>`;
   $('#filterD .bd').scrollTop=keep;
 }
 /* The place sheet. Shown once at the start; after that only when the user taps the place on top. */
 let found='';
 function drawPlace(){
   const p=P[PL.st],sts=Object.entries(P).map(([k,v])=>[k,v.n]).sort((a,b)=>a[1]<b[1]?-1:1),keep=$('#placeD .bd')?.scrollTop||0;
-  $('#placeD').innerHTML=`<div class="hd"><h2 tabindex="-1" autofocus style="outline:0">${esc(t('pTitle'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd" style="gap:13px"><button type="button" class="bt p" data-auto>${ic('pin')}${esc(t('pAuto'))}</button><p class="auto${found==='pNo'?' no':''}" role="status">${found?esc(t(found,{p:[PL.di,PL.st&&P[PL.st].n].filter(Boolean).join(', ')})):''}</p><div class="f3"><label>${esc(t('state'))}<select data-pl="st"><option value="">${esc(t('india'))}</option>${opt(sts,PL.st).replace(/^<option.*?<\/option>/,'')}</select></label>${p?`<label>${esc(t('district'))}<select data-pl="di">${opt(p.d,PL.di)}</select></label><label>${esc(t('city'))}<select data-pl="ci">${opt(p.c,PL.ci)}</select></label>`:''}</div><div class="f"><h3>${esc(t('me'))}</h3><div class="chips">${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-me="${q}" aria-pressed="${PL.me.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div></div><p class="foot" style="margin:0">${esc(t('pNote'))}</p></div><div class="ft"><button type="button" class="bt" data-india>${esc(t('india'))}</button><button type="button" class="bt p" data-keep>${esc(t('pKeep'))}</button></div>`;
+  $('#placeD').innerHTML=`<div class="hd"><h2 tabindex="-1" autofocus style="outline:0">${esc(t('pTitle'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd" style="gap:13px"><button type="button" class="bt p" data-auto>${ic('pin')}${esc(t('pAuto'))}</button><p class="auto${found==='pNo'?' no':''}" role="status">${found?esc(t(found,{p:[PL.di,PL.st&&P[PL.st].n].filter(Boolean).join(', ')})):''}</p><div class="f3"><label>${esc(t('state'))}<select data-pl="st"><option value="">${esc(t('india'))}</option>${opt(sts,PL.st).replace(/^<option.*?<\/option>/,'')}</select></label>${p?`<label>${esc(t('district'))}<select data-pl="di">${opt(p.d,PL.di)}</select></label><label>${esc(t('city'))}<select data-pl="ci">${opt(p.c,PL.ci)}</select></label>`:''}</div><div class="f"><h3>${esc(t('me'))}</h3><button type="button" class="bt" data-edu="place" style="justify-content:flex-start;text-align:start">${ic('cap')}<span style="flex:1">${esc(PL.me.length?PL.me.map(dgN).join(', '):t('ed'))}</span>${PL.me.length?esc(t('change')):ic('next')}</button></div><p class="foot" style="margin:0">${esc(t('pNote'))}</p></div><div class="ft"><button type="button" class="bt" data-india>${esc(t('india'))}</button><button type="button" class="bt p" data-keep>${esc(t('pKeep'))}</button></div>`;
   $('#placeD .bd').scrollTop=keep;
 }
 function openPlace(){PL={st:S.st,di:S.di,ci:S.ci,me:[...S.me]};found='';document.querySelectorAll('.sheet[open]').forEach(d=>d.close());drawPlace();$('#placeD').showModal()}
 function keepPlace(all){Object.assign(S,PL,all?{st:'',di:'',ci:''}:{},{set:true});far=false;lim={};$('#placeD').close();draw();scrollTo(0,0)}
+/* The education sheet: pick a level, then one or more degrees. */
+const TABS=[['School',['5','8','10','12']],['ITI',['iti']],['Diploma',['dip']],['Graduate',['grad']],['PG',['pg']],['PhD',['phd']]];
+function openEdu(from){
+  const sel=[...(from==='place'?PL.me:S.me)].filter(c=>DG[c]),l=sel.length?DG[sel[sel.length-1]][0]:'10';
+  ED={from,sel,q:'',tab:TABS.find(x=>x[1].includes(l))[0]};
+  $('#eduD').innerHTML=`<div class="hd"><h2 tabindex="-1" autofocus style="outline:0">${esc(t('ed'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd edu"><label class="es">${ic('search')}<input id="eq" type="search" autocomplete="off" placeholder="${esc(t('edS'))}" aria-label="${esc(t('edS'))}"></label><div id="el"></div></div><div class="ft"><button type="button" class="bt" data-edclr>${esc(t('clear'))}</button><button type="button" class="bt p" data-edok></button></div>`;
+  $('#eq').addEventListener('input',e=>{ED.q=e.target.value.trim();drawEdu()});
+  drawEdu();$('#eduD').showModal();
+}
+const edHay=c=>norm(`${dgN(c)} ${DG[c][4]} ${c}`);
+function drawEdu(){
+  const keep=$('#el .chips.scroll')?.scrollLeft||0,chip=c=>`<button type="button" data-ed="${c}" aria-pressed="${ED.sel.includes(c)}">${esc(dgN(c))}</button>`,all=Object.keys(DG).sort((a,b)=>LV.indexOf(DG[b][0])-LV.indexOf(DG[a][0]));
+  let h=ED.sel.length?`<div class="on me">${ED.sel.map(c=>`<button type="button" data-ed="${c}">${esc(dgN(c))}${ic('x')}</button>`).join('')}</div>`:'';
+  if(ED.q){const w=norm(ED.q).split(/\s+/).filter(Boolean),a=all.filter(c=>w.every(x=>edHay(c).includes(x)));h+=a.length?`<div class="chips">${a.slice(0,40).map(chip).join('')}</div>`:`<p class="empty">${esc(t('none'))}</p>`}
+  else{
+    const lv=TABS.find(x=>x[0]===ED.tab)[1],g={};all.filter(c=>lv.includes(DG[c][0])).forEach(c=>(g[DG[c][2]]=g[DG[c][2]]||[]).push(c));
+    h+=`<div class="chips scroll" role="group">${TABS.map(x=>`<button type="button" data-et="${x[0]}" aria-pressed="${ED.tab===x[0]}">${x[0]}</button>`).join('')}</div>${Object.entries(g).map(([k,a])=>`<div class="f">${Object.keys(g).length>1?`<h3>${esc(k)}</h3>`:''}<div class="chips">${a.map(chip).join('')}</div></div>`).join('')}<p class="foot" style="margin:0">${esc(t('edH'))}</p>`;
+  }
+  $('#el').innerHTML=h;const s=$('#el .chips.scroll');if(s)s.scrollLeft=keep;
+  const o=S.me,m=S.mine;S.me=ED.sel;S.mine=true;const n=J.filter(match).length;S.me=o;S.mine=m;$('#eduD [data-edok]').textContent=ED.from==='place'?'OK':t('show',{n});
+}
+function keepEdu(){const f=ED.from,s=ED.sel;ED=null;$('#eduD').close();if(f==='place'){PL.me=s;drawPlace();return}S.me=s;S.mine=true;lim={};draw();if(f==='filter')drawFilter();else scrollTo(0,0)}
+function drawFld(){
+  const o=S.fld;S.fld='';const all=J.filter(match);S.fld=o;const n=k=>all.filter(j=>(j.f||[]).includes(k)).length;
+  $('#fldD').innerHTML=`<div class="hd"><h2 tabindex="-1" autofocus style="outline:0">${esc(t('fl'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd"><div class="fg">${Object.entries(FL).map(([k,f])=>`<button type="button" data-fld="${k}" aria-pressed="${S.fld===k}"><i>${ic(f.i)}</i><span>${esc(two(f.n))}<small>${n(k)||(CO.some(c=>coIn(c)&&(c.fl||[]).includes(k))?ci()?'Companies':'Company':0)}</small></span></button>`).join('')}</div></div>`;
+}
 /* Turns a location into a state and district on the phone itself, from geo.json. Nothing is sent out. */
 const B64='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_',n64=s=>{let n=0;for(const c of s)n=n*64+B64.indexOf(c);return n};
 function areaAt(g,r,c){if(r<0||c<0||!g.r[r])return null;let n=0;for(const x of g.r[r].split(',')){const[a,b]=x.split('.');n+=n64(a);if(c<n)return b===undefined?null:g.a[n64(b)]}return null}
@@ -618,7 +713,7 @@ function jobPage(j){
   const like=J.filter(o=>o.id!==j.id&&alive(o)&&(o.s===j.s||o.s==='IN'||o.s===S.st)&&canApply(o)).map(o=>[(o.k===j.k?3:0)+(o.s===j.s?2:0)+o.q.filter(q=>j.q.includes(q)).length+(o.d&&o.d===j.d?3:0),o]).filter(a=>a[0]>2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
   const own=j.k==='company'&&j.u,src=j.r?j.r[1]:own?j.u:j.s==='IN'?'https://www.freejobalert.com/government-jobs/':'https://www.freejobalert.com/state-government-jobs/';
   const u=j.u||src;
-  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${j.ct?`<p class="note" style="margin:0">${esc(t('ctN'))}</p>`:''}${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),en(x.loc||'')||where(j)],[t('send'),en(x.send||'')],[t('mode'),t(j.m||'see')]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
+  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${j.ct?`<p class="note" style="margin:0">${esc(t('ctN'))}</p>`:''}${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('edO'),(j.g||[]).filter(c=>c!=='iti').map(c=>dgN(c)+(j.dn?.[c]?` (${num(j.dn[c])})`:'')).join(', ')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),en(x.loc||'')||where(j)],[t('send'),en(x.send||'')],[t('mode'),t(j.m||'see')]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
 }
 function schPage(s){
   const u=s.u||(P[s.s]&&!['AN','DH','CH','LA','LD'].includes(s.s)?'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[s.s].n):'https://www.myscheme.gov.in/find-scheme');
@@ -650,7 +745,15 @@ document.addEventListener('click',e=>{
   else if('type'in d){const top=b.closest('.duo');S.types=d.type?[d.type]:[];ck='';fr=false;lim={};draw();if(top)scrollTo(0,0)}
   else if('place'in d||b.id==='placeBtn')openPlace();
   else if('auto'in d)autoPlace();
-  else if('me'in d){tog(PL.me,d.me);drawPlace()}
+  else if('edu'in d)openEdu(d.edu)
+  else if('ed'in d){tog(ED.sel,d.ed);drawEdu()}
+  else if('et'in d){ED.tab=d.et;drawEdu();$('#eduD .bd').scrollTop=0}
+  else if('edclr'in d){ED.sel=[];drawEdu()}
+  else if('edok'in d)keepEdu()
+  else if('lv'in d){S.me=[d.lv];S.mine=true;lim={};draw();scrollTo(0,0)}
+  else if('nome'in d){S.me=[];S.mine=true;lim={};draw()}
+  else if('mine'in d){S.mine=!S.mine;lim={};draw();scrollTo(0,0)}
+  else if('fld'in d){S.fld=d.fld;S.types=[];lim={};document.querySelectorAll('.sheet[open]').forEach(x=>x.close());draw();scrollTo(0,0)}
   else if('keep'in d)keepPlace();
   else if('india'in d)keepPlace(true);
   else if('far'in d){far=true;lim={};draw();scrollTo(0,0)}
@@ -658,7 +761,6 @@ document.addEventListener('click',e=>{
   else if('fr'in d){fr=!fr;draw()}
   else if('fl'in d){const x=$('.quick').scrollLeft;S[d.fl]=!S[d.fl];lim={};draw();$('.quick').scrollLeft=x}
   else if('week'in d){S.week=!S.week;lim={};draw()}
-  else if('qq'in d){tog(S.quals,d.qq);lim={};draw()}
   else if('lg'in d){lg=d.lg;draw()}
   else if('quiz'in d){if(d.quiz)start(d.quiz);else{Z=null;draw();scrollTo(0,0)}}
   else if('ans'in d){if(Z.pick<0){Z.pick=+d.ans;if(Z.q[Z.i].o[Z.pick].ok)Z.ok++;draw()}}
@@ -666,6 +768,7 @@ document.addEventListener('click',e=>{
   else if('nk'in d){nk=d.nk;delete lim.nt;draw()}
   else if('sk'in d){S.sk=d.sk;draw()}
   else if('more'in d){lim[d.more]=(lim[d.more]||20)+30;draw()}
+  else if(d.open==='fld'){drawFld();$('#fldD').showModal()}
   else if('open'in d){drawFilter();$('#filterD').showModal()}
   else if(b.id==='langBtn'){drawLang();$('#langD').showModal()}
   else if('lang'in d){S.lp=true;setLang(d.lang);$('#langD').close();draw()}
@@ -673,7 +776,7 @@ document.addEventListener('click',e=>{
   else if('share'in d)share(d.share);
   else if('back'in d)closeDetail();
   else if('np'in d){const p=$('.np');p.scrollBy({left:p.clientWidth*d.np*(document.documentElement.dir==='rtl'?-1:1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-  else if('clear'in d){Object.assign(S,{types:[],quals:[],modes:[],ver:false,only:false,week:false,ct:false,hp:false});drawFilter();draw()}
+  else if('clear'in d){Object.assign(S,{types:[],fld:'',modes:[],ver:false,only:false,week:false,ct:false,hp:false});drawFilter();draw()}
   else if('f'in d){const[k,v]=d.f.split(':');tog(S[k],v);drawFilter();draw()}
   else if('rm'in d){const[k,v]=d.rm.split(':');if(v)tog(S[k],v);else S[k]=false;draw()}
   else if('save'in d){tog(saved,d.save);store.set('saved',saved);sync();const on=saved.includes(d.save);document.querySelectorAll(`[data-save="${d.save}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',t(on?'unsave':'save'))});if(S.tab==='saved')draw()}
@@ -697,10 +800,10 @@ addEventListener('hashchange',route);
 // Left open since yesterday, or for hours: load again so that dates and lists are today's.
 const T0=Date.now();
 document.addEventListener('visibilitychange',()=>{if(document.hidden||Z||$('.sheet[open]'))return;const d=new Date();if(d.getDate()!==now.getDate()||Date.now()-T0>3*36e5)location.reload()});
-window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'||S.q){S.tab='jobs';S.q='';far=false;$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
+window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'||S.q||S.fld){S.tab='jobs';S.q='';S.fld='';far=false;$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[],news:[]}));
-function use(a,b,n,w){J=a.jobs;CHECK=a.checked;CH=w?.ch||{};SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;TR=b.tr||TR;NT=n.notices||[];NTAT=n.updated||'';
+function use(a,b,n,w){J=a.jobs;if(a.dg)DG=a.dg;if(a.fl)FL=a.fl;S.me=S.me.filter(c=>DG[c]);if(!FL[S.fld])S.fld='';CHECK=a.checked;CH=w?.ch||{};SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;TR=b.tr||TR;NT=n.notices||[];NTAT=n.updated||'';
   // New official notices join the news by themselves for a week.
   NW=[...(w?.news||[]),...nSort(NT.filter(fresh)).slice(0,12).map(x=>({id:goKey(x.u,{n:x.o}).replace('go-','n-x'),s:x.s,k:'new',d:x.d,h:TODAY,v:1,t:[x.t],b:[`Yeh suchna ${x.o} ki official site se aayi hai.`,`This notice is from the official site of ${x.o}.`],u:[x.o,x.u]}))];
   J.forEach(jobPage);NW.forEach(newsItem);SC.forEach(schPage);CO.forEach(coPage);viewLinks();draw()}

@@ -1,0 +1,152 @@
+# code|level|name|stream|also counts as|other words people type
+5|5|5th pass|School||4th 5th primary
+8|8|8th pass|School|5|class 8 middle
+10|10|10th pass|School|8|matric HSLC SSC class 10
+12|12|12th pass (HS)|School|10|HS higher secondary intermediate HSSLC plus two class 12
+12s|12|12th Science|School|12|PCM PCB
+12c|12|12th Commerce|School|12|
+12a|12|12th Arts|School|12|humanities
+iti|iti|ITI (any trade)|ITI|10|NCVT NTC
+iti_elec|iti|ITI Electrician|ITI|iti|
+iti_fit|iti|ITI Fitter|ITI|iti|
+iti_weld|iti|ITI Welder|ITI|iti|
+iti_turn|iti|ITI Turner, Machinist|ITI|iti|
+iti_mech|iti|ITI Motor / Diesel Mechanic|ITI|iti|
+iti_copa|iti|ITI COPA (computer)|ITI|iti|
+iti_elx|iti|ITI Electronics Mechanic|ITI|iti|
+iti_wire|iti|ITI Wireman|ITI|iti|
+iti_ref|iti|ITI AC and Refrigeration|ITI|iti|
+iti_plum|iti|ITI Plumber|ITI|iti|
+iti_carp|iti|ITI Carpenter|ITI|iti|
+iti_draw|iti|ITI Draughtsman|ITI|iti|
+iti_chem|iti|ITI Chemical Plant (AOCP)|ITI|iti|
+iti_sew|iti|ITI Sewing, Dress Making|ITI|iti|tailor
+dip|dip|Diploma (any)|Other diplomas|10|
+d_eng|dip|Engineering diploma (any branch)|Engineering diploma|dip|polytechnic
+d_civ|dip|Diploma Civil|Engineering diploma|d_eng|polytechnic
+d_mech|dip|Diploma Mechanical|Engineering diploma|d_eng|polytechnic
+d_elec|dip|Diploma Electrical|Engineering diploma|d_eng|polytechnic
+d_elx|dip|Diploma Electronics|Engineering diploma|d_eng|polytechnic
+d_cs|dip|Diploma Computer|Engineering diploma|d_eng|polytechnic
+d_chem|dip|Diploma Chemical|Engineering diploma|d_eng|polytechnic
+d_arch|dip|Diploma Architecture|Engineering diploma|d_eng|
+gnm|dip|GNM Nursing|Medical diploma|dip,12|nurse staff nurse
+anm|dip|ANM Nursing|Medical diploma|dip,10|nurse
+d_pharm|dip|D.Pharm (Pharmacy)|Medical diploma|dip,12s|pharmacist
+dmlt|dip|DMLT (Lab Technician)|Medical diploma|dip,12s|MLT
+d_rad|dip|Diploma Radiology, X-Ray|Medical diploma|dip,12s|radiographer
+d_ot|dip|Diploma OT Technician|Medical diploma|dip,12s|
+d_san|dip|Health / Sanitary Inspector|Medical diploma|dip,12|
+d_vet|dip|Veterinary / Livestock diploma|Animals and farming diploma|dip,12|veterinary pharmacist animal husbandry
+d_agri|dip|Diploma Agriculture|Animals and farming diploma|dip,10|
+deled|dip|D.El.Ed (Teacher training)|Other diplomas|dip,12|DElEd BTC JBT teacher
+d_steno|dip|Stenography, Typing|Other diplomas|dip|steno
+d_hotel|dip|Diploma Hotel Management|Other diplomas|dip|
+d_lib|dip|Diploma Library Science|Other diplomas|dip|
+grad|grad|Graduate (any subject)|Any subject|12|degree bachelor
+ba|grad|B.A|Arts and commerce|grad|BA arts
+becon|grad|B.A / B.Sc Economics|Arts and commerce|grad|
+bcom|grad|B.Com|Arts and commerce|grad,12c|BCom commerce accounts
+bba|grad|BBA|Arts and commerce|grad|management
+bsw|grad|BSW (Social Work)|Arts and commerce|grad|social worker
+bjmc|grad|Journalism, Mass Communication|Arts and commerce|grad|media BJMC
+bfa|grad|Fine Arts (BFA)|Arts and commerce|grad|
+b_des|grad|Fashion, Design (B.Des)|Arts and commerce|grad|
+b_hotel|grad|Hotel Management (BHM)|Arts and commerce|grad|
+bsc|grad|B.Sc (any subject)|Science and computer|grad,12s|BSc science
+bsc_phy|grad|B.Sc Physics|Science and computer|bsc|BSc
+bsc_chem|grad|B.Sc Chemistry|Science and computer|bsc|BSc
+bsc_math|grad|B.Sc Maths|Science and computer|bsc|BSc
+bstat|grad|B.Sc / B.A Statistics|Science and computer|bsc|BSc
+bsc_bot|grad|B.Sc Botany|Science and computer|bsc|BSc
+bsc_zoo|grad|B.Sc Zoology|Science and computer|bsc|BSc
+bsc_bio|grad|B.Sc Biotechnology|Science and computer|bsc|BSc
+bsc_micro|grad|B.Sc Microbiology|Science and computer|bsc|BSc
+bsc_geo|grad|B.Sc Geology|Science and computer|bsc|BSc
+bsc_env|grad|B.Sc Environment|Science and computer|bsc|BSc
+bsc_home|grad|B.Sc Home Science|Science and computer|bsc|BSc nutrition
+bca|grad|BCA|Science and computer|grad|computer
+bsc_cs|grad|B.Sc Computer, IT|Science and computer|bsc|BSc
+eng|grad|B.Tech / B.E (any branch)|Engineering|grad,12s|BTech BE engineer
+e_civ|grad|B.Tech Civil|Engineering|eng|BTech BE
+e_mech|grad|B.Tech Mechanical|Engineering|eng|BTech BE
+e_elec|grad|B.Tech Electrical|Engineering|eng|BTech BE EEE
+e_elx|grad|B.Tech Electronics|Engineering|eng|BTech BE ECE
+e_cs|grad|B.Tech Computer, IT|Engineering|eng|BTech BE CSE
+e_chem|grad|B.Tech Chemical|Engineering|eng|BTech BE
+e_agri|grad|B.Tech Agricultural|Engineering|eng|BTech BE
+e_min|grad|B.Tech Mining|Engineering|eng|BTech BE
+barch|grad|B.Arch (Architecture)|Engineering|grad|
+bplan|grad|B.Plan (Planning)|Engineering|grad|
+mbbs|grad|MBBS (Doctor)|Medical and nursing|grad,12s|medical officer
+bds|grad|BDS (Dental)|Medical and nursing|grad,12s|dentist
+bams|grad|BAMS (Ayurveda)|Medical and nursing|grad,12s|ayush
+bhms|grad|BHMS (Homoeopathy)|Medical and nursing|grad,12s|ayush
+bums|grad|BUMS (Unani)|Medical and nursing|grad,12s|ayush
+bsms|grad|BSMS (Siddha)|Medical and nursing|grad,12s|ayush
+bnys|grad|BNYS (Naturopathy, Yoga)|Medical and nursing|grad,12s|ayush
+bscn|grad|B.Sc Nursing|Medical and nursing|grad,12s|BSc nurse nursing officer
+bpharm|grad|B.Pharm (Pharmacy)|Medical and nursing|grad,12s|pharmacist
+bpt|grad|BPT (Physiotherapy)|Medical and nursing|grad,12s|
+bot|grad|BOT (Occupational Therapy)|Medical and nursing|grad,12s|
+bmlt|grad|BMLT (Medical Lab)|Medical and nursing|grad,12s|BSc MLT lab technician
+b_rad|grad|B.Sc Radiology|Medical and nursing|grad,12s|BSc x-ray
+bvsc|grad|B.V.Sc and A.H (Veterinary)|Animals, farming and food|grad,12s|BVSc vet veterinary doctor animal husbandry
+bfsc|grad|B.F.Sc (Fisheries)|Animals, farming and food|grad,12s|BFSc
+bsc_agri|grad|B.Sc Agriculture|Animals, farming and food|grad,12s|BSc krishi
+bsc_hort|grad|B.Sc Horticulture|Animals, farming and food|grad,12s|BSc
+bsc_for|grad|B.Sc Forestry|Animals, farming and food|grad,12s|BSc
+b_dairy|grad|Dairy Technology|Animals, farming and food|grad,12s|BTech
+b_food|grad|Food Technology|Animals, farming and food|grad,12s|BTech BSc
+llb|grad|LLB (Law)|Law, teaching and library|grad|lawyer advocate
+bed|grad|B.Ed (Teaching)|Law, teaching and library|grad|BEd teacher TGT
+bped|grad|B.P.Ed (Sports)|Law, teaching and library|grad|BPEd PTI
+blib|grad|B.Lib (Library)|Law, teaching and library|grad|BLIS BLib librarian
+ca|pg|CA|Accounts and management|bcom,grad|chartered accountant
+cma|pg|CMA / ICWA|Accounts and management|bcom,grad|cost accountant
+cs|pg|Company Secretary (CS)|Accounts and management|grad|
+mcom|pg|M.Com|Accounts and management|bcom,pg|MCom
+mba|pg|MBA / PGDM|Accounts and management|pg|management
+mba_hr|pg|MBA HR|Accounts and management|mba|
+mba_fin|pg|MBA Finance|Accounts and management|mba|
+pg|pg|PG (any subject)|Any subject|grad|post graduate master
+ma|pg|M.A|Arts and social|ba,pg|MA
+ma_eng|pg|M.A English|Arts and social|ma|MA
+ma_hin|pg|M.A Hindi|Arts and social|ma|MA rajbhasha translator
+ma_eco|pg|M.A Economics|Arts and social|ma,becon|MA
+ma_psy|pg|M.A / M.Sc Psychology|Arts and social|ma|MA counsellor
+msw|pg|MSW (Social Work)|Arts and social|bsw,pg|social worker
+mjmc|pg|M.A Journalism|Arts and social|bjmc,pg|MA
+msc|pg|M.Sc (any subject)|Science and computer|bsc,pg|MSc
+msc_phy|pg|M.Sc Physics|Science and computer|msc,bsc_phy|MSc
+msc_chem|pg|M.Sc Chemistry|Science and computer|msc,bsc_chem|MSc
+msc_math|pg|M.Sc Maths|Science and computer|msc,bsc_math|MSc
+mstat|pg|M.Sc / M.A Statistics|Science and computer|msc,bstat|MSc
+msc_bot|pg|M.Sc Botany|Science and computer|msc,bsc_bot|MSc
+msc_zoo|pg|M.Sc Zoology|Science and computer|msc,bsc_zoo|MSc
+msc_bio|pg|M.Sc Biotechnology|Science and computer|msc,bsc_bio|MSc
+msc_micro|pg|M.Sc Microbiology|Science and computer|msc,bsc_micro|MSc
+msc_geo|pg|M.Sc Geology|Science and computer|msc,bsc_geo|MSc
+msc_env|pg|M.Sc Environment|Science and computer|msc,bsc_env|MSc
+mca|pg|MCA|Science and computer|bca,pg|computer
+msc_cs|pg|M.Sc Computer, IT|Science and computer|msc,bsc_cs|MSc
+pgdca|pg|PGDCA|Science and computer|grad|computer diploma
+mtech|pg|M.Tech / M.E|Engineering|eng,pg|MTech ME
+mplan|pg|M.Plan (Planning)|Engineering|bplan,pg|
+md|pg|MD / MS / DNB|Medical and nursing|mbbs,pg|specialist senior resident
+mds|pg|MDS (Dental)|Medical and nursing|bds,pg|
+mscn|pg|M.Sc Nursing|Medical and nursing|bscn,pg|MSc
+mpharm|pg|M.Pharm|Medical and nursing|bpharm,pg|MPharm
+mpt|pg|MPT (Physiotherapy)|Medical and nursing|bpt,pg|
+mph|pg|MPH (Public Health)|Medical and nursing|pg|
+mvsc|pg|M.V.Sc (Veterinary)|Animals, farming and food|bvsc,pg|MVSc vet veterinary
+mfsc|pg|M.F.Sc (Fisheries)|Animals, farming and food|bfsc,pg|MFSc
+msc_agri|pg|M.Sc Agriculture|Animals, farming and food|bsc_agri,pg|MSc
+msc_hort|pg|M.Sc Horticulture|Animals, farming and food|bsc_hort,pg|MSc
+msc_for|pg|M.Sc Forestry|Animals, farming and food|bsc_for,pg|MSc
+llm|pg|LLM (Law)|Law, teaching and library|llb,pg|
+m_ed|pg|M.Ed (Teaching)|Law, teaching and library|bed,pg|MEd
+mped|pg|M.P.Ed (Sports)|Law, teaching and library|bped,pg|MPEd
+mlib|pg|M.Lib (Library)|Law, teaching and library|blib,pg|MLIS MLib librarian
+phd|phd|PhD|Research|pg|doctorate
+net|pg|NET / SET|Research|pg|UGC assistant professor

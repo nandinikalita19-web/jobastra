@@ -22,8 +22,11 @@ adb emu geo fix 91.7362 26.1445 >/dev/null 2>&1; adb shell settings put secure l
 adb shell am start -W -n $P/.MainActivity > /dev/null; sleep 6
 has 'Where do you want jobs' 25; ok 'first start asks for the place, in English' $?; shot 1-place
 tap 'Find my location'; sleep 2; shot 2-permission; tap 'While using the app'; has 'You are here' 20; ok 'location found by itself' $?; has 'Kamrup' 2; ok 'place is Kamrup, Assam' $?; shot 3-found
+tap '^Your education'; has 'Diploma' 5; ok 'degree list opens' $?; tap 'EditText'; sleep 1; adb shell input text bvsc; sleep 1; tap '^B.V.Sc'; shot 13-degree; tap '^OK[|]'; sleep 1; has 'Where do you want jobs' 4; ok 'back to the place list with the degree' $?
 tap 'Keep this place'; has 'Job news' 6; ok 'home page opens' $?; shot 4-home
 adb shell input swipe 500 1500 500 500 300; sleep 1; shot 5-list
+for i in 1 2 3; do has 'For B.V.Sc' 1 && break; adb shell input swipe 500 1500 500 700 300; sleep 1; done; has 'For B.V.Sc' 2; ok 'jobs for the chosen degree' $?; shot 14-degree-jobs
+tap '^All fields|[|]All fields' || { adb shell input swipe 500 700 500 1700 300; sleep 1; tap 'All fields'; }; has 'Airport' 4; ok 'list of fields opens' $?; shot 15-fields; adb shell input keyevent 4; sleep 1
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5; has 'Job news' 10; ok 'place is remembered after closing the app' $?
 tap 'EditText'; sleep 2; adb shell input text upsc; sleep 2; shot 6-keyboard; adb shell input keyevent 66; sleep 1; has 'UPSC' 4; ok 'search with the keyboard' $?
 adb shell input keyevent 4; sleep 2; top | grep -q $P && has 'Job news' 4; ok 'Back clears the search first' $?; tap '^English|[|]English[|]'; has 'Hinglish' 4; ok 'language list opens' $?; shot 12-language

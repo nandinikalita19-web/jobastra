@@ -1,6 +1,6 @@
 """Adds one job from the "Nayi naukri jodein" form (issue text in $BODY) to docs/jobs.json and data/extra.json."""
 import os, re, json, hashlib, datetime, pathlib
-from config import helper
+from config import helper, fields_of, degree_codes
 R = pathlib.Path(__file__).resolve().parent.parent
 Q = {'8th':'8','10th':'10','12th':'12','ITI':'iti','Diploma':'dip','Graduate':'grad','B.Tech / B.E':'eng','PG':'pg','Medical':'med','Law':'law','PhD':'phd'}
 M = {'Online':'online','Offline form':'offline','Seedha interview':'walkin'}
@@ -37,6 +37,11 @@ def main(body):
     x = {k: f[w] for k, w in (('age', 'Umar'), ('fee', 'Fee'), ('note', 'Dhyaan dein')) if f.get(w)}
     if f.get('Pakki ya contract', '').startswith('Contract'): j['ct'] = 1
     if helper(t): j['hp'] = 1
+    g = degree_codes(f.get('Khaas degree', ''))
+    if g: j['g'] = g
+    elif set(q) & {'8', '10', '12'}: j['any'] = [z for z in q if z in ('8', '10', '12')]
+    if f.get('Kisi bhi vishay ke graduate', '').startswith('Haan'): j['any'] = j.get('any', []) + ['grad']
+    j['f'] = fields_of(t + ' ~ ' + o, j['k'], j.get('hp'))
     pay = [int(z) for z in re.findall(r'\d+', f.get('Mahine ki salary', '').replace(',', ''))][:2]
     if pay: j['p'] = pay; x['pay'] = ' - '.join(f'₹{z:,}' for z in pay)
     if x: j['x'] = x

@@ -5,7 +5,8 @@ NM=os.environ.get('NODE_MODULES',os.path.abspath('node_modules'))
 R=lambda f,c='|':[l.split(c) for l in open(f,encoding='utf8').read().split('\n') if l.strip()]
 jobs=[]
 EN=dict(l.split('=',1) for l in open('en.txt',encoding='utf8').read().split('\n') if l.strip())
-import sys;sys.path.insert(0,'../scripts');from config import helper  # driver, guard, peon, mali jaisi naukri
+import sys;sys.path.insert(0,'../scripts');from config import helper,DEG,FLD,fields_of  # driver, guard, peon, mali jaisi naukri
+DF=dict(vet='bvsc,mvsc,bfsc,mfsc,d_vet',lib='blib,mlib',agri='bsc_agri,msc_agri,bsc_hort,msc_hort,d_agri',law='llb',health='gnm,anm,bscn,mbbs,md,bds,dmlt,bmlt,d_pharm,bpharm,bams,bhms,d_rad',it='bca,mca,bsc_cs,e_cs,msc_cs')  # degree -> field
 for p in R('jobs.txt','~'):
     x=dict(kv.split('=',1) for kv in p[13].split(';;') if '=' in kv)
     j=dict(id='j'+hashlib.md5((p[0]+p[1]).encode()).hexdigest()[:7],t=p[0],o=p[1],n=int(p[2]) if p[2] else 0,q=[q for q in p[3].split(',') if q],s=p[4],d=p[5],c=p[6],a=p[7],l=p[8],m=p[9],k=p[10],v=int(p[11]),u=p[12])
@@ -14,6 +15,15 @@ for p in R('jobs.txt','~'):
     if 'per' in x:j['sp']={a.split(':')[0]:int(a.split(':')[1]) for a in x.pop('per').split(',')}  # kis rajya mein kitni post
     if x.pop('ct',''):j['ct']=1  # contract ya temporary
     if helper(p[0]):j['hp']=1
+    for a,k in(('any','any'),('deg','g')):  # any = kisi bhi vishay wale, g = sirf in degree wale
+        if a in x:
+            j[k]=[z for z in x.pop(a).split(',') if z];assert all(z in DEG for z in j[k]),(p[0],j[k])
+    if 'any' not in j and 'g' not in j and set(j['q'])&{'8','10','12'}:j['any']=[z for z in j['q'] if z in('8','10','12')]  # 8th, 10th, 12th mein vishay ki shart nahi hoti
+    if 'dn' in x:j['dn']={a.split(':')[0]:int(a.split(':')[1]) for a in x.pop('dn').split(',')}  # degree ke hisaab se kitni post
+    j['f']=fields_of(p[0]+' ~ '+p[1]+' ~ '+x.get('loc',''),p[10],j.get('hp'))
+    g=set(j.get('g',[]))
+    for k,ds in DF.items():
+        if k not in j['f'] and g&set(ds.split(',')) and (len(g)<=8 or k in('vet','lib')):j['f'].append(k)
     if 'pm' in x:  # mahine ki fixed salary
         j['p']=[int(a) for a in x.pop('pm').split('-')];r=[f'₹{a:,}' for a in j['p']]
         x['pay']=' se '.join(r)+' mahina, fixed';EN[x['pay']]=' to '.join(r)+' a month, fixed'
@@ -98,7 +108,7 @@ CH={k:v for k,v in json.load(open('channels.json',encoding='utf8')).items() if v
 assert all(v.startswith('https://') for v in CH.values()),CH
 json.dump(dict(news=N,ch=CH),open('../docs/news.json','w'),ensure_ascii=False)
 print('news',len(N),len({n['s'] for n in N}))
-json.dump(dict(checked='2026-12-28',jobs=jobs),open('../docs/jobs.json','w'),ensure_ascii=False)
+json.dump(dict(checked='2026-12-28',jobs=jobs,dg={k:v[:2]+[v[2],v[3],v[4]] for k,v in DEG.items()},fl={k:dict(n=v['n'],i=v['i'],d=v['d'],l=v['l']) for k,v in FLD.items()}),open('../docs/jobs.json','w'),ensure_ascii=False)
 CO=[]
 for p in R('company.txt','~'):
     if p[0][0]=='#':continue
@@ -107,6 +117,7 @@ for p in R('company.txt','~'):
     for k,i in(('p',8),('f',10),('w',12)):
         assert bool(p[i])==bool(p[i+1]),(p[0],k)
         if p[i]:c[k]=p[i:i+2]
+    c['fl']=sorted(set(fields_of(p[1]))|set({'bank':['bank'],'ins':['bank'],'fin':['bank'],'it':['it'],'make':['trade']}.get(p[2],[]))|set({'delhivery-sdp':['post'],'nats':['trade'],'naps':['trade'],'hcl-techbee':['it'],'gmr-airports':['airport'],'taj-hotels':['hotel'],'swiggy':['post','shop']}.get(p[0],[])))
     CO.append(c)
 assert len({c['id'] for c in CO})==len(CO)
 TR=dict(l.split('=',1) for l in open('tr.txt',encoding='utf8').read().split('\n') if l.strip())  # Hinglish = English

@@ -24,6 +24,12 @@ body:
         - label: Medical
         - label: Law
         - label: PhD
+  - {type: input, id: deg, attributes: {label: Khaas degree, description: "Sirf tab likhein jab notice mein degree ka naam ho. Comma se alag karein", placeholder: "B.V.Sc and A.H, B.Com"}}
+  - type: dropdown
+    id: anyg
+    attributes:
+      label: Kisi bhi vishay ke graduate
+      options: [Nahi, Haan]
   - type: dropdown
     id: s
     attributes:
