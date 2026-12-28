@@ -1,0 +1,7 @@
+# App signing key: never upload
+*.keystore
+*.jks
+keystore-password.txt
+android/build/
+node_modules/
+__pycache__/

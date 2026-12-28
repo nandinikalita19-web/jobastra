@@ -1,2 +1,21 @@
-# jobastra
-JobAstra: sarkari naukri, result aur yojana ek jagah
+# JobAstra
+
+Sarkari naukri, result ke official link aur sarkari yojana ek jagah.
+
+- **Website:** `docs/` (page `web/index.html` se banta hai)
+- **Android app:** `android/`
+- **Naukri, yojana aur link ka data:** `data/`
+
+## Auto-update
+
+`.github/workflows/update.yml` din mein do baar (subah aur shaam) official sites ke notice page padhta hai aur nayi suchna `docs/notices.json` mein jodta hai. Suchna ke shabd wahi rehte hain jo official site par hain. Tareekh, post ya fee ka andaaza nahi lagaya jata. Har site ki `robots.txt` maani jaati hai.
+
+`docs/jobs.json` (poori detail wali naukri) `data/jobs.txt` se banta hai. Ise jaanch kar haath se badla jata hai.
+
+## Badlaav karna
+
+1. `data/` ya `web/index.html` badlein.
+2. `python3 data/build.py` (data badla ho to), phir `python3 scripts/pack.py`.
+3. App ke liye `android/build.sh`. App ki key is project mein nahi hai aur kabhi nahi daalni hai.
+
+JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.

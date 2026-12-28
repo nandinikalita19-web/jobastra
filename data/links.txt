@@ -1,0 +1,35 @@
+UPSC|IN|exam|1|Apply=https://upsconline.nic.in/;Chalu exam=https://www.upsc.gov.in/active-examinations/;Result=https://www.upsc.gov.in/status-of-recruitment-cases-advertisement-wise/results/;Test result=https://www.upsc.gov.in/recruitment-tests/results/;Answer key=https://www.upsc.gov.in/recruitment-tests/answer-keys/;Exam calendar=https://www.upsc.gov.in/examination-calendar/;Purane paper=https://www.upsc.gov.in/recruitment-tests/question-papers/
+SSC|IN|exam|0|Apply, Result, Admit card=https://ssc.gov.in/
+Railway (RRB)|IN|railway|0|Apply=https://www.rrbapply.gov.in/;RRB Guwahati=https://www.rrbguwahati.gov.in/;RRB Kolkata=https://www.rrbkolkata.gov.in/;RRB Ranchi=https://www.rrbranchi.gov.in/;RRB Chandigarh=https://www.rrbcdg.gov.in/;RRB Gorakhpur=https://www.rrbgkp.gov.in/;RRB Secunderabad=https://www.rrbsecunderabad.gov.in/;RRB Bilaspur result=https://www.rrbbilaspur.gov.in/result.html
+IBPS (sarkari bank)|IN|bank|1|Sabhi chalu bharti=https://www.ibps.in/index.php/recruitment;PO=https://www.ibps.in/index.php/management-trainees/;Clerk=https://www.ibps.in/index.php/clerical-cadre/;RRB=https://www.ibps.in/index.php/regional-rural-bank/;SO=https://www.ibps.in/index.php/specialist-officers/
+RBI|IN|bank|1|Vacancy, Call letter, Result=https://opportunities.rbi.org.in/scripts/index.aspx
+SBI|IN|bank|0|Careers=https://sbi.bank.in/web/careers/current-openings
+CTET|IN|teaching|1|Result=https://results.cbse.nic.in/;Answer key=https://ctet.nic.in/previous-year-final-answer-key/;Purane paper=https://ctet.nic.in/archive/;Official site=https://ctet.nic.in/
+KVS (Kendriya Vidyalaya)|IN|teaching|1|Official site=https://kvs.gov.in/
+NVS (Navodaya)|IN|teaching|0|Official site=https://navodaya.gov.in
+EMRS (NESTS)|IN|teaching|1|Bharti aur Result=https://nests.tribal.gov.in/
+India Post GDS|IN|central|1|Suchna aur Result=https://www.indiapost.gov.in/gdsonlineengagement;Candidate login=https://gdsrect.indiapost.gov.in/gdscandidate
+AIIMS|IN|medical|1|Bharti=https://www.aiimsexams.ac.in/landingpage/courses/68dbbb27b7b096817673976e;Result=https://www.aiimsexams.ac.in/landingpage/result;Notice=https://www.aiimsexams.ac.in/landingpage/notice
+ISRO|IN|central|1|Sabhi bharti=https://www.isro.gov.in/ViewAllOpportunities.html
+SSB|IN|defence|1|Bharti, Admit card, Result=https://recruitment.ssb.gov.in/
+CRPF|IN|defence|0|Bharti=https://rect.crpf.gov.in/
+CISF|IN|defence|0|Bharti=https://cisfrectt.cisf.gov.in
+BSF|IN|defence|0|Bharti=https://rectt.bsf.gov.in/
+ITBP|IN|defence|0|Bharti=https://recruitment.itbpolice.nic.in/
+Assam Rifles|IN|defence|0|Official site=https://www.assamrifles.gov.in/
+Indian Army (Agniveer)|IN|defence|0|Apply aur Result=https://joinindianarmy.nic.in
+Indian Navy|IN|defence|0|Apply aur Result=https://www.joinindiannavy.gov.in
+Indian Air Force (Agniveervayu)|IN|defence|0|Apply=https://iafrecruitment.edcil.co.in;AFCAT=https://afcat.edcil.co.in
+Indian Coast Guard|IN|defence|0|Apply=https://joinindiancoastguard.cdac.in
+APSC|AS|exam|1|Apply=https://apscrecruitment.in/;Notice aur Result=https://apsc.nic.in
+Assam Police (SLPRB)|AS|police|1|Apply aur Notice=https://slprbassam.in/;Result=https://result.apcap.in/
+ADRE Class III|AS|exam|1|Notice, Admit card, Result=https://portal.asseb.in/recruitment/slrcg3/
+ADRE Class IV|AS|exam|1|Notice, Admit card, Result=https://portal.asseb.in/recruitment/slrcg4
+Assam Special TET 2026|AS|teaching|1|Result=https://formsrec.in/Special_Assam_TET_lp_up_2026/?r;Answer key aur Syllabus=https://portal.asseb.in/recruitment/spltet2026/
+ASSEB (SEBA) job apply|AS|exam|1|Apply=https://recruitment.sebaregistration.org/;Official site=https://site.sebaonline.org/
+Land Records, Assam|AS|exam|1|Notice aur Result=https://portal.asseb.in/recruitment/landrecdpt/
+NHM Assam|AS|medical|0|Official site=https://nhm.assam.gov.in
+Gauhati High Court|AS|court|0|Official site=https://ghconline.gov.in
+DSSSB|DL|exam|1|Apply=https://dsssbonline.nic.in;Vacancy=https://dsssb.delhi.gov.in/dsssb-vacancies;Result=https://dsssb.delhi.gov.in/doit/dsssb/latest-result;Admit card=https://dsssbonline.nic.in/AdmitCardEntry.aspx
+JKSSB|JK|exam|0|Official site=https://www.jkssb.nic.in
+OSSC|OD|exam|0|Official site=https://www.ossc.gov.in

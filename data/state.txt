@@ -1,0 +1,36 @@
+AP|NTR Bharosa pension|month|₹4,000|Bujurg, vidhwa aur zarooratmand log|Older people, widows and others in need||Dr NTR Vaidya Seva|₹25 lakh|https://drntrvaidyaseva.ap.gov.in
+AR|Deen Dayal Upadhyaya Swavalamban (DDUSY)|sub|30%|Apna kaam shuru karne wale. Mahila ko 5% zyada|People starting a business; women get 5% more||CMAAY|₹5 lakh|https://cmaay.com
+AS|Orunodoi|month|₹1,250|Chune hue gareeb parivar ki mahila. Form Gram Panchayat ya ward committee se|Selected women from poor families; apply through the Gram Panchayat or ward committee||Ayushman Asom (AA-MMJAY)|₹5 lakh|https://atalamritabhiyan.assam.gov.in
+BR|Mahila Rojgar Yojana|once|₹10,000|Apna kaam shuru karne wali mahila|Women starting their own work||Mukhyamantri Jan Arogya Yojana|₹5 lakh|https://beneficiary.nha.gov.in
+CG|Mahtari Vandan Yojana|month|₹1,000|Shaadishuda, vidhwa, talaakshuda mahila|Married, widowed and divorced women||Shaheed Veer Narayan Singh Ayushman Yojana|₹5 lakh|https://govthealth.cg.gov.in/sna
+GA|Griha Aadhar|month|₹1,500|Shaadishuda mahila, aamdani ki seema ke andar|Married women within the income limit||DDSSY|₹4 lakh|https://goaonline.gov.in
+GJ|Ganga Swarupa|month|₹1,250|Vidhwa mahila|Widowed women||PMJAY-MA|₹10 lakh|https://ma.gujarat.gov.in
+HR|Lado Lakshmi|month|₹2,100|Tay shart poori karne wali mahila|Women who meet the conditions||Chirayu|₹5 lakh|https://chirayuayushmanharyana.in
+HP|Pyari Behna|month|₹1,500|Tay shart poori karne wali mahila|Women who meet the conditions||HIMCARE|₹5 lakh|https://www.hpsbys.in
+JH|Maiya Samman Yojana|month|₹2,500|Tay umar aur aamdani wali mahila|Women within the age and income limits||Abua Swasthya Suraksha Yojana|₹15 lakh|https://bis.jharkhand.gov.in
+KA|Gruha Lakshmi|month|₹2,000|Ghar ki mukhiya mahila|Women heads of household||Yeshasvini (co-operative member)|₹5 lakh|https://yeshasvinitrust.in
+KL|SARANYA|once|₹50,000|Vidhwa, talaakshuda, akeli mahila. Aadha wapas nahi karna hota|Widowed, divorced or single women; half need not be repaid||Karunya (KASP)|₹5 lakh|https://sha.kerala.gov.in
+MP|Ladli Behna|month|₹1,500|21 se 60 saal ki shaadishuda mahila|Married women aged 21 to 60|https://cmladlibahna.mp.gov.in|Niramayam (Ayushman)|₹5 lakh|https://ayushmanbharat.mp.gov.in
+MH|Majhi Ladki Bahin|month|₹1,500|21 se 65 saal ki mahila, aamdani ki seema ke andar|Women aged 21 to 65 within the income limit||Mahatma Phule Jan Arogya (MJPJAY)|₹5 lakh|https://www.jeevandayee.gov.in
+MN|40 saal se upar ki mahila ko sahayata|month|₹500|40 saal se upar ki mahila|Women above 40||CMHT|₹5 lakh|https://cmhtmanipur.gov.in
+ML|PRIME startup grant|once|₹10 lakh|Naya startup chalane wale (grant is raashi tak)|New startups (grant up to this amount)||MHIS|₹5.30 lakh|https://www.mhis.org.in
+MZ|Bana Kaih|text|Loan ka byaj rajya sarkar bharti hai|Apna kaam ya kheti badhane wale|People growing a business or farm||MUHCS|₹5 lakh|https://muhcs.mizoram.gov.in
+NL|CM Micro Finance Initiative (CMMFI)|sub|30%|Bank se chhota loan lene wale|People taking a small bank loan||CMHIS|₹5 lakh|https://cmhis.nagaland.gov.in
+OD|Subhadra Yojana|year|₹10,000|21 se 60 saal ki mahila, parivar ki aamdani ₹2.5 lakh se kam|Women aged 21 to 60, family income below ₹2.5 lakh|https://subhadra.odisha.gov.in|Gopabandhu Jan Arogya Yojana|₹5 lakh|https://gjay.odisha.gov.in
+PB|Mahila samman raashi aur muft bus|month|₹1,000|Punjab ki mahila. Shart official notice mein|Women in Punjab; conditions are in the official notice||Mukh Mantri Sehat Yojana|₹10 lakh|https://sha.punjab.gov.in/shapunjab
+RJ|Yuva Sambal (berozgari bhatta)|month|₹4,500|Berozgar graduate yuva|Unemployed graduates||MAA Yojana|₹25 lakh|https://maayojana.rajasthan.gov.in
+SK|Aama Yojana|year|₹40,000|Bina naukri wali maa|Mothers without a job||Ayushman Bharat (PM-JAY)|₹5 lakh|https://beneficiary.nha.gov.in
+TN|Kalaignar Magalir Urimai Thogai|month|₹1,000|21 saal se upar, ghar ki mukhiya mahila|Women heads of household above 21||CMCHIS|₹5 lakh|https://www.cmchistn.com
+TG|Mahalakshmi (muft bus)|text|TGSRTC bus mein mahila ka safar muft|Telangana ki mahila aur ladkiyan|Women and girls of Telangana||Rajiv Aarogyasri|₹10 lakh|https://rajivaarogyasri.telangana.gov.in
+TR|Akeli mahila sahayata|month|₹2,000|Akeli mahila, tay shart ke saath|Single women who meet the conditions||CM Jan Arogya Yojana|₹5 lakh|https://abpmjay.tripura.gov.in
+UP|CM Yuva|loan|₹5 lakh|Apna udyog shuru karne wale yuva|Young people starting a business||Ayushman Bharat (PM-JAY)|₹5 lakh|https://beneficiary.nha.gov.in
+UK|Ekal Mahila Swarozgar|once|₹1.5 lakh|Akeli mahila jo apna kaam shuru kare|Single women starting their own work||Atal Ayushman Uttarakhand|₹5 lakh|https://sha.uk.gov.in
+WB|Annapurna|month|₹3,000|Tay shart poori karne wali mahila|Women who meet the conditions||Swasthya Sathi|₹5 lakh|https://swasthyasathi.gov.in
+AN|Vidhwa pension|month|₹2,500|Vidhwa mahila|Widowed women||PM-JAY|₹5 lakh|https://dhs.andamannicobar.gov.in
+CH|Mahila loan yojana|loan|₹75,000|Apna kaam shuru karne wali mahila|Women starting their own work||PM-JAY|₹5 lakh|https://beneficiary.nha.gov.in
+DH|Mahila udyog subsidy|sub|10%|Mahila ki chalayi hui unit ko itni zyada subsidy|Extra subsidy for women-run units||PM-JAY|₹5 lakh|https://beneficiary.nha.gov.in
+DL|Lakshmi Yojana|month|₹2,500|Tay shart poori karne wali mahila. 1 August 2026 se shuru|Women who meet the conditions; started 1 August 2026||PM-JAY aur Delhi top-up|₹10 lakh|https://beneficiary.nha.gov.in
+JK|Mission YUVA|sub|30%|Apna kaam shuru karne wale yuva|Young people starting a business||PM-JAY SEHAT (sabhi niwasi)|₹5 lakh|https://beneficiary.nha.gov.in
+LA|Homestay sahayata|once|₹3 lakh|Homestay kholne wale (lagbhag)|People opening a homestay (approximate)||UHC aur PM-JAY|₹5 lakh|https://ladakh.gov.in
+LD|||||||PM-JAY aur Dweep Suraksha|₹5 lakh|https://beneficiary.nha.gov.in
+PY|Mahila mukhiya sahayata|month|₹2,500|BPL parivar ki mukhiya mahila|Women heads of BPL families||PM-JAY|₹5 lakh|https://beneficiary.nha.gov.in
