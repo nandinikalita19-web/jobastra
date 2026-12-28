@@ -5,3 +5,11 @@ keystore-password.txt
 android/build/
 node_modules/
 __pycache__/
+# Written by scripts/pages.py when the website is published
+docs/naukri/
+docs/khabar/
+docs/rajya/
+docs/page.css
+docs/sitemap.xml
+docs/robots.txt
+docs/404.html

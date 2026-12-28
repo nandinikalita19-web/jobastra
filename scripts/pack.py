@@ -1,10 +1,10 @@
 """Builds docs/ (website) and android/assets/ (app) from web/index.html and the data files."""
 import shutil, pathlib
+from config import SITE
 R = pathlib.Path(__file__).resolve().parent.parent
 s = (R/'web/index.html').read_text(encoding='utf8')
 FONT = '<link id="ff" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap">\n<style>'
 assert FONT in s
-SITE = 'https://nandinikalita19-web.github.io/jobastra/'
 D = 'Sarkari naukri, result ke official link aur sarkari yojana ek jagah. Rajya, zila, padhai aur last date se dhoondhein.'
 head = f'''<meta name="description" content="{D}">
 <link rel="canonical" href="{SITE}">
@@ -16,7 +16,11 @@ head = f'''<meta name="description" content="{D}">
 <link rel="icon" href="icon512.png"><link rel="apple-touch-icon" href="icon512.png">
 <link rel="manifest" href="manifest.webmanifest">
 '''
-(R/'docs/index.html').write_text(s.replace('<link rel="preconnect"', head + '<link rel="preconnect"', 1), encoding='utf8')
+# Plain links that search engines can follow. Only on the website, not in the app.
+VIEW = '<main class="wrap" id="view"></main>'
+assert VIEW in s
+more = VIEW + '''\n<footer class="wrap"><div class="btns" style="margin-block:4px 22px"><a href="naukri/">Sabhi naukri ki list</a><a href="khabar/">Naukri ki khabar</a><a href="rajya/">Apne rajya ka page</a></div></footer>'''
+(R/'docs/index.html').write_text(s.replace('<link rel="preconnect"', head + '<link rel="preconnect"', 1).replace(VIEW, more), encoding='utf8')
 a = s.replace(FONT, '<link id="ff" rel="stylesheet">\n<style>\n@font-face{font-family:"Anek Latin";src:url(anek.woff2) format("woff2");font-weight:100 800;font-display:swap}')
 a = a.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', '').replace('css2?family=Anek+Latin:wght@400;500;600;700&family=${f}', 'css2?family=${f}')
 (R/'android/assets').mkdir(exist_ok=True)

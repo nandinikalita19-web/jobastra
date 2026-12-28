@@ -40,6 +40,8 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo on=true >> "$GITHUB_OUTPUT"; else echo on=false >> "$GITHUB_OUTPUT"; echo 'Website is off: make the project public and turn on Pages (GitHub Actions).'; fi
+      - name: Write one page for every job, news item and state
+        run: python3 scripts/pages.py
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.on == 'true'
         with: { path: docs }
