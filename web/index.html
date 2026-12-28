@@ -628,6 +628,7 @@ function goPage(g){
 function route(){
   const id=location.hash.slice(1),d=$('#detailD'),j=J.find(x=>x.id===id),s=SC.find(x=>x.id===id),g=GO.hasOwnProperty(id)&&GO[id],n=NW.find(x=>x.id===id),c=CO.find(x=>x.id===id);
   d.classList.toggle('rd',!!n);
+  if(n||j||s||g||c)document.querySelectorAll('.sheet[open]').forEach(x=>x.close()); // a job opened from a notification must be on top
   if(n){let a=feed();if(!a.includes(n))a=[n,...a];d.innerHTML=newsPage(a);if(!d.open)d.showModal();
     const p=$('.np'),el=document.getElementById('p-'+id);p.scrollLeft+=el.getBoundingClientRect().left-p.getBoundingClientRect().left;newsAt();
     p.addEventListener('scroll',()=>{clearTimeout(p.w);p.w=setTimeout(newsAt,60)},{passive:true});d.focus?.()}

@@ -11,7 +11,7 @@ import re,sys,subprocess
 x=open('/tmp/u.xml',encoding='utf8').read()
 for n in re.findall(r'<node [^>]*>',x):
     t=re.search(r' text="([^"]*)"',n)[1]+'|'+re.search(r'content-desc="([^"]*)"',n)[1]
-    if re.search(sys.argv[1],t,re.I):
+    if re.search(sys.argv[1],t+'|'+re.search(r'class="([^"]*)"',n)[1],re.I):
         a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())
         if c>a and d>b: subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)]);sys.exit(0)
 sys.exit(1)
@@ -25,10 +25,11 @@ tap 'Find my location'; sleep 2; shot 2-permission; tap 'While using the app'; h
 tap 'Keep this place'; has 'Job news' 6; ok 'home page opens' $?; shot 4-home
 adb shell input swipe 500 1500 500 500 300; sleep 1; shot 5-list
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5; has 'Job news' 10; ok 'place is remembered after closing the app' $?
-tap 'Search job'; sleep 2; adb shell input text upsc; sleep 2; shot 6-keyboard; adb shell input keyevent 66; sleep 1; has 'UPSC' 4; ok 'search with the keyboard' $?
+tap 'EditText'; sleep 2; adb shell input text upsc; sleep 2; shot 6-keyboard; adb shell input keyevent 66; sleep 1; has 'UPSC' 4; ok 'search with the keyboard' $?
+adb shell input keyevent 4; sleep 1; tap '^English'; has 'Hinglish' 4; ok 'language list opens' $?; shot 12-language
 adb shell am start -n $P/.MainActivity --es go j92e7403 >/dev/null; has 'Technical Assistant' 6; ok 'a job opens from a notification' $?; shot 7-job
 adb shell input keyevent 4; sleep 2; top | grep -q $P; ok 'Back from a job stays in the app' $?; has 'Jobs' 3; shot 8-back
-tap '^Saved[|]|[|]Saved$'; has 'Notif|notif' 4; ok 'Saved tab' $?; tap 'Notify me'; sleep 2; shot 9-notif; tap '^Allow[|]'; sleep 2; shot 10-notif-on
+tap '^Saved[|]|^[|]Saved[|]'; has 'Notif|notif' 4; ok 'Saved tab' $?; tap 'Notify me'; sleep 2; shot 9-notif; tap '^Allow[|]'; sleep 2; shot 10-notif-on
 adb shell dumpsys jobscheduler | grep -q "$P/.Check"; ok 'notification check is planned' $?
 adb shell input keyevent 4; sleep 2; top | grep -q $P; ok 'Back goes to the Jobs tab first' $?
 adb shell input keyevent 4; sleep 3; if top | grep -q $P; then false; else true; fi; ok 'Back on the first page leaves the app' $?
