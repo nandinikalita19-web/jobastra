@@ -138,6 +138,8 @@ header{background:var(--bar);color:var(--on-bar)}
 .duo svg{color:var(--blue)}.duo small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .auto{border-radius:12px;padding:11px 14px;background:var(--okbg);font-weight:500}.auto.no{background:var(--goldbg)}.auto:empty{display:none}
 .empty{padding:34px 10px;text-align:center;color:var(--soft)}
+.adbox{margin:18px auto;max-width:68ch;text-align:center}
+.adbox small{display:block;color:var(--soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .foot{color:var(--soft);font-size:15px;margin-top:26px;margin-bottom:10px;display:grid;gap:7px;max-width:68ch}
 
 .ns{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding-right:14px;margin:0 -14px 14px;padding:0 14px;scrollbar-width:none}
@@ -380,6 +382,11 @@ let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;if(!S.lp&&S.l
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
 let J=[],SC=[],LK=[],CO=[],TR={},PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null,DG={},FL={},ED=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
+// AdSense: niche ADS mein apna "ca-pub-XXXXXXXX" aur ADSLOT mein ad-unit id daalein. Khaali = ads band. App (WebView) mein ads kabhi nahi (Google policy).
+const ADS='',ADSLOT='';
+function adBox(){return (APP||!ADS||!ADSLOT)?'':`<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${ADS}" data-ad-slot="${ADSLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;}
+function adPush(){if(APP||!ADS)return;try{document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])').forEach(()=>(window.adsbygoogle=window.adsbygoogle||[]).push({}));}catch(e){}}
+if(!APP&&ADS){const _as=document.createElement('script');_as.async=true;_as.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS;_as.crossOrigin='anonymous';document.head.appendChild(_as);}
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
 const TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
@@ -558,7 +565,7 @@ function fldBox(){
   return `<div class="fld"><i>${ic(f.i)}</i><div><h2>${esc(two(f.n))}</h2><p>${esc(two(f.d))}</p>${f.l.length?`<div class="btns">${f.l.map(a=>link(a[1],'',esc(a[0]),{n:a[0]})).join('')}</div>`:''}</div></div>${cs.length?`<h2 class="grp">${esc(t('company'))} <small>${cs.length}</small></h2><div class="list">${cs.slice(0,lim.fc||3).map(coCard).join('')}</div>${cs.length>(lim.fc||3)?`<button type="button" class="more" data-more="fc">+ ${cs.length-(lim.fc||3)}</button>`:''}`:''}`;
 }
 const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
-const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p><p>&copy; 2026 JobAstra &middot; Nandini Kalita. All rights reserved.</p></div>`;
+const foot=()=>`${adBox()}<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p><p>&copy; 2026 JobAstra &middot; Nandini Kalita. All rights reserved.</p></div>`;
 
 const benefit=s=>s.b?two(s.b):s.f[0]==='text'?en(s.f[1]):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
 const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(en(s.t))}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
@@ -652,6 +659,7 @@ function draw(){
   $('#langBtn span').textContent=T[S.lang]._;
   const ty=$('.types'),on=ty?.querySelector('[aria-pressed=true]');if(on)ty.scrollLeft+=on.getBoundingClientRect().left-ty.getBoundingClientRect().left-(ty.clientWidth-on.clientWidth)/2;
   $('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
+  adPush();
   persist();
 }
 function setLang(l){
