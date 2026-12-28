@@ -7,7 +7,7 @@ jobs=[]
 EN=dict(l.split('=',1) for l in open('en.txt',encoding='utf8').read().split('\n') if l.strip())
 for p in R('jobs.txt','~'):
     x=dict(kv.split('=',1) for kv in p[13].split(';;') if '=' in kv)
-    j=dict(id='j'+hashlib.md5((p[0]+p[1]).encode()).hexdigest()[:7],t=p[0],o=p[1],n=int(p[2]) if p[2] else 0,q=p[3].split(','),s=p[4],d=p[5],c=p[6],a=p[7],l=p[8],m=p[9],k=p[10],v=int(p[11]),u=p[12])
+    j=dict(id='j'+hashlib.md5((p[0]+p[1]).encode()).hexdigest()[:7],t=p[0],o=p[1],n=int(p[2]) if p[2] else 0,q=[q for q in p[3].split(',') if q],s=p[4],d=p[5],c=p[6],a=p[7],l=p[8],m=p[9],k=p[10],v=int(p[11]),u=p[12])
     if x:
         j['x']=x;j['e']={k:v if k=='send' else EN[v] for k,v in x.items()}
     if p[1]=='Guwahati Municipal Corporation':j['u']='https://gmc.assam.gov.in/document-details/advertisement-notice-engagement-'+('office-assistants-guwahati-municipal-corporation-contractual-basis' if p[0]=='Office Assistant' else 'multi-purpose-assistants-guwahati-municipal-corporation-under')
