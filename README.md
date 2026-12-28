@@ -42,3 +42,12 @@ JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor mi
 - `data/jobs.txt` ke andar: `only=TN,KL` (sirf in rajyon ke log apply kar sakte hain), `wide=1` (Central sansthan, doosre rajya wale bhi apply kar sakte hain), `per=AS:12` (kis rajya mein kitni post).
 - `data/company.txt`: company aur training course, sirf unki official site ke link ke saath.
 - `docs/geo.json`: location se zila pata karne ka naksha, `data/geo.py` se banta hai. Location phone se bahar nahi jaati. Naksha: Pathways Data (ODbL 1.0) aur DataMeet India (CC BY 2.5 IN), geoBoundaries ke zariye.
+
+## Ek post, sab channel
+
+[Naya post](https://github.com/nandinikalita19-web/jobastra/issues/new?template=post.yml) form bharein. Post app, website, Telegram aur Buffer se jude channel (Facebook, Instagram, X) par jaati hai. "Nayi naukri" form mein bhi yahi chunaav hai.
+
+- Channel ke link: `data/channels.json`. Khaali link app mein nahi dikhta.
+- Key sirf GitHub Secrets mein: `TELEGRAM_BOT_TOKEN`, `BUFFER_API_KEY`. Kabhi file, issue ya chat mein na likhein.
+- WhatsApp Channel ka official raasta nahi hai, isliye wahan message copy karke khud daalna hota hai.
+- Kaam `scripts/social.py` karta hai. Photo na ho to JobAstra ki photo khud banti hai.

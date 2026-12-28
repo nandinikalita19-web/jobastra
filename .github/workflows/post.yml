@@ -1,0 +1,60 @@
+name: Sab channel par bhejein
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:  # only a try-out: makes the picture and the message, sends nothing
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: jobastra-post
+  cancel-in-progress: false
+jobs:
+  post:
+    # Only the owner of the project can post. Anyone else's issue is ignored.
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Post:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUM: ${{ github.event.issue.number }}
+      BODY: ${{ github.event.issue.body }}
+      OUT: /tmp/reply.md
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow
+      - name: Try-out text
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          printf 'BODY<<E_O_F\n### Kya likhna hai\n\nAssam ki naukri, ek jagah\nLast date, umar, fee aur apply ka link.\nঅসমৰ চাকৰি, এঠাইতে\nअसम की नौकरी, एक जगह\n\n### Abhi bhejna hai?\n\nNahi, pehle sirf dikhayein\nE_O_F\n' >> "$GITHUB_ENV"
+      - name: Was this post already sent?
+        if: github.event_name == 'issues'
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUM" --jq .state)" = open
+      - run: python3 scripts/social.py prepare
+      - name: Save the picture and the post
+        if: github.event_name == 'issues'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/post data/posts.json docs/news.json
+          if ! git diff --cached --quiet; then git commit -m "Naya post #$NUM"; git pull --rebase origin main; git push; fi
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          IN_APP: '1'
+        run: |
+          export SHA="$(git rev-parse HEAD)"
+          python3 scripts/social.py send
+      - name: Answer
+        if: github.event_name == 'issues'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUM/comments" -F body=@/tmp/reply.md --silent
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$NUM" -f state=closed --silent
+          gh workflow run update.yml
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with: { name: try, path: docs/post }

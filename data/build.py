@@ -87,7 +87,10 @@ for p in R('news.txt','~'):
     assert n['u'][1:] or n['r'],p[0];assert all(x[1].startswith('https://') for x in n['r']+([n['u']] if n['u'][1:] else [])),p[0]
     N.append(n)
 assert len({n['id'] for n in N})==len(N)
-json.dump(dict(news=N),open('../docs/news.json','w'),ensure_ascii=False)
+if os.path.exists('posts.json'):N=json.load(open('posts.json',encoding='utf8'))+N  # "Naya post" form se aayi suchna
+CH={k:v for k,v in json.load(open('channels.json',encoding='utf8')).items() if v}
+assert all(v.startswith('https://') for v in CH.values()),CH
+json.dump(dict(news=N,ch=CH),open('../docs/news.json','w'),ensure_ascii=False)
 print('news',len(N),len({n['s'] for n in N}))
 json.dump(dict(checked='2026-12-28',jobs=jobs),open('../docs/jobs.json','w'),ensure_ascii=False)
 CO=[]

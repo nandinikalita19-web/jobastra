@@ -1,11 +1,13 @@
 """Writes one plain page for every job and every news item, one for every state, list pages, sitemap.xml and 404.html into docs/.
 Runs on GitHub twice a day, so a job whose last date has passed shows as closed. Needs only Python."""
 import os, json, re, html, shutil, pathlib, datetime, urllib.parse
-from config import SITE
+from config import SITE, slug, url_of
 R = pathlib.Path(__file__).resolve().parent.parent
 DOC = R/'docs'
 load = lambda f: json.loads((DOC/f'{f}.json').read_text(encoding='utf8'))
-JD, NEWS, SD, P, I = load('jobs'), load('news')['news'], load('schemes'), load('places'), load('i18n')
+ND = load('news')
+JD, NEWS, SD, P, I = load('jobs'), ND['news'], load('schemes'), load('places'), load('i18n')
+CHN = [(k, v) for k, v in {'whatsapp':'WhatsApp Channel','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube','x':'X','threads':'Threads','linkedin':'LinkedIn'}.items() if ND.get('ch', {}).get(k)]
 JOBS, CHECK, LINKS, SCH, CO = JD['jobs'], JD['checked'], SD['links'], SD['schemes'], SD.get('co', [])
 CK = {'bank':'Bank','ins':'Insurance','fin':'Finance, loan','it':'IT, office','shop':'Dukaan, delivery','care':'Hotel, airline','make':'Factory','course':'Course ke baad naukri'}
 CWARN = 'Asli company naukri dene ke liye paisa nahi leti. Koi maange to mana karein aur 1930 par call karein.'
@@ -22,7 +24,7 @@ dm = lambda s: f'{D(s).day} {MON[D(s).month-1]} {D(s).year}'
 dsh = lambda s: f'{D(s).day} {MON[D(s).month-1][:3]} {D(s).year}'
 QUAL = {'8':'8th','10':'10th','12':'12th','iti':'ITI','dip':'Diploma','grad':'Graduate','eng':'B.Tech / B.E','pg':'PG','med':'Medical','law':'Law','phd':'PhD'}
 TYPES = {'state':'State','central':'Central','bank':'Bank','railway':'Railway','police':'Police','defence':'Defence','teaching':'Teaching','medical':'Medical','psu':'PSU','court':'Court','research':'Research','company':'Company'}
-NTAG = {'elaan':'Bharti ka elaan','notice':'Notice ka intezaar','form':'Form ki tareekh','exam':'Exam','cal':'Calendar'}
+NTAG = {'elaan':'Bharti ka elaan','notice':'Notice ka intezaar','form':'Form ki tareekh','exam':'Exam','cal':'Calendar','post':'JobAstra ki suchna'}
 
 def num(n):
     s = str(n)
@@ -32,14 +34,6 @@ def num(n):
 def en(s):  # the same small word list as the main page
     for a, b in ((r' aur anya', ' and others'), (r'\((\d+) post Tezpur mein\)', r'(\1 posts in Tezpur)'), (r' ki post\b', ' posts'), (r' aur ', ' and '), ('Alag-alag post', 'Various posts'), ('form dobara khula', 'form reopened'), (r'\(mahila\)', '(women)'), ('APGCL ke liye', 'for APGCL')): s = re.sub(a, b, s)
     return s
-def slug(s, n=80):
-    s = re.sub(r'[^a-z0-9]+', '-', s.lower().replace('&', ' and ')).strip('-')
-    while len(s) > n: s = s.rsplit('-', 1)[0]
-    return s
-def url_of(items, key):
-    seen = {}
-    for x in items: seen.setdefault(slug(key(x)), []).append(x)
-    return {x['id']: (k if len(v) == 1 and k else f"{k}-{x['id']}".strip('-')) for k, v in seen.items() for x in v}
 sname = lambda c: 'Poora India' if c == 'IN' else P[c]['n']
 ename = lambda c: 'India' if c == 'IN' else P[c]['n']
 SU = {c: slug(v['n']) for c, v in P.items()}
@@ -125,6 +119,7 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
 <nav class="crumb" aria-label="Aap yahan hain">{cr}</nav>
 {body}
 <p class="nt">{e(warn or T('warn'))}</p>
+{'<div><p class="soft">JobAstra ko yahan bhi follow karein</p><div class="ch" style="margin-top:6px">' + ''.join(f'<a href="{e(ND["ch"][k])}" target="_blank" rel="noopener">{v}</a>' for k, v in CHN) + '</div></div>' if CHN else ''}
 <p class="soft">JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein. Naukri ki list {dm(CHECK)} ko dekhi gayi.</p>
 </main>
 </body>
@@ -211,11 +206,11 @@ def news(n):
     body = f'''<div><p class="soft" style="margin-bottom:8px"><span class="tag">{NTAG[n['k']]}</span>{e(sname(n['s']))}, {dm(n['d'])}</p><h1>{e(n['t'][0])}</h1></div>
 {'<p class="card key shut"><strong>Yeh purani khabar hai</strong>Nayi jaankari ke liye official site dekhein.</p>' if old else ''}
 <p>{e(n['b'][0])}</p>
-<p class="nt"><strong>{e(T('note'))}</strong>{e(n['w'][0])}</p>
-<p class="{'ok' if n['v'] == 1 else 'nt'}">{e(T('ver' if n['v'] == 1 else 'rep'))}.</p>
+{f'<p class="nt"><strong>{e(T("note"))}</strong>{e(n["w"][0])}</p>' if n.get('w') else ''}
+{f'<p class="{"ok" if n["v"] == 1 else "nt"}">{e(T("ver" if n["v"] == 1 else "rep"))}.</p>' if n['v'] else ''}
 {f'<div class="acts">{acts}</div>' if acts else ''}
 {'<div><p class="soft">Khabar ka source</p><div class="ch" style="margin-top:6px">' + ''.join(out(z[1], '', e(z[0])) for z in n['r']) + '</div></div>' if n['r'] else ''}
-<section lang="en"><h2>{e(n['t'][1])}</h2><p style="margin-top:6px">{e(n['b'][1])}</p><p style="margin-top:8px">{e(n['w'][1])}</p></section>
+{f'<section lang="en"><h2>{e(n["t"][1])}</h2><p style="margin-top:6px">{e(n["b"][1])}</p><p style="margin-top:8px">{e(n["w"][1])}</p></section>' if n.get('w') else ''}
 {'<h2>Aur khabar</h2>' + ls(nl(z, up) for z in rel) if rel else ''}
 <div class="ch"><a href="{up}khabar/">Sabhi khabar</a><a href="{up}naukri/">Sabhi naukri</a>{f'<a href="{up}rajya/{SU[n["s"]]}/">{e(sname(n["s"]))} ka page</a>' if n['s'] != 'IN' else ''}</div>'''
     page(path, n['t'][0] + ' | JobAstra', n['b'][0], crumbs + [(n['t'][0], path)], body, index=not old, lastmod=max(n['d'], CHECK))

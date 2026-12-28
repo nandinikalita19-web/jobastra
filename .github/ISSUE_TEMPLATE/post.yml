@@ -1,0 +1,69 @@
+name: "Naya post: sab channel par ek saath"
+description: Ek baar likhein. App, Telegram, Facebook, Instagram par apne aap jaayega (sirf project ke malik ke liye)
+title: "Post: "
+body:
+  - type: markdown
+    attributes:
+      value: Yahan jo likhenge woh sabko dikhega. Kisi ka phone number, password ya OTP na likhein.
+  - type: textarea
+    id: text
+    attributes:
+      label: Kya likhna hai
+      description: Pehli line badi heading banegi
+      placeholder: |
+        Assam TET ka form khul gaya
+        Last date 20 January 2027
+    validations: {required: true}
+  - {type: input, id: link, attributes: {label: Link, description: Zaroori nahi, placeholder: "https://"}}
+  - {type: textarea, id: photo, attributes: {label: Photo, description: "Zaroori nahi. Yahan dabakar photo chunein aur upload hone tak rukein. Photo na dein to JobAstra ki photo apne aap banegi."}}
+  - type: dropdown
+    id: s
+    attributes:
+      label: Rajya
+      options:
+        - Poora India
+        - Andaman and Nicobar Islands
+        - Andhra Pradesh
+        - Arunachal Pradesh
+        - Assam
+        - Bihar
+        - Chandigarh
+        - Chhattisgarh
+        - Dadra and Nagar Haveli and Daman and Diu
+        - Delhi
+        - Goa
+        - Gujarat
+        - Haryana
+        - Himachal Pradesh
+        - Jammu and Kashmir
+        - Jharkhand
+        - Karnataka
+        - Kerala
+        - Ladakh
+        - Lakshadweep
+        - Madhya Pradesh
+        - Maharashtra
+        - Manipur
+        - Meghalaya
+        - Mizoram
+        - Nagaland
+        - Odisha
+        - Puducherry
+        - Punjab
+        - Rajasthan
+        - Sikkim
+        - Tamil Nadu
+        - Telangana
+        - Tripura
+        - Uttar Pradesh
+        - Uttarakhand
+        - West Bengal
+    validations: {required: true}
+  - type: dropdown
+    id: go
+    attributes:
+      label: Abhi bhejna hai?
+      options:
+        - Haan, sab jagah bhejein
+        - Nahi, pehle sirf dikhayein
+    validations: {required: true}

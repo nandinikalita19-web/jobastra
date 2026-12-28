@@ -301,7 +301,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}ca
 const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
 let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;S.types=S.types.filter(k=>k in TYPES);
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],CO=[],PL=null,far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
+let J=[],SC=[],LK=[],CO=[],PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -363,7 +363,8 @@ function group(key,title,list){
 const nFilters=()=>S.types.length+S.quals.length+S.modes.length+(S.ver?1:0)+(S.only?1:0)+(S.week?1:0);
 
 /* Job news: cards to swipe on the first page, and a full page for each that swipes to the next. */
-const NTAG={elaan:['Bharti ka elaan','Announced'],notice:['Notice ka intezaar','Notice awaited'],form:['Form ki tareekh','Form dates'],exam:['Exam','Exam'],cal:['Calendar','Calendar'],new:['Naya notice','New notice']};
+const NTAG={elaan:['Bharti ka elaan','Announced'],notice:['Notice ka intezaar','Notice awaited'],form:['Form ki tareekh','Form dates'],exam:['Exam','Exam'],cal:['Calendar','Calendar'],new:['Naya notice','New notice'],post:['JobAstra ki suchna','From JobAstra']};
+const CHN={whatsapp:'WhatsApp Channel',telegram:'Telegram',facebook:'Facebook',instagram:'Instagram',youtube:'YouTube',x:'X',threads:'Threads',linkedin:'LinkedIn'};
 function feed(){
   const q=S.q.toLowerCase().split(/\s+/).filter(Boolean),rank=n=>!S.st||n.s===S.st?0:1;
   return NW.filter(n=>n.h>=TODAY&&mineS(n.s)&&q.every(w=>(n.t.join(' ')+' '+sName(n.s)+' '+n.b.join(' ')).toLowerCase().includes(w))).map((n,i)=>[rank(n),i,n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]);
@@ -375,7 +376,7 @@ function newsStrip(){
 }
 function newsItem(n){
   const j=n.j&&J.find(x=>x.id===n.j&&alive(x)),o=n.u?.[1];
-  return `<article id="p-${n.id}"><div class="pg">${nHead(n)}<h1>${esc(two(n.t))}</h1><p>${esc(two(n.b))}</p>${n.w?`<p class="note"><strong>${esc(t('note'))}</strong>${esc(two(n.w))}</p>`:''}<p class="tr${n.v===1?' v':''}" style="margin:0;font-size:15px">${ic(n.v===1?'ok':'info')}<span>${esc(t(n.v===1?'ver':'rep'))}. ${dm(n.d)}</span></p>${j?`<a class="bt p" href="#${j.id}">${ci()?'See this job':'Yeh naukri dekhein'} ${ic('next')}</a>`:''}${o?link(o,j?'bt':'bt p',`${esc(n.u[0])}: official site ${ic('next')}`,{n:two(n.t)}):''}${n.r?.length?`<div><p class="org" style="font-size:15px;margin:0">${ci()?'Source':'Khabar ka source'}</p><div class="btns" style="margin-top:6px">${n.r.map(x=>link(x[1],'',esc(x[0]),{n:two(n.t),w:/official/.test(x[0])?0:1})).join('')}</div></div>`:''}</div></article>`;
+  return `<article id="p-${n.id}"><div class="pg">${nHead(n)}<h1>${esc(two(n.t))}</h1><p style="white-space:pre-line">${esc(two(n.b))}</p>${n.w?`<p class="note"><strong>${esc(t('note'))}</strong>${esc(two(n.w))}</p>`:''}<p class="tr${n.v===1?' v':''}" style="margin:0;font-size:15px">${ic(n.v===1?'ok':'info')}<span>${n.k==='post'?'':esc(t(n.v===1?'ver':'rep'))+'. '}${dm(n.d)}</span></p>${j?`<a class="bt p" href="#${j.id}">${ci()?'See this job':'Yeh naukri dekhein'} ${ic('next')}</a>`:''}${o?link(o,j?'bt':'bt p',`${n.k==='post'?(ci()?'Open the link':'Link kholein'):esc(n.u[0])+': official site'} ${ic('next')}`,{n:two(n.t)}):''}${n.r?.length?`<div><p class="org" style="font-size:15px;margin:0">${ci()?'Source':'Khabar ka source'}</p><div class="btns" style="margin-top:6px">${n.r.map(x=>link(x[1],'',esc(x[0]),{n:two(n.t),w:/official/.test(x[0])?0:1})).join('')}</div></div>`:''}</div></article>`;
 }
 const newsPage=a=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(t('news'))}</b>${shareBtn('')}</div><div class="np">${a.map(newsItem).join('')}</div><div class="nb"><button type="button" class="bt" data-np="-1">${ic('back')}${ci()?'Previous':'Pichhli'}</button><span></span><button type="button" class="bt p" data-np="1">${ci()?'Next':'Agli'}${ic('next')}</button></div>`;
 function newsAt(){ // which news is on the screen now
@@ -437,7 +438,8 @@ function viewJobs(){
   }else h+=group('all',t('jobs'),open);
   return h+group('soon',t('soon'),soon)+farBtn()+foot();
 }
-const foot=()=>`<div class="foot"><p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p>Your Career. Your Future. Your Astra.</p></div>`;
+const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
+const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p>Your Career. Your Future. Your Astra.</p></div>`;
 
 const benefit=s=>s.b?two(s.b):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
 const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(s.t)}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
@@ -681,7 +683,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Z||$('.she
 window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[],news:[]}));
-function use(a,b,n,w){J=a.jobs;CHECK=a.checked;SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;NT=n.notices||[];NTAT=n.updated||'';
+function use(a,b,n,w){J=a.jobs;CHECK=a.checked;CH=w?.ch||{};SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;NT=n.notices||[];NTAT=n.updated||'';
   // New official notices join the news by themselves for a week.
   NW=[...(w?.news||[]),...nSort(NT.filter(fresh)).slice(0,12).map(x=>({id:goKey(x.u,{n:x.o}).replace('go-','n-x'),s:x.s,k:'new',d:x.d,h:TODAY,v:1,t:[x.t],b:[`Yeh suchna ${x.o} ki official site se aayi hai.`,`This notice is from the official site of ${x.o}.`],u:[x.o,x.u]}))];
   J.forEach(jobPage);NW.forEach(newsItem);SC.forEach(schPage);CO.forEach(coPage);viewLinks();draw()}

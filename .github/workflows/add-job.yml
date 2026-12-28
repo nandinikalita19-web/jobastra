@@ -11,7 +11,7 @@ jobs:
     # Only the owner of the project can add a job. Anyone else's issue is ignored.
     if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Naukri:')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     env:
       GH_TOKEN: ${{ github.token }}
       BODY: ${{ github.event.issue.body }}
@@ -19,11 +19,27 @@ jobs:
       OUT: /tmp/reply.md
     steps:
       - uses: actions/checkout@v4
+      - name: Was this job already added?
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUM" --jq .state)" = open
       - run: python3 scripts/add_job.py
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Picture for the channels
+        run: if [ -f /tmp/job.json ]; then pip install -q pillow && python3 scripts/social.py prepare; fi
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/jobs.json; [ -f data/extra.json ] && git add data/extra.json
+          git add docs/jobs.json docs/post; [ -f data/extra.json ] && git add data/extra.json
           if ! git diff --cached --quiet; then git commit -m "Nayi naukri #$NUM"; git pull --rebase origin main; git push; gh workflow run update.yml; fi
+      - name: Send to the channels
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if [ -f /tmp/post.json ]; then
+            SHA="$(git rev-parse HEAD)" OUT=/tmp/sent.md python3 scripts/social.py send
+            printf '\n\n' >> /tmp/reply.md; cat /tmp/sent.md >> /tmp/reply.md
+          fi
+      - run: |
           gh issue comment "$NUM" --body-file /tmp/reply.md
           gh issue close "$NUM"

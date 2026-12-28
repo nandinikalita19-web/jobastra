@@ -46,3 +46,4 @@ if __name__ == '__main__':
     p = R/'docs/jobs.json'; D = json.loads(p.read_text(encoding='utf8')); D['jobs'] = [j] + [y for y in D['jobs'] if y['id'] != j['id']]
     p.write_text(json.dumps(D, ensure_ascii=False), encoding='utf8')
     out.write_text(f"Jud gayi: {j['t']}, {j['o']}. Kuch minute mein app aur website mein dikhegi.", encoding='utf8'); print('ADDED', j['id'])
+    if re.search(r'^### Sab channel par bhi bhejein\?\s+Haan', os.environ['BODY'].replace('\r', ''), re.M): pathlib.Path('/tmp/job.json').write_text(json.dumps(j, ensure_ascii=False), encoding='utf8')

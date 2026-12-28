@@ -93,3 +93,10 @@ body:
       label: Jaanch
       options:
         - label: Maine last date official notice mein khud dekhi hai
+  - type: dropdown
+    id: ch
+    attributes:
+      label: Sab channel par bhi bhejein?
+      description: Telegram, Facebook, Instagram jaise jude hue channel
+      options: [Haan, Nahi]
+    validations: {required: true}
