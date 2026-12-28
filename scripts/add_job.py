@@ -1,5 +1,6 @@
 """Adds one job from the "Nayi naukri jodein" form (issue text in $BODY) to docs/jobs.json and data/extra.json."""
 import os, re, json, hashlib, datetime, pathlib
+from config import helper
 R = pathlib.Path(__file__).resolve().parent.parent
 Q = {'8th':'8','10th':'10','12th':'12','ITI':'iti','Diploma':'dip','Graduate':'grad','B.Tech / B.E':'eng','PG':'pg','Medical':'med','Law':'law','PhD':'phd'}
 M = {'Online':'online','Offline form':'offline','Seedha interview':'walkin'}
@@ -32,8 +33,12 @@ def main(body):
     if not q: err.append('Padhai mein kam se kam ek chunein')
     if err: return None, err
     t, o = f['Post ka naam'], f['Vibhag ya sansthan']
-    j = dict(id='x' + hashlib.md5((t + o + l).encode()).hexdigest()[:7], t=t, o=o, n=int(n or 0), q=q, s=s, d=d, c=c, a=a, l=l, m=M[f['Apply ka tareeka']], k=f['Naukri ka prakaar'].lower(), v=1 if re.search(r'\[[xX]\]', f.get('Jaanch', '')) else 2, u=u)
+    j = dict(id='x' + hashlib.md5((t + o + l).encode()).hexdigest()[:7], t=t, o=o, n=int(n or 0), q=q, s=s, d=d, c=c, a=a, l=l, m=M[f['Apply ka tareeka']], k={'panchayat':'panch','anganwadi':'angan'}.get(f['Naukri ka prakaar'].lower(), f['Naukri ka prakaar'].lower()), v=1 if re.search(r'\[[xX]\]', f.get('Jaanch', '')) else 2, u=u)
     x = {k: f[w] for k, w in (('age', 'Umar'), ('fee', 'Fee'), ('note', 'Dhyaan dein')) if f.get(w)}
+    if f.get('Pakki ya contract', '').startswith('Contract'): j['ct'] = 1
+    if helper(t): j['hp'] = 1
+    pay = [int(z) for z in re.findall(r'\d+', f.get('Mahine ki salary', '').replace(',', ''))][:2]
+    if pay: j['p'] = pay; x['pay'] = ' - '.join(f'₹{z:,}' for z in pay)
     if x: j['x'] = x
     j['r'] = ['Official notice', u]
     return j, []

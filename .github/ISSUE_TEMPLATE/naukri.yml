@@ -81,8 +81,14 @@ body:
     id: k
     attributes:
       label: Naukri ka prakaar
-      options: [State, Central, Bank, Railway, Police, Defence, Teaching, Medical, PSU, Court, Research]
+      options: [State, Central, Bank, Railway, Police, Defence, Teaching, Medical, PSU, Court, Research, Panchayat, Anganwadi]
     validations: {required: true}
+  - type: dropdown
+    id: ct
+    attributes:
+      label: Pakki ya contract
+      options: [Pakki naukri, Contract ya temporary]
+  - {type: input, id: pay, attributes: {label: Mahine ki salary, placeholder: "20000 ya 20000-30000"}}
   - {type: input, id: u, attributes: {label: Official link, placeholder: "https://"}, validations: {required: true}}
   - {type: input, id: age, attributes: {label: Umar}}
   - {type: input, id: fee, attributes: {label: Fee}}

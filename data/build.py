@@ -5,12 +5,18 @@ NM=os.environ.get('NODE_MODULES',os.path.abspath('node_modules'))
 R=lambda f,c='|':[l.split(c) for l in open(f,encoding='utf8').read().split('\n') if l.strip()]
 jobs=[]
 EN=dict(l.split('=',1) for l in open('en.txt',encoding='utf8').read().split('\n') if l.strip())
+import sys;sys.path.insert(0,'../scripts');from config import helper  # driver, guard, peon, mali jaisi naukri
 for p in R('jobs.txt','~'):
     x=dict(kv.split('=',1) for kv in p[13].split(';;') if '=' in kv)
     j=dict(id='j'+hashlib.md5((p[0]+p[1]).encode()).hexdigest()[:7],t=p[0],o=p[1],n=int(p[2]) if p[2] else 0,q=[q for q in p[3].split(',') if q],s=p[4],d=p[5],c=p[6],a=p[7],l=p[8],m=p[9],k=p[10],v=int(p[11]),u=p[12])
     if x.pop('wide',''):j['w']=1  # Central sansthan: doosre rajya wale bhi apply kar sakte hain
     if 'only' in x:j['z']=x.pop('only').split(',')  # sirf in rajyon ke log
     if 'per' in x:j['sp']={a.split(':')[0]:int(a.split(':')[1]) for a in x.pop('per').split(',')}  # kis rajya mein kitni post
+    if x.pop('ct',''):j['ct']=1  # contract ya temporary
+    if helper(p[0]):j['hp']=1
+    if 'pm' in x:  # mahine ki fixed salary
+        j['p']=[int(a) for a in x.pop('pm').split('-')];r=[f'₹{a:,}' for a in j['p']]
+        x['pay']=' se '.join(r)+' mahina, fixed';EN[x['pay']]=' to '.join(r)+' a month, fixed'
     if x:
         j['x']=x;j['e']={k:v if k=='send' else EN[v] for k,v in x.items()}
     if p[1]=='Guwahati Municipal Corporation':j['u']='https://gmc.assam.gov.in/document-details/advertisement-notice-engagement-'+('office-assistants-guwahati-municipal-corporation-contractual-basis' if p[0]=='Office Assistant' else 'multi-purpose-assistants-guwahati-municipal-corporation-under')

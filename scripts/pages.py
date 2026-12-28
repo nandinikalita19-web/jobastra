@@ -26,7 +26,7 @@ MON = 'January February March April May June July August September October Novem
 dm = lambda s: f'{D(s).day} {MON[D(s).month-1]} {D(s).year}'
 dsh = lambda s: f'{D(s).day} {MON[D(s).month-1][:3]} {D(s).year}'
 QUAL = {'8':'8th','10':'10th','12':'12th','iti':'ITI','dip':'Diploma','grad':'Graduate','eng':'B.Tech / B.E','pg':'PG','med':'Medical','law':'Law','phd':'PhD'}
-TYPES = {'state':'State','central':'Central','bank':'Bank','railway':'Railway','police':'Police','defence':'Defence','teaching':'Teaching','medical':'Medical','psu':'PSU','court':'Court','research':'Research','company':'Company'}
+TYPES = {'state':'State','central':'Central','bank':'Bank','railway':'Railway','police':'Police','defence':'Defence','teaching':'Teaching','medical':'Medical','psu':'PSU','court':'Court','research':'Research','company':'Company','panch':'Panchayat','angan':'Anganwadi'}
 NTAG = {'elaan':'Announced','notice':'Notice awaited','form':'Form dates','exam':'Exam','cal':'Calendar','post':'From JobAstra'}
 
 def num(n):
@@ -145,7 +145,7 @@ def table(rows): return '<div class="card"><dl>' + ''.join(f'<div><dt>{e(a)}</dt
 host = lambda u: urllib.parse.urlsplit(u).hostname.removeprefix('www.')
 wa = lambda title, path: f'<a class="bt" href="https://wa.me/?text={urllib.parse.quote(title + chr(10) + SITE + path)}" target="_blank" rel="noopener">Share on WhatsApp</a>'
 out = lambda u, c, t: f'<a class="{c}" href="{e(u)}" target="_blank" rel="noopener">{t}</a>'
-STEP = {'online':['s1','o2','o3','o4','o5','o6'], 'offline':['s1','f2','f3','f4','f5'], 'walkin':['s1','w2','w3']}
+STEP = {'online':['s1','o2','o3','o4','o5','o6'], 'offline':['s1','f2','f3','f4','f5'], 'walkin':['s1','w2','w3'], '':['s1','o2','o4','o6']}
 
 def job(j):
     x, y, up, n = j.get('x', {}), j.get('e') or j.get('x', {}), '../../', num(j['n']) if j['n'] else ''
@@ -153,12 +153,12 @@ def job(j):
     loc = ', '.join(dict.fromkeys(z for z in (j['c'], j['d'], sname(j['s'])) if z))
     q = ', '.join(QUAL[k] for k in j['q'])
     a, l = j['a'] if j['a'] not in ('', 'soon') else '', j['l']
-    how = {'online':'online', 'offline':'offline', 'walkin':''}[j['m']]
+    how = {'online':'online', 'offline':'offline', 'walkin':'', '':''}[j['m']]
     lead = f"{j['o']} mein {j['t']}{' ki ' + n + ' post' if n else ''} ke liye bharti hai."
     lead2 = f"{o2} is hiring for {t2}{' (' + n + (' post)' if j['n'] == 1 else ' posts)') if n else ''}."
     if closed(j): lead += f" Iske form {dm(l)} ko band ho gaye."; lead2 += f" Applications closed on {dm(l)}."
     elif j['m'] == 'walkin': lead += f" Seedha interview hoga{', ' + dm(l) + ' tak' if l else ''}."; lead2 += f" It is a walk-in interview{', until ' + dm(l) if l else ''}."
-    elif a and l: lead += f" Form {dm(a)} se {dm(l)} tak {how} bhar sakte hain."; lead2 += f" Apply {how} from {dm(a)} to {dm(l)}."
+    elif a and l: lead += f" Form {dm(a)} se {dm(l)} tak {how} bhar sakte hain.".replace('  ', ' '); lead2 += f" Apply {how} from {dm(a)} to {dm(l)}.".replace('  ', ' ')
     elif l: lead += f" Form ki last date {dm(l)} hai."; lead2 += f" The last date to apply is {dm(l)}."
     elif a: lead += f" Form {dm(a)} se khulega."; lead2 += f" Applications open on {dm(a)}."
     else: lead += ' Form ki tareekh abhi nahi aayi.'; lead2 += ' Application dates are not out yet.'
@@ -167,9 +167,9 @@ def job(j):
     u = j['u'] or src[1]
     label = 'Open the official site to apply' if j['u'] and j['m'] == 'online' else 'Open the official notice' if j['u'] else f"See the notice link ({src[0]})"
     head = 'Form closed' if closed(j) else 'Form opens soon' if j['a'] == 'soon' else f'Form opens: {dm(a)}' if soon(j) else f'Last date: {dm(l)}' if l else 'See the notice for the last date'
-    rows = [('Post', j['t']), ('Vibhag', j['o']), ('Kitni post', n), ('Form kab se', dm(a) if a else ''), (H('last'), dm(l) if l else ''), (H('who'), q or H('see')), (H('age'), x.get('age')), (H('fee'), x.get('fee')), (H('sel'), x.get('sel')), (H('pay'), x.get('pay')), ('Exam', x.get('exam')), (H('loc'), x.get('loc', loc)), (H('send'), x.get('send')), (H('mode'), H(j['m'])), (H('note'), x.get('note')), (', '.join(H(k) for k in ('age', 'fee', 'sel', 'pay') if not x.get(k)), H('see'))]
+    rows = [('Post', j['t']), ('Vibhag', j['o']), ('Kitni post', n), ('Form kab se', dm(a) if a else ''), (H('last'), dm(l) if l else ''), (H('who'), q or H('see')), (H('age'), x.get('age')), (H('fee'), x.get('fee')), (H('sel'), x.get('sel')), (H('pay'), x.get('pay')), ('Exam', x.get('exam')), (H('loc'), x.get('loc', loc)), (H('send'), x.get('send')), (H('mode'), H(j['m'] or 'see')), ('Kaam', H('ctN') if j.get('ct') else ''), (H('note'), x.get('note')), (', '.join(H(k) for k in ('age', 'fee', 'sel', 'pay') if not x.get(k)), H('see'))]
     E = T
-    rows2 = [('Post', t2), ('Organisation', o2), ('Posts', n), ('Opens', dm(a) if a else ''), (E('last'), dm(l) if l else ''), (E('who'), q or E('see')), (E('age'), y.get('age')), (E('fee'), y.get('fee')), (E('sel'), y.get('sel')), (E('pay'), y.get('pay')), ('Exam', y.get('exam')), (E('loc'), y.get('loc', loc.replace('Poora India', 'All India'))), (E('send'), tr(y.get('send', ''))), (E('mode'), E(j['m'])), (E('note'), y.get('note')), (', '.join(E(k) for k in ('age', 'fee', 'sel', 'pay') if not y.get(k)), E('see'))]
+    rows2 = [('Post', t2), ('Organisation', o2), ('Posts', n), ('Opens', dm(a) if a else ''), (E('last'), dm(l) if l else ''), (E('who'), q or E('see')), (E('age'), y.get('age')), (E('fee'), y.get('fee')), (E('sel'), y.get('sel')), (E('pay'), y.get('pay')), ('Exam', y.get('exam')), (E('loc'), y.get('loc', loc.replace('Poora India', 'All India'))), (E('send'), tr(y.get('send', ''))), (E('mode'), E(j['m'] or 'see')), ('Kind of work', E('ctN') if j.get('ct') else ''), (E('note'), y.get('note')), (', '.join(E(k) for k in ('age', 'fee', 'sel', 'pay') if not y.get(k)), E('see'))]
     like = sorted((( (3 if o['k'] == j['k'] else 0) + (2 if o['s'] == j['s'] else 0) + len(set(o['q']) & set(j['q'])), o) for o in OPEN if o['id'] != j['id'] and o['s'] in (j['s'], 'IN')), key=lambda z: -z[0])[:6]
     acts = '' if closed(j) else f'<div class="acts" id="ap">{out(u, "bt p", e(label) + " (" + e(host(u)) + ")")}<a class="bt" href="{up}#{j["id"]}">Open to save this job</a>{wa(t2 + ", " + o2 + (": " + n + " posts" if n else "") + (", last date " + dm(l) if l else ""), "naukri/" + JU[j["id"]] + "/")}</div>'
     steps = '' if closed(j) else f"<h2>{e(T('how'))}</h2><div class=\"card\"><ol class=\"st\">" + ''.join(f'<li><span>{e(T(k))}</span></li>' for k in STEP[j['m']]) + '</ol></div>'
@@ -277,7 +277,13 @@ O = sorted(OPEN, key=lambda j: (soon(j), j['l'] or '9'))
 near = [j for j in O if j['l'] and days(j['l']) <= 7 and not soon(j)]
 groups = [('poora-india', 'All India', [j for j in O if j['s'] == 'IN'])] + [(SU[c], P[c]['n'], [j for j in O if j['s'] == c]) for c in sorted(P, key=lambda c: P[c]['n'])]
 lead = f"{len(O)} jobs, {num(sum(j['n'] for j in O))} posts. Last date, age, fee and how to apply for each one."
-page('naukri/', f'Government jobs list: {len(O)} openings with last dates (sarkari naukri) | JobAstra', lead, [('Jobs', 'naukri/')], f'<h1>List of government jobs</h1><p>{e(lead)}</p><div class="ch">' + ''.join(f'<a href="#{i}">{e(nm)} ({len(a)})</a>' for i, nm, a in groups if a) + '</div>' + ('<h2>Closing in 7 days</h2>' + ls(jl(j, '../') for j in near) if near else '') + ''.join(f'<h2 id="{i}">{e(nm)}</h2>' + ls(jl(j, '../') for j in a) for i, nm, a in groups if a))
+page('naukri/', f'Government jobs list: {len(O)} openings with last dates (sarkari naukri) | JobAstra', lead, [('Jobs', 'naukri/')], f'<h1>List of government jobs</h1><p>{e(lead)}</p><div class="ch"><a href="../kaam/contract/">Contract jobs</a><a href="../kaam/driver-guard-peon/">Driver, guard, peon</a><a href="../kaam/panchayat-anganwadi/">Panchayat, Anganwadi</a></div><div class="ch">' + ''.join(f'<a href="#{i}">{e(nm)} ({len(a)})</a>' for i, nm, a in groups if a) + '</div>' + ('<h2>Closing in 7 days</h2>' + ls(jl(j, '../') for j in near) if near else '') + ''.join(f'<h2 id="{i}">{e(nm)}</h2>' + ls(jl(j, '../') for j in a) for i, nm, a in groups if a))
+KIND = [('contract', 'Contract and temporary government jobs', lambda j: j.get('ct'), 'NHM, hospital, university, Mission Vatsalya, ECHS and project jobs on a fixed period, most of them with a fixed monthly pay. These are not permanent jobs.', 'Contract aur temporary naukri: NHM, hospital, university aur project ka kaam, zyadatar fixed salary par. Yeh pakki naukri nahi hoti.'),
+ ('driver-guard-peon', 'Driver, guard, peon, mali and helper jobs', lambda j: j.get('hp'), 'Driver, security guard, peon, mali, cook, sweeper, MTS and attendant jobs in government offices, courts, hospitals and universities.', 'Driver, guard, peon, mali, cook, safai karmchari, MTS aur attendant ki naukri, sarkari office, court, hospital aur university mein.'),
+ ('panchayat-anganwadi', 'Panchayat and Anganwadi jobs', lambda j: j['k'] in ('panch', 'angan'), 'Gram Panchayat, Janpad Panchayat, Zilla Panchayat and Anganwadi jobs. Most are only for people of the same village, ward or district.', 'Gram Panchayat, Janpad Panchayat, Zilla Panchayat aur Anganwadi ki naukri. Zyadatar sirf usi gaon, ward ya zile ke logon ke liye.')]
+for k_, nm_, f_, d_, h_ in KIND:
+    a_ = sorted((j for j in OPEN if f_(j)), key=lambda j: j['l'] or '9')
+    if a_: page(f'kaam/{k_}/', f'{nm_}: {len(a_)} open now | JobAstra', d_, [('Jobs', 'naukri/'), (nm_, f'kaam/{k_}/')], f'<h1>{e(nm_)}</h1><p>{e(d_)}</p>' + ls(jl(j, '../../') for j in a_) + f'<section lang="hi-Latn"><h2>Hinglish mein</h2><p style="margin-top:6px">{e(h_)}</p></section>')
 lead = 'Which recruitment is coming, which notice is awaited and when each exam is. Every item has its source and a link to the official site.'
 page('khabar/', 'Job news: upcoming government recruitment, notices and exams | JobAstra', lead, [('Job news', 'khabar/')], f'<h1>Job news</h1><p>{e(lead)}</p>' + ls(nl(n, '../') for n in LIVE))
 lead = 'Choose your state. Jobs, upcoming recruitment, official result links and schemes, all on one page.'

@@ -20,7 +20,7 @@ Sarkari naukri, result ke official link aur sarkari yojana ek jagah.
 
 1. `data/` ya `web/index.html` badlein.
 2. `python3 data/build.py` (data badla ho to), phir `python3 scripts/pack.py`.
-3. App ke liye `android/build.sh`. App ki key is project mein nahi hai aur kabhi nahi daalni hai.
+3. App ke liye GitHub ke Actions tab mein "app" workflow chalayein. Woh app banata hai, Android 11 aur 16 par test karta hai aur files `app-build` branch mein rakhta hai. Phir `android/sign.sh <folder>` se sign karein. App ki key is project mein nahi hai aur kabhi nahi daalni hai.
 
 JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.
 
