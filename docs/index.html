@@ -187,6 +187,7 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 .full{width:100%;height:100dvh;margin:0 auto;overflow-y:auto;background:var(--bg)}
 .full .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:var(--bar);color:var(--on-bar);padding:5px 6px}
 .full .hd b{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.full .hd .sv{color:var(--on-bar)}
 .full .hd .sv[aria-pressed=true]{color:#f3c95f}
 .pg{max-width:720px;margin:auto;padding:16px 16px 118px;display:grid;gap:12px}
 .pg h1{font-size:25px;font-weight:700;line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
@@ -232,6 +233,7 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
   <symbol id="sort" viewBox="0 0 24 24"><path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="17.500" cy="5.500" r="2.500"/><circle cx="6.500" cy="12" r="2.500"/><circle cx="17.500" cy="18.500" r="2.500"/><path d="m8.700 10.700 6.600-3.900M8.700 13.300l6.600 3.900"/></symbol>
   <symbol id="save" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4Z"/></symbol>
   <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></symbol>
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
@@ -296,7 +298,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}ca
 const base={tab:'jobs',q:'',st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
 let S={...base,...store.get('state',{})};S.q='';
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],P={},T={},CHECK='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
+let J=[],SC=[],LK=[],P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -317,7 +319,7 @@ const persist=()=>{store.set('state',S);sync()};
 const ntf={on:store.get('ntf',false)};
 function sync(){ // the Android app keeps a copy for its notifications
   if(!window.JA||!J.length)return;
-  JA.sync(JSON.stringify({on:ntf.on,st:S.st,today:t('today'),tom:t('tom'),left:t('left'),newN:t('newN'),saved:J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)&&j.l).map(j=>({id:j.id,t:tt(j.t),o:tt(j.o),l:j.l}))}));
+  JA.sync(JSON.stringify({on:ntf.on,en:ci(),st:S.st,today:t('today'),tom:t('tom'),left:t('left'),newN:t('newN'),saved:J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)&&j.l).map(j=>({id:j.id,t:tt(j.t),o:tt(j.o),l:j.l}))}));
 }
 window.jaNotify=ok=>{ntf.on=ok;store.set('ntf',ok);sync();draw()};
 
@@ -368,12 +370,13 @@ function newsItem(n){
   const j=n.j&&J.find(x=>x.id===n.j&&alive(x)),o=n.u?.[1];
   return `<article id="p-${n.id}"><div class="pg">${nHead(n)}<h1>${esc(two(n.t))}</h1><p>${esc(two(n.b))}</p>${n.w?`<p class="note"><strong>${esc(t('note'))}</strong>${esc(two(n.w))}</p>`:''}<p class="tr${n.v===1?' v':''}" style="margin:0;font-size:15px">${ic(n.v===1?'ok':'info')}<span>${esc(t(n.v===1?'ver':'rep'))}. ${dm(n.d)}</span></p>${j?`<a class="bt p" href="#${j.id}">${ci()?'See this job':'Yeh naukri dekhein'} ${ic('next')}</a>`:''}${o?link(o,j?'bt':'bt p',`${esc(n.u[0])}: official site ${ic('next')}`,{n:two(n.t)}):''}${n.r?.length?`<div><p class="org" style="font-size:15px;margin:0">${ci()?'Source':'Khabar ka source'}</p><div class="btns" style="margin-top:6px">${n.r.map(x=>link(x[1],'',esc(x[0]),{n:two(n.t),w:/official/.test(x[0])?0:1})).join('')}</div></div>`:''}</div></article>`;
 }
-const newsPage=a=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(t('news'))}</b></div><div class="np">${a.map(newsItem).join('')}</div><div class="nb"><button type="button" class="bt" data-np="-1">${ic('back')}${ci()?'Previous':'Pichhli'}</button><span></span><button type="button" class="bt p" data-np="1">${ci()?'Next':'Agli'}${ic('next')}</button></div>`;
+const newsPage=a=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(t('news'))}</b>${shareBtn('')}</div><div class="np">${a.map(newsItem).join('')}</div><div class="nb"><button type="button" class="bt" data-np="-1">${ic('back')}${ci()?'Previous':'Pichhli'}</button><span></span><button type="button" class="bt p" data-np="1">${ci()?'Next':'Agli'}${ic('next')}</button></div>`;
 function newsAt(){ // which news is on the screen now
   const p=$('.np');if(!p)return;
   const a=[...p.children],i=Math.min(a.length-1,Math.round(Math.abs(p.scrollLeft)/(p.clientWidth||1))),h='#'+a[i].id.slice(2);
   $('.nb span').textContent=`${i+1} / ${a.length}`;
   $('[data-np="-1"]').disabled=i===0;$('[data-np="1"]').disabled=i===a.length-1;
+  $('#detailD [data-share]').dataset.share=h.slice(1);
   if(location.hash!==h)history.replaceState(null,'',h);
   return i;
 }
@@ -389,7 +392,7 @@ function viewJobs(){
   const all=J.filter(match),srt=SORTS[S.sort]||SORTS.rec;
   const open=all.filter(j=>!isSoon(j)).sort(srt),soon=all.filter(isSoon).sort(srt);
   const nf=nFilters();
-  let h=types+(S.types.length||S.quals.length||S.week?'':newsStrip())+`<div class="chips scroll quick"><button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-qq="${q}" aria-pressed="${S.quals.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div><div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
+  let h=(NEWV?`<div class="note" style="display:grid;gap:9px"><span>${ci()?`A new version of the app (${esc(NEWV)}) is ready. Your saved jobs will stay.`:`App ka naya version (${esc(NEWV)}) aa gaya hai. Aapki saved naukri bani rahegi.`}</span><a class="bt p" href="${SITE}JobAstra.apk" target="_blank" rel="noopener">${ci()?'Download the new app':'Naya app download karein'} ${ic('next')}</a></div>`:'')+types+(S.types.length||S.quals.length||S.week?'':newsStrip())+`<div class="chips scroll quick"><button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-qq="${q}" aria-pressed="${S.quals.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div><div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
   const age=-days(CHECK);
   if(age>2)h+=`<p class="note">${ci()?`This list was checked on ${dm(CHECK)}. For jobs announced after that, use the official links in the ${t('links')} tab.`:`Yeh list ${dm(CHECK)} ko check hui thi. Uske baad aayi naukri ke liye ${t('links')} tab ke official link dekhein.`}</p>`;
   if(S.st||S.modes.length||S.ver||S.only)h+=`<div class="on">${S.st?`<button type="button" data-rm="st">${esc([S.ci,S.di,sName(S.st)].filter(Boolean).join(', '))}${ic('x')}</button>`:''}${S.modes.map(m=>`<button type="button" data-rm="modes:${m}">${esc(t(m))}${ic('x')}</button>`).join('')}${S.ver?`<button type="button" data-rm="ver">${esc(t('ver'))}${ic('x')}</button>`:''}${S.only?`<button type="button" data-rm="only">${esc(t('only'))}${ic('x')}</button>`:''}</div>`;
@@ -516,7 +519,23 @@ function drawLang(){
   $('#langD').innerHTML=`<div class="hd"><h2>${esc(t('lang'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd langs">${o.map(k=>`<button type="button" data-lang="${k}" lang="${k==='hl'?'hi-Latn':k}" aria-pressed="${S.lang===k}">${esc(T[k]._)}</button>`).join('')}</div>`;
 }
 const steps=(id,a)=>`<section class="st"><h2>${esc(t('how'))}</h2><ol>${a.map((s,i)=>`<li><label><input type="checkbox" data-tick="${id}:${i}"${(ticks[id]||[]).includes(i)?' checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ol></section>`;
-const head=(title,id)=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(title)}</b>${saveBtn(id)}</div>`;
+/* Every job and news item has its own page on the website. scripts/pages.py makes the same addresses. */
+const slug=s=>{s=s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');while(s.length>80)s=s.slice(0,s.lastIndexOf('-'));return s};
+const pageUrl=(dir,list,key,x)=>{const k=slug(key(x));return SITE+dir+'/'+(k&&list.filter(y=>slug(key(y))===k).length===1?k:(k+'-'+x.id).replace(/^-/,''))+'/'};
+function shareText(id){
+  const j=J.find(x=>x.id===id),n=NW.find(x=>x.id===id);
+  if(j)return `${tt(j.t)}, ${tt(j.o)}${j.n?': '+t('posts',{n:num(j.n)}):''}${j.l?`, ${t('last')} ${dm(j.l)}`:''}\n${pageUrl('naukri',J,x=>x.o+' '+x.t,j)}`;
+  if(n)return two(n.t)+'\n'+(n.k==='new'?SITE:pageUrl('khabar',NW.filter(x=>x.k!=='new'),x=>x.t[1],n));
+  return 'JobAstra\n'+SITE;
+}
+function share(id){
+  const s=shareText(id);
+  if(window.JA?.share)JA.share(s);
+  else if(navigator.share)navigator.share({text:s}).catch(()=>{});
+  else window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank','noopener');
+}
+const shareBtn=id=>`<button type="button" class="sv" data-share="${id}" aria-label="${esc(t('share'))}">${ic('share')}</button>`;
+const head=(title,id)=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(title)}</b>${id[0]==='s'?'':shareBtn(id)}${saveBtn(id)}</div>`;
 const dl=a=>`<div class="box"><dl>${a.filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>`;
 function jobPage(j){
   const x=(ci()&&j.e)||j.x||{},seq={online:['s1','o2','o3','o4','o5','o6'],offline:['s1','f2','f3','f4','f5'],walkin:['s1','w2','w3']}[j.m];
@@ -565,6 +584,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='langBtn'){drawLang();$('#langD').showModal()}
   else if('lang'in d){setLang(d.lang);$('#langD').close();draw()}
   else if('close'in d)b.closest('dialog').close();
+  else if('share'in d)share(d.share);
   else if('back'in d)closeDetail();
   else if('np'in d){const p=$('.np');p.scrollBy({left:p.clientWidth*d.np*(document.documentElement.dir==='rtl'?-1:1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   else if('clear'in d){Object.assign(S,{st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false});drawFilter();draw()}
@@ -587,6 +607,9 @@ $('#detailD').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 document.querySelectorAll('.sheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 addEventListener('hashchange',route);
 
+// Left open since yesterday, or for hours: load again so that dates and lists are today's.
+const T0=Date.now();
+document.addEventListener('visibilitychange',()=>{if(document.hidden||Z||$('.sheet[open]'))return;const d=new Date();if(d.getDate()!==now.getDate()||Date.now()-T0>3*36e5)location.reload()});
 window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[],news:[]}));
@@ -600,6 +623,7 @@ Promise.all([load('jobs.json'),load('schemes.json'),load('places.json'),load('i1
   const old=APP&&store.get('data',null);
   if(old&&good(old.a,old.b)&&old.a.checked>=a.checked)use(old.a,old.b,old.n||n,old.w?.news?.length?old.w:w);else use(a,b,n,w);
   route();
+  if(APP&&window.JA?.ver){const v=JA.ver();if(v)load(SITE+'app.json').then(x=>{if(x.v>v){NEWV=String(x.n);draw()}}).catch(()=>{})}
   // The app shows its own copy at once, then takes the newest list from the website.
   if(APP)Promise.all([load(SITE+'jobs.json'),load(SITE+'schemes.json'),loadN(SITE+'notices.json'),loadN(SITE+'news.json')]).then(([a,b,n,x])=>{if(good(a,b)&&a.checked>=CHECK){if(!x.news?.length)x=w;use(a,b,n,x);store.set('data',{a,b,n,w:x})}}).catch(()=>{});
 }).catch(()=>{$('#view').innerHTML='<p class="empty">List load nahi hui. Internet dekhkar page dobara kholein.</p>'});

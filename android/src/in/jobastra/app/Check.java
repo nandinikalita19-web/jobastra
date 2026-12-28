@@ -11,7 +11,7 @@ import java.util.*;
 /**
  * Runs about twice a day when the user has switched notifications on.
  * 1. Reminds about saved jobs 3 days, 1 day and 0 days before the last date (works without internet).
- * 2. Looks at the JobAstra website for new jobs and new official notices.
+ * 2. Looks at the JobAstra website for new jobs, job news and official notices.
  */
 public class Check extends JobService {
   static final String SITE = "https://nandinikalita19-web.github.io/jobastra/";
@@ -64,6 +64,15 @@ public class Check extends JobService {
     Set<String> seen = new HashSet<String>(prefs(c).getStringSet("seen", new HashSet<String>()));
     boolean first = seen.isEmpty();
     List<String[]> fresh = new ArrayList<String[]>();
+    try {
+      boolean firstNews = true;
+      for (String k : seen) if (k.startsWith("k:")) { firstNews = false; break; }
+      JSONArray ks = new JSONObject(get(SITE + "news.json")).getJSONArray("news");
+      for (int i = 0; i < ks.length(); i++) {
+        JSONObject n = ks.getJSONObject(i);
+        if (seen.add("k:" + n.getString("id")) && !firstNews && mine(st, n.optString("s"))) fresh.add(new String[]{n.getJSONArray("t").getString(f.optInt("en")), n.getJSONArray("b").getString(f.optInt("en")), n.getString("id")});
+      }
+    } catch (Exception e) { }
     JSONArray jobs = new JSONObject(get(SITE + "jobs.json")).getJSONArray("jobs");
     for (int i = 0; i < jobs.length(); i++) {
       JSONObject j = jobs.getJSONObject(i);

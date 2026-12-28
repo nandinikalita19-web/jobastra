@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
 
   static String go(Intent i) {
     String g = i == null ? null : i.getStringExtra("go");
-    return g != null && g.matches("[a-z0-9]{1,24}") ? "#" + g : "";
+    return g != null && g.matches("[a-z0-9-]{1,60}") ? "#" + g : "";
   }
   @Override protected void onNewIntent(Intent i) {
     super.onNewIntent(i);
@@ -79,6 +79,18 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void ask() {
       if (!allowed()) runOnUiThread(new Runnable() { @Override public void run() { requestPermissions(new String[]{NOTIFY}, 5); } });
       else done(true);
+    }
+    /** Opens the phone's own share sheet (WhatsApp, Telegram and so on). */
+    @JavascriptInterface public void share(String text) {
+      final Intent i = Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null);
+      runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(i); } catch (Exception e) { } } });
+    }
+    /** This app's version number, or 0 when it came from the Play Store, which updates it by itself. */
+    @JavascriptInterface public int ver() {
+      try {
+        if ("com.android.vending".equals(getPackageManager().getInstallerPackageName(getPackageName()))) return 0;
+        return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+      } catch (Exception e) { return 0; }
     }
     void done(final boolean ok) { runOnUiThread(new Runnable() { @Override public void run() { w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + ok + ")", null); } }); }
   }

@@ -142,6 +142,7 @@ nl = lambda n, up: f'''<a href="{up}khabar/{NU[n['id']]}/"><b>{e(n['t'][0])}</b>
 ls = lambda a: '<div class="ls">' + ''.join(a) + '</div>'
 def table(rows): return '<div class="card"><dl>' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in rows if a and b) + '</dl></div>'
 host = lambda u: urllib.parse.urlsplit(u).hostname.removeprefix('www.')
+wa = lambda title, path: f'<a class="bt" href="https://wa.me/?text={urllib.parse.quote(title + chr(10) + SITE + path)}" target="_blank" rel="noopener">WhatsApp par bhejein</a>'
 out = lambda u, c, t: f'<a class="{c}" href="{e(u)}" target="_blank" rel="noopener">{t}</a>'
 STEP = {'online':['s1','o2','o3','o4','o5','o6'], 'offline':['s1','f2','f3','f4','f5'], 'walkin':['s1','w2','w3']}
 
@@ -169,7 +170,7 @@ def job(j):
     E = lambda k: T(k, 'en')
     rows2 = [('Post', t2), ('Organisation', o2), ('Posts', n), ('Opens', dm(a) if a else ''), (E('last'), dm(l) if l else ''), (E('who'), q), (E('age'), y.get('age')), (E('fee'), y.get('fee')), (E('sel'), y.get('sel')), (E('pay'), y.get('pay')), ('Exam', y.get('exam')), (E('loc'), y.get('loc', loc.replace('Poora India', 'All India'))), (E('send'), y.get('send')), (E('mode'), E(j['m'])), (E('note'), y.get('note'))]
     like = sorted((( (3 if o['k'] == j['k'] else 0) + (2 if o['s'] == j['s'] else 0) + len(set(o['q']) & set(j['q'])), o) for o in OPEN if o['id'] != j['id'] and o['s'] in (j['s'], 'IN')), key=lambda z: -z[0])[:6]
-    acts = '' if closed(j) else f'<div class="acts" id="ap">{out(u, "bt p", e(label) + " (" + e(host(u)) + ")")}<a class="bt" href="{up}#{j["id"]}">Save karne ke liye kholein</a></div>'
+    acts = '' if closed(j) else f'<div class="acts" id="ap">{out(u, "bt p", e(label) + " (" + e(host(u)) + ")")}<a class="bt" href="{up}#{j["id"]}">Save karne ke liye kholein</a>{wa(j["t"] + ", " + j["o"] + (": " + n + " post" if n else "") + (", last date " + dm(l) if l else ""), "naukri/" + JU[j["id"]] + "/")}</div>'
     steps = '' if closed(j) else f"<h2>{e(T('how'))}</h2><div class=\"card\"><ol class=\"st\">" + ''.join(f'<li><span>{e(T(k))}</span></li>' for k in STEP[j['m']]) + '</ol></div>'
     st = [('Naukri', 'naukri/')] + ([(sname(j['s']), f"rajya/{SU[j['s']]}/")] if j['s'] != 'IN' else [])
     path = f"naukri/{JU[j['id']]}/"
@@ -202,6 +203,7 @@ def news(n):
     o = n['u'] if len(n['u']) > 1 else None
     rel = [z for z in LIVE if z['id'] != n['id'] and z['s'] == n['s']][:4]; rel += [z for z in LIVE if z['id'] != n['id'] and z not in rel][:6 - len(rel)]
     acts = (f'<a class="bt p" href="{up}naukri/{JU[j["id"]]}/">Yeh naukri dekhein</a>' if j else '') + (out(o[1], 'bt' if j else 'bt p', f'{e(o[0])}: official site') if o else '')
+    acts += wa(n['t'][0], f"khabar/{NU[n['id']]}/")
     crumbs = [('Naukri ki khabar', 'khabar/')] + ([(sname(n['s']), f"rajya/{SU[n['s']]}/")] if n['s'] != 'IN' else [])
     path = f"khabar/{NU[n['id']]}/"
     body = f'''<div><p class="soft" style="margin-bottom:8px"><span class="tag">{NTAG[n['k']]}</span>{e(sname(n['s']))}, {dm(n['d'])}</p><h1>{e(n['t'][0])}</h1></div>
