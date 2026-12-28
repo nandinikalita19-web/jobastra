@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>JobAstra</title>
-<meta name="claude:search" content="JobAstra: India ki sarkari naukri, result ke official link aur sarkari yojana ek jagah. Rajya, zila, shehar, padhai aur last date se filter karein. Har naukri ke saath apply karne ke aasan step. Tareekh 28 December 2026 ko dekhi gayi.">
+<meta name="claude:search" content="JobAstra: government jobs in India, official result links and government schemes in one place. Filter by state, district, city, education and last date. Every job has simple steps to apply. Dates checked on 28 December 2026.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,14 +295,14 @@ const EXAMS=[
  ['2027-01-10','UPSC Geo-Scientist Prelims','Exam 10 January 2027','Exam on 10 January 2027','https://www.upsc.gov.in/active-examinations/'],
  ['2027-02-02','UPSC Civil Services 2027','Notice 13 January ko aana hai, last date 2 February 2027','Notice due 13 January; last date 2 February 2027','https://www.upsc.gov.in/examination-calendar/'],
  ['2027-01-31','UPSC Engineering Services Prelims','Exam 31 January 2027','Exam on 31 January 2027','https://www.upsc.gov.in/active-examinations/'],
- ['2027-04-11','NDA aur CDS (I) 2027','Form band ho gaye. Exam 11 April 2027','Forms closed. Exam on 11 April 2027','https://www.upsc.gov.in/active-examinations/']];
+ ['2027-04-11','NDA, CDS (I) 2027','Form band ho gaye. Exam 11 April 2027','Forms closed. Exam on 11 April 2027','https://www.upsc.gov.in/active-examinations/']];
 const FONT={hi:'Anek+Devanagari',mr:'Anek+Devanagari',as:'Anek+Bangla',bn:'Anek+Bangla',gu:'Anek+Gujarati',pa:'Anek+Gurmukhi',or:'Anek+Odia',ta:'Anek+Tamil',te:'Anek+Telugu',kn:'Anek+Kannada',ml:'Anek+Malayalam',ur:'Noto+Naskh+Arabic'};
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ja_'+k,JSON.stringify(v))}catch{}}};
-const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
-let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;S.types=S.types.filter(k=>k in TYPES);
+const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'en',lp:false};
+let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;if(!S.lp&&S.lang==='hl')S.lang='en';S.types=S.types.filter(k=>k in TYPES);
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],CO=[],PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
+let J=[],SC=[],LK=[],CO=[],TR={},PL=null,CH={},far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -311,8 +311,9 @@ const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const days=s=>Math.round((D(s)-D(TODAY))/864e5);
 const t=(k,v)=>{let s=T[S.lang]?.[k]??T.en[k]??k;if(v)for(const i in v)s=s.replace('{'+i+'}',v[i]);return s};
 const ci=()=>S.lang==='hl'||S.lang==='hi'?0:1;
+const en=s=>ci()&&TR[s]||s;
 const two=a=>a?a[ci()]||a[0]:'';
-const tt=s=>ci()?s.replace(/ aur anya/g,' and others').replace(/\((\d+) post Tezpur mein\)/,'($1 posts in Tezpur)').replace(/ ki post\b/g,' posts').replace(/ aur /g,' and ').replace('Alag-alag post','Various posts').replace('form dobara khula','form reopened').replace('(mahila)','(women)').replace('APGCL ke liye','for APGCL'):s;
+const tt=s=>ci()?TR[s]||s.replace(/ aur anya/g,' and others').replace(/\((\d+) post Tezpur mein\)/,'($1 posts in Tezpur)').replace(/ ki post\b/g,' posts').replace(/ aur /g,' and ').replace('Alag-alag post','Various posts').replace('form dobara khula','form reopened').replace('(mahila)','(women)').replace('APGCL ke liye','for APGCL'):s;
 const num=n=>n.toLocaleString('en-IN');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dm=s=>{const d=D(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
@@ -392,9 +393,9 @@ function newsAt(){ // which news is on the screen now
 
 const ini=n=>{const w=n.replace(/\(.*/,'').split(/[^A-Za-z]+/).filter(Boolean);return(/^[A-Z]{2,4}$/.test(w[0])?w[0]:w.slice(0,2).map(x=>x[0]).join('')).toUpperCase()};
 const coIn=c=>!S.st||far||c.s[0]==='IN'||c.s.includes(S.st);
-const coHay=c=>`${c.n} ${c.r.join(' ')} ${c.k==='course'?'course training skill':CK[c.k].join(' ')} ${c.q.map(q=>QUAL[q]).join(' ')}`.toLowerCase();
+const coHay=c=>`${c.n} ${en(c.n)} ${c.r.join(' ')} ${c.k==='course'?'course training skill':CK[c.k].join(' ')} ${c.q.map(q=>QUAL[q]).join(' ')}`.toLowerCase();
 const coFind=k=>{const q=S.q.toLowerCase().split(/\s+/).filter(Boolean);return CO.filter(c=>coIn(c)&&(!k||(k==='course')===(c.k==='course'))&&q.every(w=>coHay(c).includes(w)))};
-const coCard=c=>`<a class="co" href="#${c.id}"><i aria-hidden="true"${ini(c.n).length>3?' style="font-size:13.5px"':''}>${c.k==='course'?ic('prep'):esc(ini(c.n))}</i><div><h3>${esc(c.n)}</h3><p>${esc(two(c.r))}</p><div class="m">${c.p?`<span>${esc(two(c.p))}</span>`:''}${c.q.length?`<span>${esc(c.q.map(q=>QUAL[q]).join(', '))}</span>`:''}${c.k!=='course'&&c.fr?`<span class="d">${ci()?'Freshers too':'Fresher bhi'}</span>`:''}${c.k==='course'&&c.f&&/^(Muft|Training)/.test(c.f[0])?`<span class="d">${ci()?'Free':'Muft'}</span>`:''}</div></div></a>`;
+const coCard=c=>`<a class="co" href="#${c.id}"><i aria-hidden="true"${ini(c.n).length>3?' style="font-size:13.5px"':''}>${c.k==='course'?ic('prep'):esc(ini(c.n))}</i><div><h3>${esc(en(c.n))}</h3><p>${esc(two(c.r))}</p><div class="m">${c.p?`<span>${esc(two(c.p))}</span>`:''}${c.q.length?`<span>${esc(c.q.map(q=>QUAL[q]).join(', '))}</span>`:''}${c.k!=='course'&&c.fr?`<span class="d">${ci()?'Freshers too':'Fresher bhi'}</span>`:''}${c.k==='course'&&c.f&&/^(Muft|Training)/.test(c.f[0])?`<span class="d">${ci()?'Free':'Muft'}</span>`:''}</div></div></a>`;
 const coPlace=()=>[S.ci||S.di,S.st&&P[S.st].n].filter(Boolean).join(', ');
 const lkIn=n=>'https://www.linkedin.com/jobs/search/?'+(n?'keywords='+encodeURIComponent(n.replace(/ \(.*/,''))+'&':'')+'location='+encodeURIComponent([coPlace(),'India'].filter(Boolean).join(', '));
 const nkIn=n=>'https://www.naukri.com/'+(n?n.replace(/ \(.*/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-':'')+'jobs'+(n&&!S.st?'':'-in-'+(S.st?P[S.st].n:'India').toLowerCase().replace(/[^a-z]+/g,'-'));
@@ -413,7 +414,7 @@ const CSTEP=[['Resume taiyaar rakhein: naam, phone, padhai aur kaam ka anubhav. 
 const TSTEP=[['Official page par umar, padhai, fee aur training ki jagah dekhein.','Check the age, education, fee and place of training on the official page.'],['Likhit mein poochhein: naukri pakki hai ya sirf madad milegi, aur beech mein chhodne par kya hoga.','Ask in writing: is the job assured or only helped with, and what happens if you leave midway.'],['Online register karein ya center par naam likhwayein. Aadhaar, marksheet, photo aur bank passbook saath rakhein.','Register online or at the centre. Carry Aadhaar, marksheets, a photo and your bank passbook.'],['Training poori karke certificate lein, phir company ke interview dein.','Finish the training, take the certificate, then attend company interviews.']];
 function coPage(c){
   const course=c.k==='course',pl=coPlace()||'India',like=CO.filter(x=>x.id!==c.id&&x.k===c.k&&coIn(x)).slice(0,4);
-  return head(c.n,c.id)+`<div class="pg"><div><h1>${esc(c.n)}</h1><p class="org">${esc(course?t('course'):two(CK[c.k]))}</p></div>${dl([[course?(ci()?'What you get':'Kya hai'):(ci()?'Kinds of jobs':'Kaisi naukri'),two(c.r)],[t('who'),c.q.map(q=>QUAL[q]).join(', ')||(ci()?'Differs by post, see the site':'Har post ki alag, site par dekhein')],['Fresher',c.fr?(ci()?'Can apply':'Apply kar sakte hain'):''],[t('loc'),two(c.p)],[t('fee'),two(c.f)||(course?(ci()?'Ask before you join':'Judne se pehle poochhein'):'')],[t('note'),two(c.w)]])}<p class="src${c.v===1?' v':''}">${c.v===1?(ci()?`Read on the official site on ${dm(CHECK)}. The list of open posts changes every day, so see it there.`:`${dm(CHECK)} ko official site ki jaankari se likha gaya. Khuli post roz badalti hain, isliye taza list wahin dekhein.`):`${esc(t('rep'))} (${dm(CHECK)}).`}</p>${steps(c.id,(course?TSTEP:CSTEP).map(two))}${course?'':`<h2 class="grp" style="margin:6px 0 0">${esc(pl)}</h2><div class="tiles">${link(lkIn(c.n),'',`<span>LinkedIn</span>${ic('next')}`,{n:c.n+', '+pl})}${link(nkIn(c.n),'',`<span>Naukri.com</span>${ic('next')}`,{n:c.n+', '+pl})}</div>`}<label class="apd"><input type="checkbox" data-ap="${c.id}"${applied.includes(c.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(cWarn())}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(coCard).join('')}</div>`:''}</div><div class="act">${link(c.u,'bt p',`${esc(t('site'))} ${ic('next')}`,{n:c.n})}</div>`;
+  return head(en(c.n),c.id)+`<div class="pg"><div><h1>${esc(en(c.n))}</h1><p class="org">${esc(course?t('course'):two(CK[c.k]))}</p></div>${dl([[course?(ci()?'What you get':'Kya hai'):(ci()?'Kinds of jobs':'Kaisi naukri'),two(c.r)],[t('who'),c.q.map(q=>QUAL[q]).join(', ')||(ci()?'Differs by post, see the site':'Har post ki alag, site par dekhein')],['Fresher',c.fr?(ci()?'Can apply':'Apply kar sakte hain'):''],[t('loc'),two(c.p)],[t('fee'),two(c.f)||(course?(ci()?'Ask before you join':'Judne se pehle poochhein'):'')],[t('note'),two(c.w)]])}<p class="src${c.v===1?' v':''}">${c.v===1?(ci()?`Read on the official site on ${dm(CHECK)}. The list of open posts changes every day, so see it there.`:`${dm(CHECK)} ko official site ki jaankari se likha gaya. Khuli post roz badalti hain, isliye taza list wahin dekhein.`):`${esc(t('rep'))} (${dm(CHECK)}).`}</p>${steps(c.id,(course?TSTEP:CSTEP).map(two))}${course?'':`<h2 class="grp" style="margin:6px 0 0">${esc(pl)}</h2><div class="tiles">${link(lkIn(c.n),'',`<span>LinkedIn</span>${ic('next')}`,{n:c.n+', '+pl})}${link(nkIn(c.n),'',`<span>Naukri.com</span>${ic('next')}`,{n:c.n+', '+pl})}</div>`}<label class="apd"><input type="checkbox" data-ap="${c.id}"${applied.includes(c.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(cWarn())}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(coCard).join('')}</div>`:''}</div><div class="act">${link(c.u,'bt p',`${esc(t('site'))} ${ic('next')}`,{n:en(c.n)})}</div>`;
 }
 const farBtn=()=>S.q&&S.st&&!far?`<button type="button" class="bt" data-far style="width:100%;margin-top:12px">${ic('search')}${esc(t('far'))}</button>`:'';
 
@@ -442,10 +443,10 @@ function viewJobs(){
 const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
 const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p>Your Career. Your Future. Your Astra.</p></div>`;
 
-const benefit=s=>s.b?two(s.b):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
-const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(s.t)}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
+const benefit=s=>s.b?two(s.b):s.f[0]==='text'?en(s.f[1]):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
+const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(en(s.t))}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
 function viewSchemes(){
-  const q=S.q.toLowerCase(),f=s=>(!S.sk||s.k===S.sk)&&(!q||(s.t+benefit(s)+two(s.w)+sName(s.s)).toLowerCase().includes(q));
+  const q=S.q.toLowerCase(),f=s=>(!S.sk||s.k===S.sk)&&(!q||(s.t+' '+en(s.t)+benefit(s)+two(s.w)+sName(s.s)).toLowerCase().includes(q));
   const st=SC.filter(s=>s.s===S.st&&f(s)),ct=SC.filter(s=>s.s==='IN'&&f(s)),ot=SC.filter(s=>s.s!=='IN'&&s.s!==S.st&&mineS(s.s)&&f(s));
   let h=`<div class="chips scroll">${['',...Object.keys(SK)].map(k=>`<button type="button" data-sk="${k}" aria-pressed="${S.sk===k}">${esc(k?SK[k][ci()]:t('all'))}</button>`).join('')}</div>`;
   const ms=c=>['AN','DH','CH','LA','LD'].includes(c)?'https://www.myscheme.gov.in/find-scheme':'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[c].n);
@@ -475,8 +476,8 @@ function notices(q){
 const LG={board:['Board 10th, 12th','Board 10th, 12th'],tet:['TET','TET'],recruit:['Bharti','Recruitment'],entrance:['JEE, NEET, NET','JEE, NEET, NET']};
 const gOf=l=>l.g||(/TET/.test(l.n)?'tet':'recruit');
 function viewLinks(){
-  const q=S.q.toLowerCase(),f=l=>mineS(l.s)&&(!lg||gOf(l)===lg)&&(!q||q.split(/\s+/).every(w=>(l.n+' '+sName(l.s)+' '+l.l.map(a=>a[0]).join(' ')).toLowerCase().includes(w)));
-  const row=l=>`<article class="row">${l.s!=='IN'&&l.s!==S.st?`<p>${esc(sName(l.s))}</p>`:''}<h3>${esc(l.n)}</h3>${l.ok?'':`<p>${ci()?'Did not open during our check. Try from India.':'Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.'}</p>`}<div class="btns">${l.l.map(a=>link(a[1],'',esc(a[0]),{n:l.n+': '+a[0]})).join('')}</div></article>`;
+  const q=S.q.toLowerCase(),f=l=>mineS(l.s)&&(!lg||gOf(l)===lg)&&(!q||q.split(/\s+/).every(w=>(l.n+' '+en(l.n)+' '+sName(l.s)+' '+l.l.map(a=>a[0]+' '+en(a[0])).join(' ')).toLowerCase().includes(w)));
+  const row=l=>`<article class="row">${l.s!=='IN'&&l.s!==S.st?`<p>${esc(sName(l.s))}</p>`:''}<h3>${esc(en(l.n))}</h3>${l.ok?'':`<p>${ci()?'Did not open during our check. Try from India.':'Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.'}</p>`}<div class="btns">${l.l.map(a=>link(a[1],'',esc(en(a[0])),{n:en(l.n)+': '+en(a[0])})).join('')}</div></article>`;
   const sec=(n,a)=>a.length?`<h2 class="grp">${esc(n)} <small>${a.length}</small></h2><div class="list">${a.map(row).join('')}</div>`:'';
   const ex=EXAMS.filter(e=>e[0]>=TODAY&&(!q||e[1].toLowerCase().includes(q)));
   const pick=`<div class="chips scroll">${['',...Object.keys(LG)].map(k=>`<button type="button" data-lg="${k}" aria-pressed="${lg===k}">${esc(k?LG[k][ci()]:t('all'))}</button>`).join('')}</div>${S.st?'':`<button type="button" class="bt p" data-place style="width:100%;margin-top:8px">${ic('pin')}${esc(t('place'))}</button>`}`;
@@ -537,7 +538,7 @@ function draw(){
   persist();
 }
 function setLang(l){
-  S.lang=T[l]?l:'hl';
+  S.lang=T[l]?l:'en';
   const r=document.documentElement;r.lang=S.lang==='hl'?'hi-Latn':S.lang;r.dir=S.lang==='ur'?'rtl':'ltr';
   const f=FONT[S.lang];
   if(f){$('#ff').href=`https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=${f}:wght@400;500;600;700&display=swap`;r.style.setProperty('--f',`"Anek Latin","${f.replace(/\+/g,' ')}",system-ui,sans-serif`)}else r.style.removeProperty('--f');
@@ -576,7 +577,7 @@ function autoPlace(){
   setTimeout(jaNoLoc,40000);
 }
 function drawLang(){
-  const o=['hl','hi','en',...Object.keys(T).filter(k=>!['hl','hi','en'].includes(k))];
+  const o=['en','hi','as','bn','hl',...Object.keys(T).filter(k=>!['en','hi','as','bn','hl'].includes(k))];
   $('#langD').innerHTML=`<div class="hd"><h2>${esc(t('lang'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd langs">${o.map(k=>`<button type="button" data-lang="${k}" lang="${k==='hl'?'hi-Latn':k}" aria-pressed="${S.lang===k}">${esc(T[k]._)}</button>`).join('')}</div>`;
 }
 const steps=(id,a)=>`<section class="st"><h2>${esc(t('how'))}</h2><ol>${a.map((s,i)=>`<li><label><input type="checkbox" data-tick="${id}:${i}"${(ticks[id]||[]).includes(i)?' checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ol></section>`;
@@ -587,7 +588,7 @@ function shareText(id){
   const j=J.find(x=>x.id===id),n=NW.find(x=>x.id===id);
   if(j)return `${tt(j.t)}, ${tt(j.o)}${j.n?': '+t('posts',{n:num(j.n)}):''}${j.l?`, ${t('last')} ${dm(j.l)}`:''}\n${pageUrl('naukri',J,x=>x.o+' '+x.t,j)}`;
   if(n)return two(n.t)+'\n'+(n.k==='new'?SITE:pageUrl('khabar',NW.filter(x=>x.k!=='new'),x=>x.t[1],n));
-  const c=CO.find(x=>x.id===id);if(c)return c.n+': '+two(c.r)+'\n'+SITE+'company/'+c.id.slice(2)+'/';
+  const c=CO.find(x=>x.id===id);if(c)return en(c.n)+': '+two(c.r)+'\n'+SITE+'company/'+c.id.slice(2)+'/';
   return 'JobAstra\n'+SITE;
 }
 function share(id){
@@ -604,12 +605,12 @@ function jobPage(j){
   const like=J.filter(o=>o.id!==j.id&&alive(o)&&(o.s===j.s||o.s==='IN'||o.s===S.st)&&canApply(o)).map(o=>[(o.k===j.k?3:0)+(o.s===j.s?2:0)+o.q.filter(q=>j.q.includes(q)).length+(o.d&&o.d===j.d?3:0),o]).filter(a=>a[0]>2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
   const own=j.k==='company'&&j.u,src=j.r?j.r[1]:own?j.u:j.s==='IN'?'https://www.freejobalert.com/government-jobs/':'https://www.freejobalert.com/state-government-jobs/';
   const u=j.u||src;
-  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),x.loc||where(j)],[t('send'),x.send],[t('mode'),t(j.m)]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
+  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),en(x.loc||'')||where(j)],[t('send'),en(x.send||'')],[t('mode'),t(j.m)]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
 }
 function schPage(s){
   const u=s.u||(P[s.s]&&!['AN','DH','CH','LA','LD'].includes(s.s)?'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[s.s].n):'https://www.myscheme.gov.in/find-scheme');
-  const st=s.h?[t('c1'),s.doc?`${t('docs')}: ${s.doc}`:t('c2'),two(s.h),t('c4')]:[t('c1'),t('c2'),t('c3'),t('c4')];
-  return head(sName(s.s),s.id)+`<div class="pg"><div><h1>${esc(s.t)}</h1><p class="org">${esc(sName(s.s))}</p></div>${dl([[t('benefit'),benefit(s)],[t('gets'),two(s.w)||(ci()?'See the official page':'Official page par dekhein')],[t('docs'),s.doc]])}<p class="src${s.off?' v':''}">${s.off?(ci()?`Read on the government's myScheme page on ${dm(CHECK)}.`:`${dm(CHECK)} ko sarkari myScheme page par padha gaya.`):(ci()?`Amount from ${s.src||'guides published in 2026'}. Rules change, so confirm on the official page.`:`Raashi ki jaankari: ${s.src||'2026 ki guide'}. Niyam badalte hain, isliye official page par milayein.`)}</p>${steps(s.id,st)}</div><div class="act">${link(u,'bt p',`${esc(t('site'))} ${ic('next')}`,{n:s.t})}</div>`;
+  const st=s.h?[t('c1'),s.doc?`${t('docs')}: ${en(s.doc)}`:t('c2'),two(s.h),t('c4')]:[t('c1'),t('c2'),t('c3'),t('c4')];
+  return head(sName(s.s),s.id)+`<div class="pg"><div><h1>${esc(en(s.t))}</h1><p class="org">${esc(sName(s.s))}</p></div>${dl([[t('benefit'),benefit(s)],[t('gets'),two(s.w)||(ci()?'See the official page':'Official page par dekhein')],[t('docs'),en(s.doc||'')]])}<p class="src${s.off?' v':''}">${s.off?(ci()?`Read on the government's myScheme page on ${dm(CHECK)}.`:`${dm(CHECK)} ko sarkari myScheme page par padha gaya.`):(ci()?`Amount from ${s.src||'guides published in 2026'}. Rules change, so confirm on the official page.`:`Raashi ki jaankari: ${s.src||'2026 ki guide'}. Niyam badalte hain, isliye official page par milayein.`)}</p>${steps(s.id,st)}</div><div class="act">${link(u,'bt p',`${esc(t('site'))} ${ic('next')}`,{n:en(s.t)})}</div>`;
 }
 const NEWS=/(^|\.)(freejobalert\.com|sarkariexam\.com|jobassam\.in|assamcareer\.com)$/,PRIV=/(^|\.)(naukri\.com|linkedin\.com)$/,GOV=/\.(gov|nic)\.in$/;
 function goPage(g){
@@ -652,7 +653,7 @@ document.addEventListener('click',e=>{
   else if('more'in d){lim[d.more]=(lim[d.more]||20)+30;draw()}
   else if('open'in d){drawFilter();$('#filterD').showModal()}
   else if(b.id==='langBtn'){drawLang();$('#langD').showModal()}
-  else if('lang'in d){setLang(d.lang);$('#langD').close();draw()}
+  else if('lang'in d){S.lp=true;setLang(d.lang);$('#langD').close();draw()}
   else if('close'in d)b.closest('dialog').close();
   else if('share'in d)share(d.share);
   else if('back'in d)closeDetail();
@@ -684,7 +685,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Z||$('.she
 window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[],news:[]}));
-function use(a,b,n,w){J=a.jobs;CHECK=a.checked;CH=w?.ch||{};SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;NT=n.notices||[];NTAT=n.updated||'';
+function use(a,b,n,w){J=a.jobs;CHECK=a.checked;CH=w?.ch||{};SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;TR=b.tr||TR;NT=n.notices||[];NTAT=n.updated||'';
   // New official notices join the news by themselves for a week.
   NW=[...(w?.news||[]),...nSort(NT.filter(fresh)).slice(0,12).map(x=>({id:goKey(x.u,{n:x.o}).replace('go-','n-x'),s:x.s,k:'new',d:x.d,h:TODAY,v:1,t:[x.t],b:[`Yeh suchna ${x.o} ki official site se aayi hai.`,`This notice is from the official site of ${x.o}.`],u:[x.o,x.u]}))];
   J.forEach(jobPage);NW.forEach(newsItem);SC.forEach(schPage);CO.forEach(coPage);viewLinks();draw()}
@@ -698,7 +699,7 @@ Promise.all([load('jobs.json'),load('schemes.json'),load('places.json'),load('i1
   if(APP&&window.JA?.ver){const v=JA.ver();if(v)load(SITE+'app.json').then(x=>{if(x.v>v){NEWV=String(x.n);draw()}}).catch(()=>{})}
   // The app shows its own copy at once, then takes the newest list from the website.
   if(APP)Promise.all([load(SITE+'jobs.json'),load(SITE+'schemes.json'),loadN(SITE+'notices.json'),loadN(SITE+'news.json')]).then(([a,b,n,x])=>{if(good(a,b)&&a.checked>=CHECK){if(!x.news?.length)x=w;use(a,b,n,x);store.set('data',{a,b,n,w:x})}}).catch(()=>{});
-}).catch(()=>{$('#view').innerHTML='<p class="empty">List load nahi hui. Internet dekhkar page dobara kholein.</p>'});
+}).catch(()=>{$('#view').innerHTML='<p class="empty">The list did not load. Check your internet and open the page again.</p>'});
 }
 </script>
 </body>

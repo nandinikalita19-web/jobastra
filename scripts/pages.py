@@ -9,13 +9,16 @@ ND = load('news')
 JD, NEWS, SD, P, I = load('jobs'), ND['news'], load('schemes'), load('places'), load('i18n')
 CHN = [(k, v) for k, v in {'whatsapp':'WhatsApp Channel','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube','x':'X','threads':'Threads','linkedin':'LinkedIn'}.items() if ND.get('ch', {}).get(k)]
 JOBS, CHECK, LINKS, SCH, CO = JD['jobs'], JD['checked'], SD['links'], SD['schemes'], SD.get('co', [])
-CK = {'bank':'Bank','ins':'Insurance','fin':'Finance, loan','it':'IT, office','shop':'Dukaan, delivery','care':'Hotel, airline','make':'Factory','course':'Course ke baad naukri'}
-CWARN = 'Asli company naukri dene ke liye paisa nahi leti. Koi maange to mana karein aur 1930 par call karein.'
+CK = {'bank':'Bank','ins':'Insurance','fin':'Finance, loans','it':'IT, office','shop':'Stores, delivery','care':'Hotels, airlines','make':'Factory','course':'Course, then a job'}
+CWARN = 'No genuine company takes money to give a job. If anyone asks, refuse and call 1930.'
 POSTED = dict(l.split('=') for l in (R/'data/posted.txt').read_text(encoding='utf8').split('\n') if '=' in l and l[0] != '#')
 NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5.5)))
 TODAY = os.environ.get('JA_TODAY') or NOW.date().isoformat()
 KEEP_JOB, KEEP_NEWS = 120, 45  # days a closed job or an old news page stays, marked as closed
-T = lambda k, l='hl': I[l][k]
+T = lambda k, l='en': I[l][k]
+H = lambda k: I['hl'][k]
+TR = SD.get('tr', {})
+tr = lambda x: TR.get(x, x)
 e = lambda s: html.escape(str(s), quote=True)
 D = datetime.date.fromisoformat
 days = lambda s: (D(s) - D(TODAY)).days
@@ -24,7 +27,7 @@ dm = lambda s: f'{D(s).day} {MON[D(s).month-1]} {D(s).year}'
 dsh = lambda s: f'{D(s).day} {MON[D(s).month-1][:3]} {D(s).year}'
 QUAL = {'8':'8th','10':'10th','12':'12th','iti':'ITI','dip':'Diploma','grad':'Graduate','eng':'B.Tech / B.E','pg':'PG','med':'Medical','law':'Law','phd':'PhD'}
 TYPES = {'state':'State','central':'Central','bank':'Bank','railway':'Railway','police':'Police','defence':'Defence','teaching':'Teaching','medical':'Medical','psu':'PSU','court':'Court','research':'Research','company':'Company'}
-NTAG = {'elaan':'Bharti ka elaan','notice':'Notice ka intezaar','form':'Form ki tareekh','exam':'Exam','cal':'Calendar','post':'JobAstra ki suchna'}
+NTAG = {'elaan':'Announced','notice':'Notice awaited','form':'Form dates','exam':'Exam','cal':'Calendar','post':'From JobAstra'}
 
 def num(n):
     s = str(n)
@@ -32,9 +35,10 @@ def num(n):
     a, b = s[:-3], s[-3:]
     return ','.join(re.findall(r'\d{1,2}(?=(?:\d\d)*$)', a)) + ',' + b
 def en(s):  # the same small word list as the main page
+    if s in TR: return TR[s]
     for a, b in ((r' aur anya', ' and others'), (r'\((\d+) post Tezpur mein\)', r'(\1 posts in Tezpur)'), (r' ki post\b', ' posts'), (r' aur ', ' and '), ('Alag-alag post', 'Various posts'), ('form dobara khula', 'form reopened'), (r'\(mahila\)', '(women)'), ('APGCL ke liye', 'for APGCL')): s = re.sub(a, b, s)
     return s
-sname = lambda c: 'Poora India' if c == 'IN' else P[c]['n']
+sname = lambda c: 'All India' if c == 'IN' else P[c]['n']
 ename = lambda c: 'India' if c == 'IN' else P[c]['n']
 SU = {c: slug(v['n']) for c, v in P.items()}
 closed = lambda j: bool(j['l']) and j['l'] < TODAY
@@ -95,7 +99,7 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
     here = path.startswith('rajya/') or len(crumbs) == 1  # on job and news pages the heading right below says it already
     cr = '<span aria-hidden="true">/</span>'.join([f'<a href="{up}{p}">{e(n)}</a>' for n, p in [('JobAstra', '')] + crumbs[:-1]] + ([f'<span>{e(crumbs[-1][0])}</span>'] if here else []))
     out = f'''<!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -114,13 +118,13 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
 <link rel="stylesheet" href="{up}page.css">
 {js}</head>
 <body>
-<header class="top"><div><a href="{up}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 23 5M15 4h9v9"/><path d="M4 16v8h8" opacity=".55"/></svg>JobAstra</a><a href="{up}naukri/">Sabhi naukri</a></div></header>
+<header class="top"><div><a href="{up}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 23 5M15 4h9v9"/><path d="M4 16v8h8" opacity=".55"/></svg>JobAstra</a><a href="{up}naukri/">All jobs</a></div></header>
 <main>
-<nav class="crumb" aria-label="Aap yahan hain">{cr}</nav>
+<nav class="crumb" aria-label="You are here">{cr}</nav>
 {body}
 <p class="nt">{e(warn or T('warn'))}</p>
-{'<div><p class="soft">JobAstra ko yahan bhi follow karein</p><div class="ch" style="margin-top:6px">' + ''.join(f'<a href="{e(ND["ch"][k])}" target="_blank" rel="noopener">{v}</a>' for k, v in CHN) + '</div></div>' if CHN else ''}
-<p class="soft">JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein. Naukri ki list {dm(CHECK)} ko dekhi gayi.</p>
+{'<div><p class="soft">Follow JobAstra here too</p><div class="ch" style="margin-top:6px">' + ''.join(f'<a href="{e(ND["ch"][k])}" target="_blank" rel="noopener">{v}</a>' for k, v in CHN) + '</div></div>' if CHN else ''}
+<p class="soft">JobAstra is not a government site. Always confirm on the official site before you fill a form. Jobs checked on {dm(CHECK)}.</p>
 </main>
 </body>
 </html>
@@ -130,16 +134,16 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
     if index: MAP.append((url, lastmod or CHECK))
 
 def when(j):
-    if closed(j): return 'Form band ho gaya'
-    if j['a'] == 'soon': return 'Form jaldi khulega'
-    if soon(j): return f"Form {dm(j['a'])} se"
-    return f"Last date {dm(j['l'])}" if j['l'] else 'Last date notice mein dekhein'
-jl = lambda j, up: f'''<a href="{up}naukri/{JU[j['id']]}/"><b>{e(j['t'])}</b><small>{e(j['o'])}{', ' + num(j['n']) + ' post' if j['n'] else ''}, {e(sname(j['s']))}</small><small><em>{e(when(j))}</em></small></a>'''
-nl = lambda n, up: f'''<a href="{up}khabar/{NU[n['id']]}/"><b>{e(n['t'][0])}</b><small>{e(sname(n['s']))}, {NTAG[n['k']]}</small></a>'''
+    if closed(j): return 'Form closed'
+    if j['a'] == 'soon': return 'Form opens soon'
+    if soon(j): return f"Opens {dm(j['a'])}"
+    return f"Last date {dm(j['l'])}" if j['l'] else 'See the notice for the last date'
+jl = lambda j, up: f'''<a href="{up}naukri/{JU[j['id']]}/"><b>{e(en(j['t']))}</b><small>{e(en(j['o']))}{', ' + num(j['n']) + (' post' if j['n'] == 1 else ' posts') if j['n'] else ''}, {e(sname(j['s']))}</small><small><em>{e(when(j))}</em></small></a>'''
+nl = lambda n, up: f'''<a href="{up}khabar/{NU[n['id']]}/"><b>{e(n['t'][1])}</b><small>{e(sname(n['s']))}, {NTAG[n['k']]}</small></a>'''
 ls = lambda a: '<div class="ls">' + ''.join(a) + '</div>'
 def table(rows): return '<div class="card"><dl>' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in rows if a and b) + '</dl></div>'
 host = lambda u: urllib.parse.urlsplit(u).hostname.removeprefix('www.')
-wa = lambda title, path: f'<a class="bt" href="https://wa.me/?text={urllib.parse.quote(title + chr(10) + SITE + path)}" target="_blank" rel="noopener">WhatsApp par bhejein</a>'
+wa = lambda title, path: f'<a class="bt" href="https://wa.me/?text={urllib.parse.quote(title + chr(10) + SITE + path)}" target="_blank" rel="noopener">Share on WhatsApp</a>'
 out = lambda u, c, t: f'<a class="{c}" href="{e(u)}" target="_blank" rel="noopener">{t}</a>'
 STEP = {'online':['s1','o2','o3','o4','o5','o6'], 'offline':['s1','f2','f3','f4','f5'], 'walkin':['s1','w2','w3']}
 
@@ -159,105 +163,105 @@ def job(j):
     elif a: lead += f" Form {dm(a)} se khulega."; lead2 += f" Applications open on {dm(a)}."
     else: lead += ' Form ki tareekh abhi nahi aayi.'; lead2 += ' Application dates are not out yet.'
     src = j['r'] if j.get('r') else ['FreeJobAlert', 'https://www.freejobalert.com/government-jobs/' if j['s'] == 'IN' else 'https://www.freejobalert.com/state-government-jobs/']
-    trust = (f"<p class=\"ok\">{e(T('ver'))}, {dm(CHECK)}.{' ' + out(src[1], '', 'Official notice kholein') if j.get('r') else ''}</p>" if j['v'] == 1 else f"<p class=\"nt\">{e(T('rep'))}. Khabar ka source: {out(src[1], '', e(src[0]))}.</p>")
+    trust = (f"<p class=\"ok\">{e(T('ver'))}, {dm(CHECK)}.{' ' + out(src[1], '', 'Open the official notice') if j.get('r') else ''}</p>" if j['v'] == 1 else f"<p class=\"nt\">{e(T('rep'))}. Source: {out(src[1], '', e(src[0]))}.</p>")
     u = j['u'] or src[1]
-    label = 'Apply ki official site kholein' if j['u'] and j['m'] == 'online' else 'Official notice kholein' if j['u'] else f"Notice ka link dekhein ({src[0]})"
-    head = 'Form band ho gaya' if closed(j) else 'Form jaldi khulega' if j['a'] == 'soon' else f'Form khulega: {dm(a)}' if soon(j) else f'Last date: {dm(l)}' if l else 'Last date notice mein dekhein'
-    rows = [('Post', j['t']), ('Vibhag', j['o']), ('Kitni post', n), ('Form kab se', dm(a) if a else ''), (T('last'), dm(l) if l else ''), (T('who'), q or T('see')), (T('age'), x.get('age')), (T('fee'), x.get('fee')), (T('sel'), x.get('sel')), (T('pay'), x.get('pay')), ('Exam', x.get('exam')), (T('loc'), x.get('loc', loc)), (T('send'), x.get('send')), (T('mode'), T(j['m'])), (T('note'), x.get('note')), (', '.join(T(k) for k in ('age', 'fee', 'sel', 'pay') if not x.get(k)), T('see'))]
-    E = lambda k: T(k, 'en')
-    rows2 = [('Post', t2), ('Organisation', o2), ('Posts', n), ('Opens', dm(a) if a else ''), (E('last'), dm(l) if l else ''), (E('who'), q), (E('age'), y.get('age')), (E('fee'), y.get('fee')), (E('sel'), y.get('sel')), (E('pay'), y.get('pay')), ('Exam', y.get('exam')), (E('loc'), y.get('loc', loc.replace('Poora India', 'All India'))), (E('send'), y.get('send')), (E('mode'), E(j['m'])), (E('note'), y.get('note'))]
+    label = 'Open the official site to apply' if j['u'] and j['m'] == 'online' else 'Open the official notice' if j['u'] else f"See the notice link ({src[0]})"
+    head = 'Form closed' if closed(j) else 'Form opens soon' if j['a'] == 'soon' else f'Form opens: {dm(a)}' if soon(j) else f'Last date: {dm(l)}' if l else 'See the notice for the last date'
+    rows = [('Post', j['t']), ('Vibhag', j['o']), ('Kitni post', n), ('Form kab se', dm(a) if a else ''), (H('last'), dm(l) if l else ''), (H('who'), q or H('see')), (H('age'), x.get('age')), (H('fee'), x.get('fee')), (H('sel'), x.get('sel')), (H('pay'), x.get('pay')), ('Exam', x.get('exam')), (H('loc'), x.get('loc', loc)), (H('send'), x.get('send')), (H('mode'), H(j['m'])), (H('note'), x.get('note')), (', '.join(H(k) for k in ('age', 'fee', 'sel', 'pay') if not x.get(k)), H('see'))]
+    E = T
+    rows2 = [('Post', t2), ('Organisation', o2), ('Posts', n), ('Opens', dm(a) if a else ''), (E('last'), dm(l) if l else ''), (E('who'), q or E('see')), (E('age'), y.get('age')), (E('fee'), y.get('fee')), (E('sel'), y.get('sel')), (E('pay'), y.get('pay')), ('Exam', y.get('exam')), (E('loc'), y.get('loc', loc.replace('Poora India', 'All India'))), (E('send'), tr(y.get('send', ''))), (E('mode'), E(j['m'])), (E('note'), y.get('note')), (', '.join(E(k) for k in ('age', 'fee', 'sel', 'pay') if not y.get(k)), E('see'))]
     like = sorted((( (3 if o['k'] == j['k'] else 0) + (2 if o['s'] == j['s'] else 0) + len(set(o['q']) & set(j['q'])), o) for o in OPEN if o['id'] != j['id'] and o['s'] in (j['s'], 'IN')), key=lambda z: -z[0])[:6]
-    acts = '' if closed(j) else f'<div class="acts" id="ap">{out(u, "bt p", e(label) + " (" + e(host(u)) + ")")}<a class="bt" href="{up}#{j["id"]}">Save karne ke liye kholein</a>{wa(j["t"] + ", " + j["o"] + (": " + n + " post" if n else "") + (", last date " + dm(l) if l else ""), "naukri/" + JU[j["id"]] + "/")}</div>'
+    acts = '' if closed(j) else f'<div class="acts" id="ap">{out(u, "bt p", e(label) + " (" + e(host(u)) + ")")}<a class="bt" href="{up}#{j["id"]}">Open to save this job</a>{wa(t2 + ", " + o2 + (": " + n + " posts" if n else "") + (", last date " + dm(l) if l else ""), "naukri/" + JU[j["id"]] + "/")}</div>'
     steps = '' if closed(j) else f"<h2>{e(T('how'))}</h2><div class=\"card\"><ol class=\"st\">" + ''.join(f'<li><span>{e(T(k))}</span></li>' for k in STEP[j['m']]) + '</ol></div>'
-    st = [('Naukri', 'naukri/')] + ([(sname(j['s']), f"rajya/{SU[j['s']]}/")] if j['s'] != 'IN' else [])
+    st = [('Jobs', 'naukri/')] + ([(sname(j['s']), f"rajya/{SU[j['s']]}/")] if j['s'] != 'IN' else [])
     path = f"naukri/{JU[j['id']]}/"
     news = [z for z in LIVE if z['s'] == j['s'] and j['s'] != 'IN'][:3]
-    body = f'''<div><h1>{e(j['t'])}</h1><p class="org">{e(j['o'])}</p></div>
-<p>{e(lead)}</p>
-<div class="card key{' shut' if closed(j) else ''}" id="ky"{f' data-l="{l}"' if l else ''}><strong>{e(head)}</strong>{f'{n} post' if n else ''}</div>
+    body = f'''<div><h1>{e(t2)}</h1><p class="org">{e(o2)}</p></div>
+<p>{e(lead2)}</p>
+<div class="card key{' shut' if closed(j) else ''}" id="ky"{f' data-l="{l}"' if l else ''}><strong>{e(head)}</strong>{f'{n} ' + ('post' if j['n'] == 1 else 'posts') if n else ''}</div>
 {trust}
 {acts}
-<h2>Poori jaankari</h2>
-{table(rows)}
+<h2>Full details</h2>
+{table(rows2)}
 {steps}
-<section lang="en"><h2>In English</h2><p style="margin:6px 0 10px">{e(lead2)}</p>{table(rows2)}</section>
+<section lang="hi-Latn"><h2>Hinglish mein</h2><p style="margin:6px 0 10px">{e(lead)}</p>{table(rows)}</section>
 {'<h2>' + e(T('similar')) + '</h2>' + ls(jl(o, up) for _, o in like) if like else ''}
-{'<h2>' + e(sname(j['s'])) + ' ki khabar</h2>' + ls(nl(z, up) for z in news) if news else ''}
-<div class="ch"><a href="{up}naukri/">Sabhi naukri</a><a href="{up}khabar/">Naukri ki khabar</a>{f'<a href="{up}rajya/{SU[j["s"]]}/">{e(sname(j["s"]))} ka page</a>' if j['s'] != 'IN' else ''}</div>
-<script>(function(){{var k=document.getElementById('ky'),l=k.dataset.l;if(!l)return;var n=new Date(Date.now()+198e5).toISOString().slice(0,10);if(n>l){{k.className='card key shut';k.firstChild.textContent='Form band ho gaya';var a=document.getElementById('ap');if(a)a.hidden=true,a.style.display='none'}}}})()</script>'''
-    title = f"{j['o']} recruitment: {j['t']}" + (f', {n} post' if n else '') + (', form band' if closed(j) else f', last date {dsh(l)}' if l else '')
+{'<h2>News from ' + e(sname(j['s'])) + '</h2>' + ls(nl(z, up) for z in news) if news else ''}
+<div class="ch"><a href="{up}naukri/">All jobs</a><a href="{up}khabar/">Job news</a>{f'<a href="{up}rajya/{SU[j["s"]]}/">{e(sname(j["s"]))} page</a>' if j['s'] != 'IN' else ''}</div>
+<script>(function(){{var k=document.getElementById('ky'),l=k.dataset.l;if(!l)return;var n=new Date(Date.now()+198e5).toISOString().slice(0,10);if(n>l){{k.className='card key shut';k.firstChild.textContent='Form closed';var a=document.getElementById('ap');if(a)a.hidden=true,a.style.display='none'}}}})()</script>'''
+    title = f"{o2} recruitment: {t2}" + (f', {n} posts' if n else '') + (', closed' if closed(j) else f', last date {dsh(l)}' if l else '')
     ld = None
     if j['v'] == 1 and j['id'] in POSTED and j['u'] and l and not closed(j) and not soon(j):
         adr = {'@type': 'PostalAddress', 'addressCountry': 'IN'}
         if j['s'] != 'IN': adr['addressRegion'] = ename(j['s'])
         if j['c']: adr['addressLocality'] = j['c']
         ld = {'@context': 'https://schema.org', '@type': 'JobPosting', 'title': t2, 'description': '<p>' + e(lead2) + '</p><ul>' + ''.join(f'<li>{e(a_)}: {e(b_)}</li>' for a_, b_ in rows2 if b_) + '</ul>', 'datePosted': POSTED[j['id']], 'validThrough': l, 'hiringOrganization': {'@type': 'Organization', 'name': o2}, 'jobLocation': {'@type': 'Place', 'address': adr}, 'directApply': False}
-    page(path, title, lead, st + [(j['t'], path)], body, warn=CWARN if j['k'] == 'company' else None, index=rich(j), lastmod=max(CHECK, (D(l) + datetime.timedelta(1)).isoformat()) if closed(j) else CHECK, ld=ld)
+    page(path, title, lead2, st + [(t2, path)], body, warn=CWARN if j['k'] == 'company' else None, index=rich(j), lastmod=max(CHECK, (D(l) + datetime.timedelta(1)).isoformat()) if closed(j) else CHECK, ld=ld)
 
 def news(n):
     up, old = '../../', n['h'] < TODAY
     j = next((z for z in OPEN if z['id'] == n.get('j')), None)
     o = n['u'] if len(n['u']) > 1 else None
     rel = [z for z in LIVE if z['id'] != n['id'] and z['s'] == n['s']][:4]; rel += [z for z in LIVE if z['id'] != n['id'] and z not in rel][:6 - len(rel)]
-    acts = (f'<a class="bt p" href="{up}naukri/{JU[j["id"]]}/">Yeh naukri dekhein</a>' if j else '') + (out(o[1], 'bt' if j else 'bt p', f'{e(o[0])}: official site') if o else '')
-    acts += wa(n['t'][0], f"khabar/{NU[n['id']]}/")
-    crumbs = [('Naukri ki khabar', 'khabar/')] + ([(sname(n['s']), f"rajya/{SU[n['s']]}/")] if n['s'] != 'IN' else [])
+    acts = (f'<a class="bt p" href="{up}naukri/{JU[j["id"]]}/">See this job</a>' if j else '') + (out(o[1], 'bt' if j else 'bt p', f'{e(o[0])}: official site') if o else '')
+    acts += wa(n['t'][1], f"khabar/{NU[n['id']]}/")
+    crumbs = [('Job news', 'khabar/')] + ([(sname(n['s']), f"rajya/{SU[n['s']]}/")] if n['s'] != 'IN' else [])
     path = f"khabar/{NU[n['id']]}/"
-    body = f'''<div><p class="soft" style="margin-bottom:8px"><span class="tag">{NTAG[n['k']]}</span>{e(sname(n['s']))}, {dm(n['d'])}</p><h1>{e(n['t'][0])}</h1></div>
-{'<p class="card key shut"><strong>Yeh purani khabar hai</strong>Nayi jaankari ke liye official site dekhein.</p>' if old else ''}
-<p>{e(n['b'][0])}</p>
-{f'<p class="nt"><strong>{e(T("note"))}</strong>{e(n["w"][0])}</p>' if n.get('w') else ''}
+    body = f'''<div><p class="soft" style="margin-bottom:8px"><span class="tag">{NTAG[n['k']]}</span>{e(sname(n['s']))}, {dm(n['d'])}</p><h1>{e(n['t'][1])}</h1></div>
+{'<p class="card key shut"><strong>This is old news</strong>See the official site for the latest.</p>' if old else ''}
+<p>{e(n['b'][1])}</p>
+{f'<p class="nt"><strong>{e(T("note"))}</strong>{e(n["w"][1])}</p>' if n.get('w') else ''}
 {f'<p class="{"ok" if n["v"] == 1 else "nt"}">{e(T("ver" if n["v"] == 1 else "rep"))}.</p>' if n['v'] else ''}
 {f'<div class="acts">{acts}</div>' if acts else ''}
-{'<div><p class="soft">Khabar ka source</p><div class="ch" style="margin-top:6px">' + ''.join(out(z[1], '', e(z[0])) for z in n['r']) + '</div></div>' if n['r'] else ''}
-{f'<section lang="en"><h2>{e(n["t"][1])}</h2><p style="margin-top:6px">{e(n["b"][1])}</p><p style="margin-top:8px">{e(n["w"][1])}</p></section>' if n.get('w') else ''}
-{'<h2>Aur khabar</h2>' + ls(nl(z, up) for z in rel) if rel else ''}
-<div class="ch"><a href="{up}khabar/">Sabhi khabar</a><a href="{up}naukri/">Sabhi naukri</a>{f'<a href="{up}rajya/{SU[n["s"]]}/">{e(sname(n["s"]))} ka page</a>' if n['s'] != 'IN' else ''}</div>'''
-    page(path, n['t'][0] + ' | JobAstra', n['b'][0], crumbs + [(n['t'][0], path)], body, index=not old, lastmod=max(n['d'], CHECK))
+{'<div><p class="soft">Source</p><div class="ch" style="margin-top:6px">' + ''.join(out(z[1], '', e(z[0])) for z in n['r']) + '</div></div>' if n['r'] else ''}
+{f'<section lang="hi-Latn"><h2>{e(n["t"][0])}</h2><p style="margin-top:6px">{e(n["b"][0])}</p><p style="margin-top:8px">{e(n["w"][0])}</p></section>' if n.get('w') else ''}
+{'<h2>More news</h2>' + ls(nl(z, up) for z in rel) if rel else ''}
+<div class="ch"><a href="{up}khabar/">All news</a><a href="{up}naukri/">All jobs</a>{f'<a href="{up}rajya/{SU[n["s"]]}/">{e(sname(n["s"]))} page</a>' if n['s'] != 'IN' else ''}</div>'''
+    page(path, n['t'][1] + ' | JobAstra', n['b'][1], crumbs + [(n['t'][1], path)], body, index=not old, lastmod=max(n['d'], CHECK))
 
-cl = lambda c, up: f'''<a href="{up}company/{c['id'][2:]}/"><b>{e(c['n'])}</b><small>{e(c['r'][0])}</small></a>'''
-CSTEP = ['Resume taiyaar rakhein: naam, phone, padhai aur kaam ka anubhav. NCS ki site par muft banta hai.', 'Company ki site kholein aur location mein apna shehar ya rajya chunein.', 'Apni padhai aur anubhav se milti post kholein, poora padhein, phir Apply dabayein.', 'Interview ka message company ke official email ya number se aaya hai ya nahi, dekh lein. Kisi ko paisa na dein.']
-TSTEP = ['Official page par umar, padhai, fee aur training ki jagah dekhein.', 'Likhit mein poochhein: naukri pakki hai ya sirf madad milegi, aur beech mein chhodne par kya hoga.', 'Online register karein ya center par naam likhwayein. Aadhaar, marksheet, photo aur bank passbook saath rakhein.', 'Training poori karke certificate lein, phir company ke interview dein.']
+cl = lambda c, up: f'''<a href="{up}company/{c['id'][2:]}/"><b>{e(tr(c['n']))}</b><small>{e(c['r'][1])}</small></a>'''
+CSTEP = ['Keep a resume ready: name, phone, education and work experience. The NCS site makes one for free.', 'Open the company site and choose your city or state as the location.', 'Open a post that fits your education and experience, read it fully, then press Apply.', 'Check that any interview message is from the official email or number of the company. Pay nobody.']
+TSTEP = ['Check the age, education, fee and place of training on the official page.', 'Ask in writing: is the job assured or only helped with, and what happens if you leave midway.', 'Register online or at the centre. Carry Aadhaar, marksheets, a photo and your bank passbook.', 'Finish the training, take the certificate, then attend company interviews.']
 def comp(c):
     up, course, path = '../../', c['k'] == 'course', f"company/{c['id'][2:]}/"
     q, two = ', '.join(QUAL[k] for k in c['q']), lambda k, i: c[k][i] if c.get(k) else ''
-    rows = [('Kya hai' if course else 'Kaisi naukri', c['r'][0]), (T('who'), q or 'Har post ki alag, site par dekhein'), ('Fresher', 'Apply kar sakte hain' if c['fr'] else ''), (T('loc'), two('p', 0)), (T('fee'), two('f', 0) or ('Judne se pehle poochhein' if course else '')), (T('note'), two('w', 0))]
+    rows = [('Kya hai' if course else 'Kaisi naukri', c['r'][0]), (H('who'), q or 'Har post ki alag, site par dekhein'), ('Fresher', 'Apply kar sakte hain' if c['fr'] else ''), (H('loc'), two('p', 0)), (H('fee'), two('f', 0) or ('Judne se pehle poochhein' if course else '')), (H('note'), two('w', 0))]
     rows2 = [('What you get' if course else 'Kinds of jobs', c['r'][1]), ('Who can apply', q or 'Differs by post, see the site'), ('Freshers', 'Can apply' if c['fr'] else ''), ('Place', two('p', 1)), ('Fee', two('f', 1) or ('Ask before you join' if course else '')), ('Note', two('w', 1))]
-    lead = f"{c['n']}: {c['r'][0]}." + (f" {two('p', 0)}." if c.get('p') else '')
-    trust = f'<p class="ok">{dm(CHECK)} ko official site ki jaankari se likha gaya. Khuli post roz badalti hain, isliye taza list wahin dekhein.</p>' if c['v'] == 1 else f'<p class="nt">{e(T("rep"))}.</p>'
+    nm = tr(c['n']); lead = f"{nm}: {c['r'][1]}." + (f" {two('p', 1)}." if c.get('p') else '')
+    trust = f'<p class="ok">Written from the official site on {dm(CHECK)}. Open posts change every day, so see the live list there.</p>' if c['v'] == 1 else f'<p class="nt">{e(T("rep"))}.</p>'
     like = [x for x in CO if x['k'] == c['k'] and x['id'] != c['id']][:5]
-    body = f'''<div><h1>{e(c['n'])}{'' if course else ': naukri aur apply link'}</h1><p class="org">{e(CK[c['k']])}</p></div>
-{table(rows)}
+    body = f'''<div><h1>{e(nm)}{'' if course else ': jobs and apply link'}</h1><p class="org">{e(CK[c['k']])}</p></div>
+{table(rows2)}
 {trust}
-<div class="acts">{out(c['u'], 'bt p', 'Official site kholein (' + e(host(c['u'])) + ')')}<a class="bt" href="{up}#{c['id']}">Save karne ke liye kholein</a>{wa(c['n'] + ': ' + c['r'][0], path)}</div>
+<div class="acts">{out(c['u'], 'bt p', 'Open the official site (' + e(host(c['u'])) + ')')}<a class="bt" href="{up}#{c['id']}">Open to save</a>{wa(nm + ': ' + c['r'][1], path)}</div>
 <h2>{e(T('how'))}</h2><div class="card"><ol class="st">{''.join(f'<li><span>{e(z)}</span></li>' for z in (TSTEP if course else CSTEP))}</ol></div>
-<section lang="en"><h2>In English</h2><div style="margin-top:8px">{table(rows2)}</div></section>
+<section lang="hi-Latn"><h2>Hinglish mein</h2><div style="margin-top:8px">{table(rows)}</div></section>
 {'<h2>' + e(T('similar')) + '</h2>' + ls(cl(x, up) for x in like) if like else ''}
-<div class="ch"><a href="{up}company/">Sabhi company aur course</a><a href="{up}naukri/">Sabhi naukri</a></div>'''
-    page(path, (f"{c['n']}: training aur naukri" if course else f"{c['n']} careers: naukri, kaun apply kare, official link") + ' | JobAstra', lead, [('Company aur course', 'company/'), (c['n'], path)], body, warn=CWARN)
+<div class="ch"><a href="{up}company/">All companies and courses</a><a href="{up}naukri/">All jobs</a></div>'''
+    page(path, (f"{nm}: training and jobs" if course else f"{nm} careers: jobs, who can apply, official link") + ' | JobAstra', lead, [('Companies and courses', 'company/'), (nm, path)], body, warn=CWARN)
 
 def ben(s):
-    if s.get('b'): return s['b'][0]
-    k, v = s['f']; return v if k == 'text' else T(k).replace('{x}', v)
+    if s.get('b'): return s['b'][1]
+    k, v = s['f']; return tr(v) if k == 'text' else T(k).replace('{x}', v)
 def state(c):
     up, nm = '../../', P[c]['n']
     J = sorted((j for j in OPEN if j['s'] == c), key=lambda j: (soon(j), j['l'] or '9'))
     N, L, S = [n for n in LIVE if n['s'] == c], [l for l in LINKS if l['s'] == c], [s for s in SCH if s['s'] == c]
     path = f'rajya/{SU[c]}/'
-    links = ls(f'''<div class="rw"><b>{e(l['n'])}</b>{'' if l['ok'] else '<p>Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.</p>'}<div class="ch">{''.join(out(u, '', e(a)) for a, u in l['l'])}</div></div>''' for l in L)
-    sch = ls(f'''<div class="rw"><b>{e(s['t'])}</b><p>{e(ben(s))}{'. ' + e(s['w'][0]) if s.get('w') else ''}</p>{'<div class="ch">' + out(s['u'], '', 'Official page') + '</div>' if s.get('u') else ''}</div>''' for s in S)
+    links = ls(f'''<div class="rw"><b>{e(tr(l['n']))}</b>{'' if l['ok'] else '<p>It did not open during our check. Try from India.</p>'}<div class="ch">{''.join(out(u, '', e(tr(a))) for a, u in l['l'])}</div></div>''' for l in L)
+    sch = ls(f'''<div class="rw"><b>{e(tr(s['t']))}</b><p>{e(ben(s))}{'. ' + e(s['w'][1]) if s.get('w') else ''}</p>{'<div class="ch">' + out(s['u'], '', 'Official page') + '</div>' if s.get('u') else ''}</div>''' for s in S)
     posts = sum(j['n'] for j in J)
-    lead = f"{nm} ki {len(J)} naukri ki list, last date ke saath." if J else f'{nm} ki koi khuli naukri abhi hamari list mein nahi hai.'
-    lead += f" Neeche {nm} ke result aur bharti ke official link" + (' aur sarkari yojana' if S else '') + ' bhi hain.' if L else ''
-    body = f'''<h1>{e(nm)}: sarkari naukri, result aur yojana</h1>
+    lead = f"{len(J)} open {'job' if len(J) == 1 else 'jobs'} in {nm}, with last dates." if J else f'Our list has no open jobs in {nm} right now.'
+    if L: lead += f" Below are official links for {nm} results and recruitment" + (', and government schemes.' if S else '.')
+    body = f'''<h1>{e(nm)}: government jobs, results and schemes</h1>
 <p>{e(lead)}</p>
-{'<h2>Aane wali bharti ki khabar</h2>' + ls(nl(n, up) for n in N) if N else ''}
-{'<h2>Naukri</h2>' + ls(jl(j, up) for j in J) if J else ''}
-<div class="ch"><a href="{up}naukri/#poora-india">Poore India ki naukri</a><a href="{up}company/">Company aur course</a></div>
-{'<h2>Course ke baad naukri</h2>' + ls(cl(c_, up) for c_ in CO if c in c_['s']) if any(c in c_['s'] for c_ in CO) else ''}
-{'<h2>Result, admit card aur bharti ke official link</h2>' + links if L else ''}
-{'<h2>Sarkari yojana</h2>' + sch if S else ''}'''
-    page(path, f'{nm} govt jobs: sarkari naukri, result aur yojana | JobAstra', lead, [('Rajya', 'rajya/'), (nm, path)], body, index=bool(J or N))
+{'<h2>News of upcoming recruitment</h2>' + ls(nl(n, up) for n in N) if N else ''}
+{'<h2>Jobs</h2>' + ls(jl(j, up) for j in J) if J else ''}
+<div class="ch"><a href="{up}naukri/#poora-india">Jobs open to all India</a><a href="{up}company/">Companies and courses</a></div>
+{'<h2>Course, then a job</h2>' + ls(cl(c_, up) for c_ in CO if c in c_['s']) if any(c in c_['s'] for c_ in CO) else ''}
+{'<h2>Official links: results, admit cards, recruitment</h2>' + links if L else ''}
+{'<h2>Government schemes</h2>' + sch if S else ''}'''
+    page(path, f'{nm} govt jobs, results and schemes (sarkari naukri) | JobAstra', lead, [('States', 'rajya/'), (nm, path)], body, index=bool(J or N))
     return len(J), len(N)
 
 for d in ('naukri', 'khabar', 'rajya', 'company'): shutil.rmtree(DOC/d, ignore_errors=True)
@@ -267,19 +271,19 @@ for n in NEWS: news(n)
 for c in CO: comp(c)
 cnt = {c: state(c) for c in P}
 if CO:
-    lead = f"{sum(c['k'] != 'course' for c in CO)} company aur {sum(c['k'] == 'course' for c in CO)} training course, sabke official link ke saath. Fresher kahan apply kar sakte hain, yeh bhi likha hai."
-    page('company/', 'Company ki naukri aur course ke baad naukri: official link | JobAstra', lead, [('Company aur course', 'company/')], f'<h1>Company ki naukri aur course ke baad naukri</h1><p>{e(lead)}</p>' + ''.join(f'<h2>{e(v)}</h2>' + ls(cl(c, '../') for c in CO if c['k'] == k) for k, v in CK.items()), warn=CWARN)
+    lead = f"{sum(c['k'] != 'course' for c in CO)} companies and {sum(c['k'] == 'course' for c in CO)} training courses, all with official links. It also says where freshers can apply."
+    page('company/', 'Company jobs and training that leads to a job: official links | JobAstra', lead, [('Companies and courses', 'company/')], f'<h1>Company jobs, and training that leads to a job</h1><p>{e(lead)}</p>' + ''.join(f'<h2>{e(v)}</h2>' + ls(cl(c, '../') for c in CO if c['k'] == k) for k, v in CK.items()), warn=CWARN)
 O = sorted(OPEN, key=lambda j: (soon(j), j['l'] or '9'))
 near = [j for j in O if j['l'] and days(j['l']) <= 7 and not soon(j)]
-groups = [('poora-india', 'Poora India', [j for j in O if j['s'] == 'IN'])] + [(SU[c], P[c]['n'], [j for j in O if j['s'] == c]) for c in sorted(P, key=lambda c: P[c]['n'])]
-lead = f"{len(O)} naukri, {num(sum(j['n'] for j in O))} post. Har naukri ki last date, umar, fee aur apply karne ka tareeka."
-page('naukri/', f'Sarkari naukri ki list: {len(O)} bharti, last date ke saath | JobAstra', lead, [('Naukri', 'naukri/')], f'<h1>Sarkari naukri ki list</h1><p>{e(lead)}</p><div class="ch">' + ''.join(f'<a href="#{i}">{e(nm)} ({len(a)})</a>' for i, nm, a in groups if a) + '</div>' + ('<h2>7 din mein band hone wali</h2>' + ls(jl(j, '../') for j in near) if near else '') + ''.join(f'<h2 id="{i}">{e(nm)}</h2>' + ls(jl(j, '../') for j in a) for i, nm, a in groups if a))
-lead = 'Kaun si bharti aane wali hai, kiska notice baaki hai aur kaun sa exam kab hai. Har khabar ke saath source aur official site ka link.'
-page('khabar/', 'Naukri ki khabar: aane wali sarkari bharti, notice aur exam | JobAstra', lead, [('Naukri ki khabar', 'khabar/')], f'<h1>Naukri ki khabar</h1><p>{e(lead)}</p>' + ls(nl(n, '../') for n in LIVE))
-lead = 'Apna rajya chunein. Wahan ki naukri, aane wali bharti, result ke official link aur yojana ek page par.'
-page('rajya/', 'Rajya ke hisaab se sarkari naukri, result aur yojana | JobAstra', lead, [('Rajya', 'rajya/')], f'<h1>Apna rajya chunein</h1><p>{e(lead)}</p>' + ls(f'<a href="{SU[c]}/"><b>{e(P[c]["n"])}</b><small>{cnt[c][0]} naukri{", " + str(cnt[c][1]) + " khabar" if cnt[c][1] else ""}</small></a>' for c in sorted(P, key=lambda c: P[c]['n'])))
+groups = [('poora-india', 'All India', [j for j in O if j['s'] == 'IN'])] + [(SU[c], P[c]['n'], [j for j in O if j['s'] == c]) for c in sorted(P, key=lambda c: P[c]['n'])]
+lead = f"{len(O)} jobs, {num(sum(j['n'] for j in O))} posts. Last date, age, fee and how to apply for each one."
+page('naukri/', f'Government jobs list: {len(O)} openings with last dates (sarkari naukri) | JobAstra', lead, [('Jobs', 'naukri/')], f'<h1>List of government jobs</h1><p>{e(lead)}</p><div class="ch">' + ''.join(f'<a href="#{i}">{e(nm)} ({len(a)})</a>' for i, nm, a in groups if a) + '</div>' + ('<h2>Closing in 7 days</h2>' + ls(jl(j, '../') for j in near) if near else '') + ''.join(f'<h2 id="{i}">{e(nm)}</h2>' + ls(jl(j, '../') for j in a) for i, nm, a in groups if a))
+lead = 'Which recruitment is coming, which notice is awaited and when each exam is. Every item has its source and a link to the official site.'
+page('khabar/', 'Job news: upcoming government recruitment, notices and exams | JobAstra', lead, [('Job news', 'khabar/')], f'<h1>Job news</h1><p>{e(lead)}</p>' + ls(nl(n, '../') for n in LIVE))
+lead = 'Choose your state. Jobs, upcoming recruitment, official result links and schemes, all on one page.'
+page('rajya/', 'Government jobs, results and schemes by state | JobAstra', lead, [('States', 'rajya/')], f'<h1>Choose your state</h1><p>{e(lead)}</p>' + ls(f'<a href="{SU[c]}/"><b>{e(P[c]["n"])}</b><small>{cnt[c][0]} {"job" if cnt[c][0] == 1 else "jobs"}{", " + str(cnt[c][1]) + " news" if cnt[c][1] else ""}</small></a>' for c in sorted(P, key=lambda c: P[c]['n'])))
 MAP.insert(0, (SITE, CHECK))
 (DOC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{e(u)}</loc><lastmod>{m}</lastmod></url>\n' for u, m in MAP) + '</urlset>\n', encoding='utf8')
 (DOC/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf8')
-(DOC/'404.html').write_text(f'''<!DOCTYPE html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yeh page nahi mila | JobAstra</title><meta name="robots" content="noindex"><link rel="stylesheet" href="{SITE}page.css"></head><body><main style="padding-top:40px"><h1>Yeh page nahi mila</h1><p>Ho sakta hai yeh bharti purani ho gayi ho aur hata di gayi ho.</p><div class="acts"><a class="bt p" href="{SITE}naukri/">Sabhi naukri dekhein</a><a class="bt" href="{SITE}khabar/">Naukri ki khabar</a></div></main></body></html>\n''', encoding='utf8')
+(DOC/'404.html').write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | JobAstra</title><meta name="robots" content="noindex"><link rel="stylesheet" href="{SITE}page.css"></head><body><main style="padding-top:40px"><h1>Page not found</h1><p>This job may be old and already removed.</p><div class="acts"><a class="bt p" href="{SITE}naukri/">See all jobs</a><a class="bt" href="{SITE}khabar/">Job news</a></div></main></body></html>\n''', encoding='utf8')
 print(f'{len(JOBS)} jobs ({len(OPEN)} open, {sum(not rich(j) for j in JOBS)} not for search), {len(NEWS)} news, {len(P)} states, {len(MAP)} in sitemap')

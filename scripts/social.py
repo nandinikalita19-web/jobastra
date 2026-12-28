@@ -24,6 +24,7 @@ def fields(body):
     for part in re.split(r'^### ', body.replace('\r', ''), flags=re.M)[1:]:
         k, _, v = part.partition('\n'); v = v.strip(); f[k.strip()] = '' if v == '_No response_' else v
     return f
+E2 = lambda s: re.sub(r' aur anya', ' and others', s).replace(' aur ', ' and ')
 def cut(text, link, n):
     """Shortens the text to a network's limit and always keeps the link."""
     tail = '\n\n' + link if link else ''
@@ -71,7 +72,7 @@ def prepare():
     if job.exists():
         j = json.loads(job.read_text(encoding='utf8')); J = load('docs/jobs.json', {})['jobs']
         Q = {'8':'8th','10':'10th','12':'12th','iti':'ITI','dip':'Diploma','grad':'Graduate','eng':'B.Tech / B.E','pg':'PG','med':'Medical','law':'Law','phd':'PhD'}
-        text = '\n'.join(x for x in (f"{j['t']}: {j['n']} post" if j['n'] else j['t'], j['o'], 'Kaun: ' + ', '.join(Q[q] for q in j['q']), f"Last date: {dm(j['l'])}" if j['l'] else '') if x)
+        text = '\n'.join(x for x in (f"{E2(j['t'])}: {j['n']} posts" if j['n'] else E2(j['t']), E2(j['o']), 'Who can apply: ' + ', '.join(Q[q] for q in j['q']), f"Last date: {dm(j['l'])}" if j['l'] else '') if x)
         link, state, preview, app = SITE + 'naukri/' + url_of(J, lambda x: x['o'] + ' ' + x['t'])[j['id']] + '/', j['s'], False, False
     else:
         f = fields(os.environ.get('BODY', '')); P = load('docs/places.json', {})

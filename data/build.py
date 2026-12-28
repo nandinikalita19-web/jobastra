@@ -103,7 +103,11 @@ for p in R('company.txt','~'):
         if p[i]:c[k]=p[i:i+2]
     CO.append(c)
 assert len({c['id'] for c in CO})==len(CO)
-json.dump(dict(schemes=S,links=L,co=CO),open('../docs/schemes.json','w'),ensure_ascii=False)
+TR=dict(l.split('=',1) for l in open('tr.txt',encoding='utf8').read().split('\n') if l.strip())  # Hinglish = English
+HW=re.compile(r"\b(aur|ka|ki|ke|ko|mein|hai|bharti|sahayata|muft|kaagaz|praman|jaankari|sabhi|purane|chalu|suchna)\b",re.I)
+left=[x for x in [s[k] for s in S for k in('t','doc') if s.get(k)]+[l['n'] for l in L]+[a[0] for l in L for a in l['l']]+[c['n'] for c in CO] if HW.search(x) and x not in TR]
+assert not left,('data/tr.txt mein English likhein:',left)
+json.dump(dict(schemes=S,links=L,co=CO,tr=TR),open('../docs/schemes.json','w'),ensure_ascii=False)
 json.dump(P,open('../docs/places.json','w'),ensure_ascii=False)
 print('company',sum(c['k']!='course' for c in CO),'course',sum(c['k']=='course' for c in CO))
 print(len(jobs),len(S),len(L),sum(len(v['c']) for v in P.values()),miss,sum(j['n'] for j in jobs),{k:sum(1 for j in jobs if j['s']==k) for k in P if not any(j['s']==k for j in jobs)})

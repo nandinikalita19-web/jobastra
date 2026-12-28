@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xff0c3c96);
         i.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);
         try { startActivity(i); }
-        catch (Exception e) { Toast.makeText(MainActivity.this, "Phone mein browser nahi mila", Toast.LENGTH_LONG).show(); }
+        catch (Exception e) { Toast.makeText(MainActivity.this, "No browser found on this phone", Toast.LENGTH_LONG).show(); }
         return true;
       }
     });
