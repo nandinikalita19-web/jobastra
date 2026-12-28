@@ -2,9 +2,13 @@ package in.jobastra.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.location.*;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.*;
 import android.webkit.*;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.*;
 
@@ -17,7 +21,7 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     w = new WebView(this);
-    setContentView(w);
+    frame();
     w.setBackgroundColor(0);
     WebSettings s = w.getSettings();
     s.setJavaScriptEnabled(true);
@@ -53,6 +57,38 @@ public class MainActivity extends Activity {
     });
     w.addJavascriptInterface(new Bridge(), "JA");
     if (b == null || w.restoreState(b) == null) w.loadUrl(HOME + go(getIntent()));
+  }
+
+  /** From Android 15 the app is drawn behind the status and navigation bars. This keeps the page clear of them and of the keyboard. */
+  void frame() {
+    final FrameLayout top = new FrameLayout(this), body = new FrameLayout(this);
+    top.setBackgroundColor(getColor(R.color.top));
+    body.setBackgroundColor(getColor(R.color.card));
+    body.addView(w);
+    top.addView(body);
+    setContentView(top);
+    top.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+      @Override public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+        if (Build.VERSION.SDK_INT >= 30) {
+          Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+          top.setPadding(i.left, i.top, i.right, 0);
+          body.setPadding(0, 0, 0, i.bottom);
+          return WindowInsets.CONSUMED;
+        }
+        top.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), 0);
+        body.setPadding(0, 0, 0, in.getSystemWindowInsetBottom());
+        return in.consumeSystemWindowInsets();
+      }
+    });
+    if (Build.VERSION.SDK_INT >= 35) {
+      getWindow().setNavigationBarContrastEnforced(false);
+      boolean night = (getResources().getConfiguration().uiMode & 0x30) == 0x20;
+      int light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+      top.getWindowInsetsController().setSystemBarsAppearance(night ? 0 : light, light);
+    }
+    if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, new android.window.OnBackInvokedCallback() {
+      @Override public void onBackInvoked() { back(); }
+    });
   }
 
   static String go(Intent i) {
@@ -146,7 +182,9 @@ public class MainActivity extends Activity {
     if (c == 5) w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + (r.length > 0 && r[0] == 0) + ")", null);
   }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); w.saveState(b); }
-  @Override public void onBackPressed() {
+  /** Android 12 and older. Newer versions use the callback above. */
+  @Override public void onBackPressed() { back(); }
+  void back() {
     w.evaluateJavascript("window.jaBack?window.jaBack():0", new ValueCallback<String>() {
       @Override public void onReceiveValue(String v) { if (!"1".equals(v)) finish(); }
     });

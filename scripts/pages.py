@@ -124,7 +124,7 @@ def page(path, title, desc, crumbs, body, index=True, lastmod=None, ld=None, war
 {body}
 <p class="nt">{e(warn or T('warn'))}</p>
 {'<div><p class="soft">Follow JobAstra here too</p><div class="ch" style="margin-top:6px">' + ''.join(f'<a href="{e(ND["ch"][k])}" target="_blank" rel="noopener">{v}</a>' for k, v in CHN) + '</div></div>' if CHN else ''}
-<p class="soft">JobAstra is not a government site. Always confirm on the official site before you fill a form. Jobs checked on {dm(CHECK)}.</p>
+<p class="soft">JobAstra is not a government site. Always confirm on the official site before you fill a form. Jobs checked on {dm(CHECK)}. <a href="{up}about/">About and sources</a>, <a href="{up}privacy/">privacy policy</a>.</p>
 </main>
 </body>
 </html>
@@ -264,7 +264,7 @@ def state(c):
     page(path, f'{nm} govt jobs, results and schemes (sarkari naukri) | JobAstra', lead, [('States', 'rajya/'), (nm, path)], body, index=bool(J or N))
     return len(J), len(N)
 
-for d in ('naukri', 'khabar', 'rajya', 'company'): shutil.rmtree(DOC/d, ignore_errors=True)
+for d in ('naukri', 'khabar', 'rajya', 'company', 'privacy', 'about'): shutil.rmtree(DOC/d, ignore_errors=True)
 (DOC/'page.css').write_text(CSS, encoding='utf8')
 for j in JOBS: job(j)
 for n in NEWS: news(n)
@@ -282,6 +282,20 @@ lead = 'Which recruitment is coming, which notice is awaited and when each exam 
 page('khabar/', 'Job news: upcoming government recruitment, notices and exams | JobAstra', lead, [('Job news', 'khabar/')], f'<h1>Job news</h1><p>{e(lead)}</p>' + ls(nl(n, '../') for n in LIVE))
 lead = 'Choose your state. Jobs, upcoming recruitment, official result links and schemes, all on one page.'
 page('rajya/', 'Government jobs, results and schemes by state | JobAstra', lead, [('States', 'rajya/')], f'<h1>Choose your state</h1><p>{e(lead)}</p>' + ls(f'<a href="{SU[c]}/"><b>{e(P[c]["n"])}</b><small>{cnt[c][0]} {"job" if cnt[c][0] == 1 else "jobs"}{", " + str(cnt[c][1]) + " news" if cnt[c][1] else ""}</small></a>' for c in sorted(P, key=lambda c: P[c]['n'])))
+REPO = 'https://github.com/nandinikalita19-web/jobastra/issues'
+PRIV = [
+ ('No account, no name, no phone number', 'You can use JobAstra without signing in. The app does not ask for your name, phone number, email, Aadhaar or any document.'),
+ ('What stays on your phone', 'Your state, district, city, education, language, saved jobs, applied jobs, quiz score and notification setting are kept inside the app on your phone. JobAstra does not receive them. If backup is on in your phone, Android may keep a copy in your own Google account.'),
+ ('Location', 'Location is used only when you press "Find my location". The app asks Android for your approximate location once, finds your state and district on the phone itself, and does not send or save the location. You can say no and choose your state by hand.'),
+ ('Notifications', 'If you switch notifications on, the app checks the JobAstra website about every 8 hours for new jobs and reminds you about saved jobs. You can switch this off in the Saved tab or in phone settings.'),
+ ('What the internet connection shows', 'The app and website load lists from GitHub Pages, and some languages load a font from Google Fonts. Like any website, these services can see your IP address and phone type. Their own privacy policies apply.'),
+ ('Links to other sites', 'Links to government sites, companies, news sites, LinkedIn, Naukri.com and WhatsApp open outside JobAstra. What you type there goes to them, not to us.'),
+ ('Ads and tracking', 'JobAstra has no ads and no tracking tools today. If that changes, this page will change first.'),
+ ('Children', 'JobAstra is made for people looking for work and exams. It does not knowingly collect information from anyone, including children.'),
+ ('Delete everything', 'Uninstall the app, or open phone Settings, Apps, JobAstra, Storage, Clear data. We hold no copy.')]
+page('privacy/', 'Privacy policy | JobAstra', 'JobAstra has no account and collects no personal information. What stays on your phone, and what location and notifications are used for.', [('Privacy policy', 'privacy/')], '<h1>Privacy policy</h1><p>This policy is for the JobAstra app (in.jobastra.app) and this website. Date: 28 December 2026.</p>' + ''.join(f'<h2>{e(a)}</h2><p>{e(b)}</p>' for a, b in PRIV) + f'<h2>Questions</h2><p>Write to us here: {out(REPO, "", "JobAstra questions")}. What you write there is public, so do not share your phone number or documents.</p><section lang="hi-Latn"><h2>Hinglish mein</h2><p style="margin-top:6px">JobAstra mein account nahi banta aur aapka naam, number ya kaagaz nahi maanga jaata. Aapka rajya, padhai aur save ki hui naukri sirf aapke phone mein rehti hai. Location sirf button dabane par, sirf rajya aur zila pata karne ke liye use hoti hai aur kahin nahi bheji jaati. App hatane par sab mit jaata hai.</p></section>')
+HOSTS = sorted({host(u) for l in LINKS for _, u in l['l']} | {host(j['u']) for j in JOBS if j['u'] and j['v'] == 1})
+page('about/', 'About JobAstra and its sources | JobAstra', 'JobAstra is a private, independent app. It is not a government app. See where its information comes from.', [('About and sources', 'about/')], f'<h1>About JobAstra and its sources</h1><p class="nt"><strong>JobAstra is not a government app</strong>It is private and independent. It does not represent any government, department or recruiting body, and it does not accept applications. You always apply on the official site.</p><h2>Where the information comes from</h2><p>A green mark means the details were seen on the official site of the department. Everything else says "{e(T("rep"))}" and names its source. Official notices are read from department sites twice a day.</p><h2>Official sites used ({len(HOSTS)})</h2><div class="card"><p style="font-size:16px;line-height:1.7;overflow-wrap:anywhere">{", ".join(e(h) for h in HOSTS)}</p></div><h2>Found a mistake?</h2><p>Tell us here: {out(REPO, "", "report a mistake")}. This page is public, so do not share personal details.</p>')
 MAP.insert(0, (SITE, CHECK))
 (DOC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{e(u)}</loc><lastmod>{m}</lastmod></url>\n' for u, m in MAP) + '</urlset>\n', encoding='utf8')
 (DOC/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf8')

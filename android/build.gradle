@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' version '8.13.0' }
+android {
+  namespace 'in.jobastra.app'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'in.jobastra.app'
+    minSdk 24
+    targetSdk 36
+    versionCode 10
+    versionName '1.9'
+  }
+  sourceSets { main {
+    manifest.srcFile 'AndroidManifest.xml'
+    java.srcDirs = ['src']
+    res.srcDirs = ['res']
+    assets.srcDirs = ['assets']
+  } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+  buildTypes { release { minifyEnabled false } }
+  lint { checkReleaseBuilds false }
+  dependenciesInfo { includeInApk false }
+}

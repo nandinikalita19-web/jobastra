@@ -77,7 +77,7 @@ header{background:var(--bar);color:var(--on-bar)}
 .tools{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;overflow:hidden;margin-block:4px 12px}
 .tools>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-weight:600;position:relative;padding-inline:8px;min-width:0}
 .tools>*+*{border-inline-start:1px solid var(--line)}
-.tools select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.tools select{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;opacity:0;cursor:pointer}
 .tools label:focus-within{outline:3px solid var(--gold);outline-offset:-3px}
 .tools span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cnt{background:var(--blue);color:var(--card);border-radius:9px;min-width:20px;padding-inline:6px;font-size:14px;text-align:center}
@@ -159,7 +159,7 @@ header{background:var(--bar);color:var(--on-bar)}
 .chips button{flex:none;min-height:44px;padding-inline:14px;border-radius:11px;background:var(--bg);font-weight:500}
 .chips [aria-pressed=true]{background:var(--blue)!important;color:var(--card)}
 
-nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:auto}
 nav button{display:grid;justify-items:center;gap:2px;min-width:0;padding:9px 1px 8px;font-size:13.5px;font-weight:500;color:var(--soft);line-height:1.2}
 nav [aria-current=page]{color:var(--blue);font-weight:600}
@@ -177,7 +177,7 @@ nav [aria-current=page]{color:var(--blue);font-weight:600}
 .tp em{font-style:normal;color:var(--ok);font-weight:600}
 dialog{border:0;padding:0;color:var(--ink);background:var(--card);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(6,14,34,.55)}
-.sheet{width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88dvh;overflow:hidden}
+.sheet{width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88vh;max-height:88dvh;overflow:hidden}
 .sheet[open]{display:flex;flex-direction:column}
 .sheet .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 4px 16px}
 .sheet h2{font-size:20px;font-weight:600}
@@ -196,7 +196,7 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 .langs button{min-height:52px;border-radius:12px;background:var(--bg);font-weight:500;font-size:17px}
 .langs [aria-pressed=true]{background:var(--blue);color:var(--card)}
 
-.full{width:100%;height:100dvh;margin:0 auto;overflow-y:auto;background:var(--bg)}
+.full{width:100%;height:100vh;height:100dvh;margin:0 auto;overflow-y:auto;background:var(--bg)}
 .full .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:var(--bar);color:var(--on-bar);padding:5px 6px}
 .full .hd b{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .full .hd .sv{color:var(--on-bar)}
@@ -221,11 +221,11 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 .st li+li{border-top:1px solid var(--line)}
 .st input{width:26px;height:26px;margin:0;accent-color:var(--ok)}
 .st input:checked+span{color:var(--soft)}
-.act{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .act .bt{max-width:692px;margin:auto}
 @media (min-width:760px){
   .sheet{width:560px;margin:auto;border-radius:18px}
-  .full{width:760px;height:92dvh;margin:auto;border-radius:16px}
+  .full{width:760px;height:92vh;height:92dvh;margin:auto;border-radius:16px}
   .act{position:sticky;bottom:0}
   .pg{padding-bottom:20px}
 }
@@ -451,7 +451,7 @@ function viewJobs(){
   return h+group('soon',t('soon'),soon)+farBtn()+foot();
 }
 const chans=()=>{const a=Object.keys(CHN).filter(k=>/^https:\/\//.test(CH[k]||''));return a.length?`<div><p>${ci()?'Follow JobAstra here too':'JobAstra ko yahan bhi follow karein'}</p><div class="btns" style="margin-top:6px">${a.map(k=>`<a href="${esc(CH[k])}" target="_blank" rel="noopener">${CHN[k]}</a>`).join('')}</div></div>`:''};
-const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p>Your Career. Your Future. Your Astra.</p></div>`;
+const foot=()=>`<div class="foot">${chans()}<p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p><a href="${SITE}about/" target="_blank" rel="noopener">${ci()?'About and sources':'JobAstra aur jaankari ke source'}</a>, <a href="${SITE}privacy/" target="_blank" rel="noopener">privacy policy</a></p><p>Your Career. Your Future. Your Astra.</p></div>`;
 
 const benefit=s=>s.b?two(s.b):s.f[0]==='text'?en(s.f[1]):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/^x$/,s.f[1]);
 const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(en(s.t))}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
@@ -628,7 +628,7 @@ function goPage(g){
   return `<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>JobAstra</b></div><div class="pg"><div>${g.n?`<p class="org" style="margin:0 0 4px">${esc(g.n)}</p>`:''}<h1>${esc(t('go'))}</h1></div><div class="box" style="padding:14px"><strong style="font-size:21px;font-weight:600;overflow-wrap:anywhere" dir="ltr">${esc(h)}</strong><p class="tr${k==='gGov'?' v':''}" style="font-size:15.5px">${ic(k==='gGov'?'ok':'info')}<span>${esc(g.w?t(k).match(/^[^.।۔]+[.।۔]?/)[0]:t(k))}</span></p></div>${j&&!isSoon(j)?`<div class="box" style="padding:14px;display:grid;gap:10px">${j.l?`<p><strong style="font-weight:600">${esc(t('last'))}: ${dm(j.l)}</strong></p>`:''}<p>${esc(t(j.m==='online'?'o2':j.m==='walkin'?'w2':'f2'))}</p><p>${esc(t('gBack'))}</p></div>`:''}<p class="note" style="margin:0">${esc(t('warn'))}</p></div><div class="act"><a class="bt p" href="${esc(g.u)}" target="_blank" rel="noopener">${esc(t('gBtn'))} ${ic('out')}</a></div>`;
 }
 function route(){
-  const id=location.hash.slice(1),d=$('#detailD'),j=J.find(x=>x.id===id),s=SC.find(x=>x.id===id),g=Object.hasOwn(GO,id)&&GO[id],n=NW.find(x=>x.id===id),c=CO.find(x=>x.id===id);
+  const id=location.hash.slice(1),d=$('#detailD'),j=J.find(x=>x.id===id),s=SC.find(x=>x.id===id),g=GO.hasOwnProperty(id)&&GO[id],n=NW.find(x=>x.id===id),c=CO.find(x=>x.id===id);
   d.classList.toggle('rd',!!n);
   if(n){let a=feed();if(!a.includes(n))a=[n,...a];d.innerHTML=newsPage(a);if(!d.open)d.showModal();
     const p=$('.np'),el=document.getElementById('p-'+id);p.scrollLeft+=el.getBoundingClientRect().left-p.getBoundingClientRect().left;newsAt();
