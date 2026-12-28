@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['docs/**', 'scripts/**', '.github/workflows/update.yml']
+    paths: ['docs/**', 'scripts/**', '.github/workflows/update.yml']  # its own commits do not start it again
 permissions:
   contents: write
   pages: write
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/notices.json
+          git add docs/notices.json scripts/seen.json
           git diff --cached --quiet || { git commit -m 'Nayi suchna: automatic check'; git pull --rebase origin main; git push; }
       - name: Is the website switched on?
         id: pages

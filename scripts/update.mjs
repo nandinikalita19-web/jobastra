@@ -16,7 +16,7 @@ const JOB = /recruit|vacanc|advt|advertis|notification|apply|engagement|walk.?in
 const RESULT = /result|merit list|select list|shortlist|marks|cut.?off|परिणाम/i;
 const ADMIT = /admit card|call letter|hall ticket|e-?admit|interview (letter|schedule)|exam(ination)? (date|schedule|city)/i;
 const KEY = /answer key|syllabus|question paper/i;
-const SKIP = /tender|quotation|auction|rti\b|privacy|copyright|sitemap|screen reader|feedback|contact us|terms|disclaimer|holiday|pension|circular for staff|login|sign in|register here|browse and view|duplicate (marksheet|certificate)|email id for|user guide|unfair means|view and apply/i;
+const SKIP = /tender|quotation|auction|rti\b|privacy|copyright|sitemap|screen reader|feedback|contact us|terms|disclaimer|holiday|pension|circular for staff|login|sign in|register here|browse and view|duplicate (marksheet|certificate)|email id for|user guide|unfair means|view and apply|representation of (ms|mr|smt|shri)|marks entry|otr service|recruitment calendar|previous question papers download/i;
 
 async function get(url, ms = 25000) {
   const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(ms) });
@@ -86,7 +86,7 @@ function links(html, base, src) {
       if (row.length < 15) continue;
       t = row;
     }
-    t = t.replace(/\b[a-z]+(_[a-z]+)+\b/g, ' ').replace(/^\s*\d{1,3}\s+(?=\D)/, '').replace(/^\s*\d{1,2} [A-Z][a-z]{2} \d{4}\s+/, '').replace(/[\s|]+$/, '').replace(/\s+/g, ' ').trim();
+    t = t.replace(/\b[a-z]+(_[a-z]+)+\b/g, ' ').replace(/^\s*\d{1,2} [A-Z][a-z]{2} \d{4}\s+/, '').replace(/^\s*\d{1,3}\s+(?=\D)/, '').replace(/[\s|]+$/, '').replace(/\s+/g, ' ').trim();
     t = t.replace(/\s*\(?\s*(pdf)?\s*[\d.]+\s*(kb|mb)\s*\)?\s*$/i, '').replace(/\s+new\s*$/i, '').slice(0, 220);
     if (t.length < 15 || SKIP.test(t)) continue;
     const own = kindOf(t), k = src.kind || own;
@@ -99,7 +99,7 @@ function links(html, base, src) {
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({ t, u: url.href, k });
-    if (out.length >= KEEP_PER_SOURCE) break;
+    if (out.length >= 200) break;
   }
   // Some sites print a cut title ("...") and the full one: keep the full one.
   return out.filter(a => !/(\.\.|…)$/.test(a.t) || !out.some(b => b !== a && b.t.startsWith(a.t.replace(/[.…\s]+$/, ''))));
@@ -108,24 +108,29 @@ function links(html, base, src) {
 let old = { notices: [], sources: {} };
 try { old = JSON.parse(await readFile(FILE, 'utf8')); } catch {}
 const byId = new Map(old.notices.map(n => [n.o + '|' + n.t.toLowerCase(), n]));
+// Every title already seen on a page, so an old notice that moves up the list is never called new.
+const SEEN = new URL('./seen.json', import.meta.url);
+let seenAt = {};
+try { seenAt = JSON.parse(await readFile(SEEN, 'utf8')); } catch {}
 const report = {}, result = [];
 
 const found_ = [];
 async function check(s) {
   const prev = old.notices.filter(n => n.o === s.o && n.p === s.url);
   const mine = found_[SOURCES.indexOf(s)] = [];
-  const firstTime = !old.sources?.[s.url]?.ok;
+  const firstTime = !seenAt[s.url], known = new Set(seenAt[s.url] || []);
   try {
     if (!(await allowed(s.url))) { report[s.url] = { o: s.o, robots: false }; return; }
     const page = await get(s.url);
     const found = links(page.text, page.url, s);
     if (!found.length) throw new Error('no notices found');
-    for (const f of found) {
+    for (const f of found.slice(0, KEEP_PER_SOURCE)) {
       const had = byId.get(s.o + '|' + f.t.toLowerCase());
       // "d" is the day JobAstra first saw a notice. On the first run nothing is marked new.
-      mine.push({ o: s.o, s: s.s, ...f, p: s.url, ...(had ? (had.d ? { d: had.d } : {}) : firstTime ? {} : { d: today }) });
+      mine.push({ o: s.o, s: s.s, ...f, p: s.url, ...(had ? (had.d ? { d: had.d } : {}) : firstTime || known.has(f.t.toLowerCase()) ? {} : { d: today }) });
     }
-    report[s.url] = { o: s.o, ok: today, n: found.length };
+    seenAt[s.url] = [...new Set([...found.map(f => f.t.toLowerCase()), ...known])].slice(0, 400);
+    report[s.url] = { o: s.o, ok: today, n: Math.min(found.length, KEEP_PER_SOURCE) };
   } catch (e) {
     mine.push(...prev); // keep what was known when a site does not answer
     report[s.url] = { ...(old.sources?.[s.url] || {}), o: s.o, err: String(e.cause?.code || e.message).slice(0, 80) };
@@ -138,5 +143,6 @@ for (const f of found_) result.push(...(f || []));
 const uniq = [], ids = new Set();
 for (const n of result) { const k = n.o + '|' + n.t.toLowerCase(); if (!ids.has(k)) { ids.add(k); uniq.push(n); } }
 await writeFile(FILE, JSON.stringify({ updated: now.toISOString(), notices: uniq, sources: report }) + '\n');
+await writeFile(SEEN, JSON.stringify(seenAt) + '\n');
 for (const { url: u } of SOURCES) { const r = report[u]; console.log((r.err ? 'FAIL ' + r.err : r.robots === false ? 'ROBOTS' : 'ok ' + r.n).padEnd(34), r.o, u); }
 console.log(uniq.length, 'notices,', uniq.filter(n => n.d === today).length, 'new today');
