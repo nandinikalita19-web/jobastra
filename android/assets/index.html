@@ -117,10 +117,21 @@ header{background:var(--bar);color:var(--on-bar)}
 .chips [aria-pressed=true]{background:var(--blue)!important;color:var(--card)}
 
 nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;margin:auto}
-nav button{display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;font-size:14px;font-weight:500;color:var(--soft);line-height:1.2}
+nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:auto}
+nav button{display:grid;justify-items:center;gap:2px;min-width:0;padding:9px 1px 8px;font-size:13.5px;font-weight:500;color:var(--soft);line-height:1.2}
 nav [aria-current=page]{color:var(--blue);font-weight:600}
 
+.qz{background:var(--card);border-radius:14px;padding:16px;margin-top:14px;display:grid;gap:12px}
+.qz h2{font-size:20px;font-weight:600;line-height:1.3;text-wrap:pretty}
+.qz .n{color:var(--soft);display:flex;justify-content:space-between}
+.op{display:grid;gap:9px}
+.op button{min-height:52px;text-align:start;padding:8px 14px;border-radius:12px;background:var(--bg);border:2px solid transparent;font-weight:500;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.op .y{background:var(--okbg);border-color:var(--ok)}
+.op .z{background:var(--goldbg);border-color:var(--gold)}
+.tp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border-radius:14px;padding:13px 14px;min-height:68px}
+.tp i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--blue)}
+.tp b{font-size:17.5px;font-weight:600;display:block;line-height:1.2}.tp small{color:var(--soft);font-size:14.5px}
+.tp em{font-style:normal;color:var(--ok);font-weight:600}
 dialog{border:0;padding:0;color:var(--ink);background:var(--card);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(6,14,34,.55)}
 .sheet{width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88dvh;overflow:hidden}
@@ -198,6 +209,9 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
   <symbol id="jobs" viewBox="0 0 24 24"><rect x="3.500" y="8" width="17" height="11.500" rx="2"/><path d="M9 8V5.500h6V8M3.500 13h17"/></symbol>
   <symbol id="schemes" viewBox="0 0 24 24"><circle cx="13" cy="7.500" r="4"/><path d="M3 14.500h4l4 2h3.500a1.500 1.500 0 0 1 0 3H9M14 17l5-2.500a1.500 1.500 0 0 1 1.500 2.500L14 21H7l-4-1.500"/></symbol>
   <symbol id="links" viewBox="0 0 24 24"><path d="M6 3.500h9l4 4v13H6Z"/><path d="m9 14 2.200 2.200L15.500 12M14.500 3.500V8H19"/></symbol>
+  <symbol id="prep" viewBox="0 0 24 24"><path d="M3 9.500 12 5l9 4.500-9 4.500ZM7 11.800V16c0 1.200 2.500 2.500 5 2.500s5-1.300 5-2.500v-4.200M21 9.500V15"/></symbol>
+  <symbol id="math" viewBox="0 0 24 24"><rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M4 8h4.500a2 2 0 1 1 3.500 0H16v4.500a2 2 0 1 1 0 3.500V20H4Z"/></symbol>
   <symbol id="state" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-9m4.700 9v-9m4.600 9v-9M19 20v-9M3.500 11 12 4.500 20.500 11Z"/></symbol>
   <symbol id="central" viewBox="0 0 24 24"><path d="M12 3v3M5 20h14M6 20v-5h12v5M7.500 15c0-6 2-8.500 4.500-9 2.500.500 4.500 3 4.500 9M12 20v-5"/></symbol>
   <symbol id="bank" viewBox="0 0 24 24"><path d="M7 5h10M7 9.500h10M8 5c7 0 7 9 0 9h-.500L15 20"/></symbol>
@@ -250,7 +264,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}ca
 const base={tab:'jobs',q:'',st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
 let S={...base,...store.get('state',{})};S.q='';
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],P={},T={},CHECK='',NT=[],NTAT='',nk='';
+let J=[],SC=[],LK=[],P={},T={},CHECK='',NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -267,7 +281,13 @@ const dm=s=>{const d=D(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFul
 const sName=c=>c==='IN'?t('india'):P[c]?.n||c;
 const isSoon=j=>j.a==='soon'||(j.a&&j.a>TODAY);
 const alive=j=>j.l?j.l>=TODAY:days(CHECK)>-30;
-const persist=()=>store.set('state',S);
+const persist=()=>{store.set('state',S);sync()};
+const ntf={on:store.get('ntf',false)};
+function sync(){ // the Android app keeps a copy for its notifications
+  if(!window.JA||!J.length)return;
+  JA.sync(JSON.stringify({on:ntf.on,st:S.st,today:t('today'),tom:t('tom'),left:t('left'),newN:t('newN'),saved:J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)&&j.l).map(j=>({id:j.id,t:tt(j.t),o:tt(j.o),l:j.l}))}));
+}
+window.jaNotify=ok=>{ntf.on=ok;store.set('ntf',ok);sync();draw()};
 
 const score=j=>{let s=Math.log10(j.n+2)*2;if(j.q.some(q=>['8','10','12'].includes(q)))s+=2;else if(j.q.includes('grad'))s+=1.6;else if(j.q.some(q=>q==='iti'||q==='dip'))s+=1;if(j.l&&days(j.l)<=10)s+=.8;if(j.v===1)s+=.6;if(/deputation/.test(j.x?.note||''))s-=2.5;return s};
 const SORTS={rec:(a,b)=>score(b)-score(a),last:(a,b)=>(a.l||'9')<(b.l||'9')?-1:1,neu:(a,b)=>((b.a||'')>(a.a||'')?1:-1),posts:(a,b)=>b.n-a.n};
@@ -360,26 +380,64 @@ function notices(q){
   const m=lim.nt||8;
   return `<h2 class="grp">${esc(t('newN'))} <small>${a.length}</small></h2><div class="chips scroll" style="padding-top:0;padding-bottom:10px">${['',...kinds].map(k=>`<button type="button" data-nk="${k}" aria-pressed="${nk===k}">${esc(k?NK[k][ci()]:t('all'))}</button>`).join('')}</div><div class="list">${a.slice(0,m).map(noteRow).join('')}</div>${a.length>m?`<button type="button" class="more" data-more="nt">+ ${a.length-m}</button>`:''}<p class="foot" style="margin-top:10px">${ci()?'Taken automatically from the official sites, word for word. Last check':'Yeh suchna official site se apne aap aati hai, unhi ke shabdon mein. Aakhri check'}: ${esc(new Date(NTAT).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</p>`;
 }
+const LG={board:['Board 10th, 12th','Board 10th, 12th'],tet:['TET','TET'],recruit:['Bharti','Recruitment'],entrance:['JEE, NEET, NET','JEE, NEET, NET']};
+const gOf=l=>l.g||(/TET/.test(l.n)?'tet':'recruit');
 function viewLinks(){
-  const q=S.q.toLowerCase(),f=l=>!q||(l.n+sName(l.s)+l.l.map(a=>a[0]).join(' ')).toLowerCase().includes(q);
-  const row=l=>`<article class="row"><h3>${esc(l.n)}</h3>${l.ok?'':`<p>${ci()?'Did not open during our check. Try from India.':'Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.'}</p>`}<div class="btns">${l.l.map(a=>link(a[1],'',esc(a[0]),{n:l.n+': '+a[0]})).join('')}</div></article>`;
+  const q=S.q.toLowerCase(),f=l=>(!lg||gOf(l)===lg)&&(!q||q.split(/\s+/).every(w=>(l.n+' '+sName(l.s)+' '+l.l.map(a=>a[0]).join(' ')).toLowerCase().includes(w)));
+  const row=l=>`<article class="row">${l.s!=='IN'&&l.s!==S.st?`<p>${esc(sName(l.s))}</p>`:''}<h3>${esc(l.n)}</h3>${l.ok?'':`<p>${ci()?'Did not open during our check. Try from India.':'Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.'}</p>`}<div class="btns">${l.l.map(a=>link(a[1],'',esc(a[0]),{n:l.n+': '+a[0]})).join('')}</div></article>`;
   const sec=(n,a)=>a.length?`<h2 class="grp">${esc(n)} <small>${a.length}</small></h2><div class="list">${a.map(row).join('')}</div>`:'';
   const ex=EXAMS.filter(e=>e[0]>=TODAY&&(!q||e[1].toLowerCase().includes(q)));
-  let h=ex.length?`<h2 class="grp">${ci()?'Exam news':'Exam ki khabar'}</h2><div class="list">${ex.map(e=>`<article class="row"><h3>${esc(e[1])}</h3><p>${esc(e[2+ci()])}</p><div class="btns">${link(e[4],'',esc(t('site')),{n:e[1]})}</div></article>`).join('')}</div>`:'';
-  h+=notices(q);
+  const pick=`<div class="chips scroll">${['',...Object.keys(LG)].map(k=>`<button type="button" data-lg="${k}" aria-pressed="${lg===k}">${esc(k?LG[k][ci()]:t('all'))}</button>`).join('')}</div>${S.st?'':`<button type="button" class="bt p" data-open="filter" style="width:100%;margin-top:8px">${ic('pin')}${esc(t('place'))}</button>`}`;
+  let h=lg||q?'':ex.length?`<h2 class="grp">${ci()?'Exam news':'Exam ki khabar'}</h2><div class="list">${ex.map(e=>`<article class="row"><h3>${esc(e[1])}</h3><p>${esc(e[2+ci()])}</p><div class="btns">${link(e[4],'',esc(t('site')),{n:e[1]})}</div></article>`).join('')}</div>`:'';
+  if(!lg&&!q)h+=notices(q);
   if(S.st)h+=sec(sName(S.st),LK.filter(l=>l.s===S.st&&f(l)));
   h+=sec(t('india'),LK.filter(l=>l.s==='IN'&&f(l)));
-  if(!S.st||q)h+=sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
-  return (h||`<p class="empty">${esc(t('none'))}</p>`)+foot();
+  if(lg==='board'&&!q)h=sec(sName(S.st),S.st?LK.filter(l=>l.s===S.st&&f(l)):[])+sec(t('india'),LK.filter(l=>l.s==='IN'&&f(l)))+sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
+  else if(!S.st||q||lg)h+=sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
+  if(q)h+=notices(q);
+  return pick+(h||`<p class="empty">${esc(t('none'))}</p>`)+foot();
 }
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pickOne=a=>a[R(0,a.length-1)],mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const f2=n=>String(typeof n==='number'?+n.toFixed(2):n);
+const Q4=(h,e,ans,near,wh,we)=>{const o=new Set([f2(ans)]);for(const n of mix(near)){if(o.size>3)break;if(+n>0||isNaN(n))o.add(f2(n))}for(let i=1;o.size<4;i++)o.add(f2(+ans+i*3));return [h,e,[...o].map(x=>[x]),wh,we]};
+/* Maths and reasoning questions are worked out on the phone, so the answer is always computed, never typed by hand. */
+const MATH=[
+ ()=>{const p=pickOne([5,10,12,15,20,25,30,40]),n=R(2,30)*20,a=p*n/100;return Q4(`${n} ka ${p}% kitna hota hai?`,`What is ${p}% of ${n}?`,a,[a+n/20,a-n/20,a*2,a+10,a+5],`${n} × ${p} ÷ 100 = ${a}`,`${n} × ${p} ÷ 100 = ${a}`)},
+ ()=>{const p=R(4,40)*500,r=R(4,12),y=R(2,5),a=p*r*y/100;return Q4(`₹${num(p)} par ${r}% saalana saadharan byaj se ${y} saal ka byaj kitna hoga?`,`Find the simple interest on ₹${num(p)} at ${r}% a year for ${y} years.`,a,[a+p/100,a-p/100,a+p*r/100,a*2],`P × R × T ÷ 100 = ${a}`,`P × R × T ÷ 100 = ${a}`)},
+ ()=>{const s=R(8,20)*5,h=R(2,6),a=s*h;return Q4(`Ek gaadi ${s} km/ghanta se ${h} ghante chali. Kitni doori hui?`,`A car runs at ${s} km/h for ${h} hours. How far does it go?`,a,[a+s,a-s,a+10,a-10],`Doori = chaal × samay = ${a} km`,`Distance = speed × time = ${a} km`)},
+ ()=>{const c=R(4,40)*50,g=pickOne([10,20,25,30,40]),a=c*(100+g)/100;return Q4(`₹${c} ki cheez ${g}% laabh par bechi. Bechne ka daam kitna hai?`,`An item bought for ₹${c} is sold at ${g}% profit. Find the selling price.`,a,[c+g,a+c/10,a-c/10,c*(100-g)/100],`${c} × ${100+g} ÷ 100 = ${a}`,`${c} × ${100+g} ÷ 100 = ${a}`)},
+ ()=>{const v=[R(10,40),R(10,40),R(10,40),R(10,40)],m=R(12,38);const x=m*5-v.reduce((a,b)=>a+b);if(x<1)return MATH[0]();return Q4(`${[...v,x].join(', ')} ka average (ausat) kya hai?`,`Find the average of ${[...v,x].join(', ')}.`,m,[m+1,m-1,m+2,m-2,m+4],`Jod ${m*5} ÷ 5 = ${m}`,`Sum ${m*5} ÷ 5 = ${m}`)},
+ ()=>{const k=R(3,15),a=k*pickOne([2,3,4]),b=k*pickOne([5,7]),g=(x,y)=>y?g(y,x%y):x,l=a*b/g(a,b);return Q4(`${a} aur ${b} ka LCM kya hai?`,`What is the LCM of ${a} and ${b}?`,l,[l*2,a*b,l+a,l+b,l/2].filter(Number.isInteger),`LCM = ${a} × ${b} ÷ HCF (${g(a,b)}) = ${l}`,`LCM = ${a} × ${b} ÷ HCF (${g(a,b)}) = ${l}`)},
+ ()=>{const x=R(2,6),y=x+R(1,4),k=R(5,30)*10,T=(x+y)*k,a=x*k;return Q4(`₹${T} ko ${x}:${y} mein baantne par pehla hissa kitna hoga?`,`₹${T} is divided in the ratio ${x}:${y}. Find the first share.`,a,[y*k,a+k,a-k,T/2].filter(Number.isInteger),`${T} × ${x} ÷ ${x+y} = ${a}`,`${T} × ${x} ÷ ${x+y} = ${a}`)},
+ ()=>{const a=pickOne([10,12,15,20,30]),b=pickOne({10:[15,40],12:[4,6,24,36],15:[10,30],20:[5,30],30:[6,15,20]}[a]),d=a*b/(a+b);if(!Number.isInteger(d))return MATH[0]();return Q4(`A ek kaam ${a} din mein, B ${b} din mein karta hai. Dono milkar kitne din mein karenge?`,`A does a job in ${a} days and B in ${b} days. In how many days will they do it together?`,d,[d+2,d+1,d-1,d+3,(a+b)/2].filter(Number.isInteger),`${a} × ${b} ÷ (${a} + ${b}) = ${d} din`,`${a} × ${b} ÷ (${a} + ${b}) = ${d} days`)}];
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',sh=(w,k)=>[...w].map(c=>AZ[(AZ.indexOf(c)+k+26)%26]).join('');
+const WD=[['Somvaar','Monday'],['Mangalvaar','Tuesday'],['Budhvaar','Wednesday'],['Guruvaar','Thursday'],['Shukravaar','Friday'],['Shanivaar','Saturday'],['Ravivaar','Sunday']];
+const REAS=[
+ ()=>{const a=R(2,20),d=R(3,12),v=[0,1,2,3].map(i=>a+i*d),x=a+4*d;return Q4(`Agla number kya hoga: ${v.join(', ')}, ?`,`Find the next number: ${v.join(', ')}, ?`,x,[x+1,x-1,x+d,x+2],`Har baar ${d} jud raha hai.`,`${d} is added each time.`)},
+ ()=>{const a=R(1,5),v=[a,a*2,a*4,a*8],x=a*16;return Q4(`Agla number kya hoga: ${v.join(', ')}, ?`,`Find the next number: ${v.join(', ')}, ?`,x,[a*12,a*10,x+a,x-a],`Har baar 2 se guna.`,`Each number is doubled.`)},
+ ()=>{const a=R(2,9),v=[0,1,2,3].map(i=>(a+i)**2),x=(a+4)**2;return Q4(`Agla number kya hoga: ${v.join(', ')}, ?`,`Find the next number: ${v.join(', ')}, ?`,x,[x+2,x-3,x+5,(a+5)**2],`Yeh ${a}, ${a+1}, ${a+2}... ke varg (square) hain.`,`These are squares of ${a}, ${a+1}, ${a+2}...`)},
+ ()=>{const k=R(1,4),[w,z]=mix(['CAT','DOG','BIRD','MILK','BOOK','TREE','RIVER','INDIA','ASSAM','TRAIN']),x=sh(z,k);return Q4(`Agar ${w} ko ${sh(w,k)} likha jaye, to ${z} ko kya likhenge?`,`If ${w} is written as ${sh(w,k)}, how is ${z} written?`,x,[sh(z,k+1),sh(z,-k),sh(z,k+2),sh(z,k-1)],`Har akshar ${k} aage badhta hai.`,`Each letter moves ${k} ahead.`)},
+ ()=>{const i=R(0,6),n=R(9,60),j=(i+n)%7;return [`Aaj ${WD[i][0]} hai. ${n} din baad kaunsa din hoga?`,`Today is ${WD[i][1]}. What day will it be after ${n} days?`,[WD[j],WD[(j+1)%7],WD[(j+6)%7],WD[(j+3)%7]],`${n} ÷ 7 mein ${n%7} bachta hai, isliye ${n%7} din aage.`,`${n} ÷ 7 leaves ${n%7}, so move ${n%7} days ahead.`]},
+ ()=>{const n=R(18,45),a=R(5,14),x=n-a+1;return Q4(`${n} logon ki line mein Rina baayen se ${a}ve number par hai. Daayen se uska number kya hai?`,`In a row of ${n} people Rina is ${a}th from the left. What is her place from the right?`,x,[x-1,x+1,x-2,n-a-2],`${n} − ${a} + 1 = ${x}`,`${n} − ${a} + 1 = ${x}`)}];
+const TOP=()=>[{k:'math',n:['Maths','Maths'],i:'math',gen:MATH},{k:'reas',n:['Reasoning','Reasoning'],i:'puzzle',gen:REAS},...QZ.map(z=>({k:z.k,n:z.n,i:{assam:'pin',gk:'globe',sci:'research',comp:'psu',eng:'teaching'}[z.k]||'prep',q:z.q}))];
+function start(k){const p=TOP().find(x=>x.k===k);if(!p)return;const q=p.gen?Array.from({length:10},()=>pickOne(p.gen)()):mix(p.q).slice(0,10);Z={k,n:p.n,i:0,ok:0,pick:-1,q:q.map(x=>({h:[x[0],x[1]],o:mix(x[2].map((o,i)=>({t:[o[0],o[1]||o[0]],ok:i===0}))),w:[x[3],x[4]]}))};draw();scrollTo(0,0)}
+function viewPrep(){
+  if(Z&&Z.i>=Z.q.length){const b=store.get('best',{});if(!(b[Z.k]>=Z.ok)){b[Z.k]=Z.ok;store.set('best',b)}
+    return `<div class="qz" style="text-align:center"><p class="org">${esc(two(Z.n))}</p><h2 style="font-size:28px">${esc(t('score',{n:Z.q.length,x:Z.ok}))}</h2><button type="button" class="bt p" data-quiz="${Z.k}">${esc(t('again'))}</button><button type="button" class="bt" data-quiz="">${esc(t('back'))}</button></div>`}
+  if(Z){const q=Z.q[Z.i],done=Z.pick>=0;
+    return `<div class="qz"><p class="n"><span>${esc(two(Z.n))}</span><span>${Z.i+1} / ${Z.q.length}</span></p><h2>${esc(two(q.h))}</h2><div class="op">${q.o.map((o,i)=>`<button type="button" data-ans="${i}"${done?' disabled':''} class="${done?o.ok?'y':i===Z.pick?'z':'':''}">${esc(two(o.t))}${done&&o.ok?ic('ok'):done&&i===Z.pick?ic('x'):''}</button>`).join('')}</div>${done?`<p>${esc(two(q.w))}</p><button type="button" class="bt p" data-nextq>${esc(t('next'))}</button>`:''}<button type="button" class="bt" data-quiz="">${esc(t('back'))}</button></div>`}
+  const b=store.get('best',{}),P1=[['CTET','https://ctet.nic.in/archive/'],['UPSC','https://www.upsc.gov.in/recruitment-tests/question-papers/'],['Assam Special TET','https://portal.asseb.in/recruitment/spltet2026/']];
+  return `<h2 class="grp">${ci()?'Practice quiz':'Practice quiz'} <small>${ci()?'10 questions each time':'har baar 10 sawaal'}</small></h2><div class="list">${TOP().map(p=>`<button type="button" class="tp" data-quiz="${p.k}"><i>${ic(p.i)}</i><span><b>${esc(two(p.n))}</b><small>${p.gen?(ci()?'New questions every time':'Har baar naye sawaal'):(ci()?p.q.length+' questions':p.q.length+' sawaal')}</small></span>${b[p.k]!=null?`<em>${b[p.k]}/10</em>`:''}</button>`).join('')}</div><h2 class="grp">${ci()?'Old papers and syllabus, official':'Purane paper aur syllabus, official'}</h2><div class="tiles">${P1.map(x=>link(x[1],'',`<span>${esc(x[0])}</span>${ic('next')}`,{n:x[0]})).join('')}</div><p class="foot">${ci()?'These quiz questions are for practice. They are not from old exam papers.':'Yeh sawaal sirf practice ke liye hain, purane exam paper ke nahi hain.'}</p>`;
+}
+const bell=()=>window.JA?`<div class="row" style="margin-top:14px"><label class="sw">${esc(t('ntf'))}<input type="checkbox" data-ntf${ntf.on?' checked':''}></label></div>`:'';
 function viewSaved(){
   const ap=J.filter(j=>applied.includes(j.id)),js=J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)),ss=SC.filter(s=>saved.includes(s.id));
-  if(!js.length&&!ss.length&&!ap.length)return `<p class="empty">${ci()?'Nothing saved yet. Tap the bookmark on a job to keep it here.':'Abhi kuch save nahi hai. Naukri ke saath bane bookmark ko dabayein, woh yahan dikhegi.'}</p>`;
-  return (ap.length?`<h2 class="grp">${esc(t('appliedT'))} <small>${ap.length}</small></h2><div class="list">${ap.map(card).join('')}</div>`:'')+(js.length?`<h2 class="grp">${esc(t('saved'))} <small>${js.length}</small></h2><div class="list">${js.map(card).join('')}</div>`:'')+(ss.length?`<h2 class="grp">${esc(t('schemes'))}</h2><div class="list">${ss.map(schCard).join('')}</div>`:'');
+  if(!js.length&&!ss.length&&!ap.length)return bell()+`<p class="empty">${ci()?'Nothing saved yet. Tap the bookmark on a job to keep it here.':'Abhi kuch save nahi hai. Naukri ke saath bane bookmark ko dabayein, woh yahan dikhegi.'}</p>`;
+  return bell()+(ap.length?`<h2 class="grp">${esc(t('appliedT'))} <small>${ap.length}</small></h2><div class="list">${ap.map(card).join('')}</div>`:'')+(js.length?`<h2 class="grp">${esc(t('saved'))} <small>${js.length}</small></h2><div class="list">${js.map(card).join('')}</div>`:'')+(ss.length?`<h2 class="grp">${esc(t('schemes'))}</h2><div class="list">${ss.map(schCard).join('')}</div>`:'');
 }
 function draw(){
-  $('#view').innerHTML={jobs:viewJobs,schemes:viewSchemes,links:viewLinks,saved:viewSaved}[S.tab]();
-  $('#tabs').innerHTML=[['jobs','jobs'],['schemes','schemes'],['links','links'],['saved','save']].map(([k,i])=>`<button type="button" data-tab="${k}"${S.tab===k?' aria-current="page"':''}>${ic(i)}${esc(t(k))}</button>`).join('');
+  $('#view').innerHTML={jobs:viewJobs,schemes:viewSchemes,links:viewLinks,prep:viewPrep,saved:viewSaved}[S.tab]();
+  $('#tabs').innerHTML=[['jobs','jobs'],['schemes','schemes'],['links','links'],['prep','prep'],['saved','save']].map(([k,i])=>`<button type="button" data-tab="${k}"${S.tab===k?' aria-current="page"':''}>${ic(i)}${esc(t(k))}</button>`).join('');
   $('#placeBtn span').textContent=S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('place');
   $('#langBtn span').textContent=T[S.lang]._;
   $('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
@@ -437,6 +495,10 @@ document.addEventListener('click',e=>{
   else if('type'in d){S.types=d.type?[d.type]:[];lim={};draw()}
   else if('week'in d){S.week=!S.week;lim={};draw()}
   else if('qq'in d){tog(S.quals,d.qq);lim={};draw()}
+  else if('lg'in d){lg=d.lg;draw()}
+  else if('quiz'in d){if(d.quiz)start(d.quiz);else{Z=null;draw();scrollTo(0,0)}}
+  else if('ans'in d){if(Z.pick<0){Z.pick=+d.ans;if(Z.q[Z.i].o[Z.pick].ok)Z.ok++;draw()}}
+  else if('nextq'in d){Z.i++;Z.pick=-1;draw();scrollTo(0,0)}
   else if('nk'in d){nk=d.nk;delete lim.nt;draw()}
   else if('sk'in d){S.sk=d.sk;draw()}
   else if('more'in d){lim[d.more]=(lim[d.more]||20)+30;draw()}
@@ -448,14 +510,15 @@ document.addEventListener('click',e=>{
   else if('clear'in d){Object.assign(S,{st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false});drawFilter();draw()}
   else if('f'in d){const[k,v]=d.f.split(':');tog(S[k],v);drawFilter();draw()}
   else if('rm'in d){const[k,v]=d.rm.split(':');if(k==='st')S.st=S.di=S.ci='';else if(v)tog(S[k],v);else S[k]=false;draw()}
-  else if('save'in d){tog(saved,d.save);store.set('saved',saved);const on=saved.includes(d.save);document.querySelectorAll(`[data-save="${d.save}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',t(on?'unsave':'save'))});if(S.tab==='saved')draw()}
+  else if('save'in d){tog(saved,d.save);store.set('saved',saved);sync();const on=saved.includes(d.save);document.querySelectorAll(`[data-save="${d.save}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',t(on?'unsave':'save'))});if(S.tab==='saved')draw()}
 });
 document.addEventListener('change',e=>{
   const x=e.target,d=x.dataset;
   if(x.id==='sort'){S.sort=x.value;draw()}
   else if(d.pl){S[d.pl]=x.value;if(d.pl==='st')S.di=S.ci='';drawFilter();draw()}
   else if(d.b){S[d.b]=x.checked;drawFilter();draw()}
-  else if(d.ap){tog(applied,d.ap);store.set('applied',applied);if(S.tab==='saved')draw()}
+  else if('ntf'in d){if(x.checked)JA.ask();else jaNotify(false)}
+  else if(d.ap){tog(applied,d.ap);store.set('applied',applied);sync();if(S.tab==='saved')draw()}
   else if(d.tick){const[id,i]=d.tick.split(':');ticks[id]=ticks[id]||[];tog(ticks[id],+i);store.set('ticks',ticks)}
 });
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim();lim={};draw()});
@@ -464,13 +527,13 @@ $('#detailD').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 document.querySelectorAll('.sheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 addEventListener('hashchange',route);
 
-window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
+window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[]}));
 function use(a,b,n){J=a.jobs;CHECK=a.checked;SC=b.schemes;LK=b.links;NT=n.notices||[];NTAT=n.updated||'';J.forEach(jobPage);SC.forEach(schPage);viewLinks();draw()}
 const good=(a,b)=>Array.isArray(a?.jobs)&&a.jobs.length&&Array.isArray(b?.schemes)&&b.schemes.length;
-Promise.all([load('jobs.json'),load('schemes.json'),load('places.json'),load('i18n.json'),loadN('notices.json')]).then(([a,b,c,d,n])=>{
-  P=c;T=d;setLang(S.lang);
+Promise.all([load('jobs.json'),load('schemes.json'),load('places.json'),load('i18n.json'),loadN('notices.json'),load('quiz.json').catch(()=>[])]).then(([a,b,c,d,n,q])=>{
+  P=c;T=d;QZ=q;setLang(S.lang);
   const old=APP&&store.get('data',null);
   if(old&&good(old.a,old.b)&&old.a.checked>=a.checked)use(old.a,old.b,old.n||n);else use(a,b,n);
   route();

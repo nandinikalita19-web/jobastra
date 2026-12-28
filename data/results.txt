@@ -1,0 +1,78 @@
+IN|CBSE 10th, 12th|board|1|Result=https://results.cbse.nic.in/;CBSE site=https://www.cbse.gov.in/;DigiLocker marksheet=https://results.digilocker.gov.in/
+IN|ICSE, ISC (CISCE)|board|0|Result=https://results.cisce.org/;CISCE site=https://cisce.org/
+IN|NIOS (open school)|board|1|Result=https://results.nios.ac.in/
+IN|NTA: JEE, NEET, CUET, NET|entrance|1|JEE Main=https://jeemain.nta.nic.in/;NEET UG=https://neet.nta.nic.in/;CUET UG=https://cuet.nta.nic.in/;CUET PG=https://nta.gov.in/exams/cuet-pg/;UGC NET=https://ugcnet.nta.nic.in/;CSIR NET=https://csirnet.nta.nic.in/;NTA site=https://nta.ac.in/
+AS|Assam Board HSLC, HS (ASSEB)|board|1|Result=https://www.results.shiksha/assam/asseb/;ASSEB site=https://asseb.in/;HSLC (SEBA)=https://www.sebaonline.org/;HS (AHSEC)=https://ahsec.assam.gov.in/
+UP|UP Board 10th, 12th|board|1|Result=https://upresults.nic.in/;UP Board site=https://upmsp.edu.in/
+UP|UPTET|tet|0|Result=https://uptet.upessc.org/
+UP|UPSSSC (PET, Lekhpal, Junior Assistant)|recruit|0|Notice aur Result=https://upsssc.gov.in/
+UP|UP Police (UPPRPB)|recruit|0|Notice aur Result=https://uppbpb.gov.in/
+RJ|Rajasthan Board 10th, 12th|board|0|Result=https://rajresults.nic.in/;RBSE site=https://rajeduboard.rajasthan.gov.in/
+RJ|REET|tet|0|RBSE site=https://rajeduboard.rajasthan.gov.in/
+RJ|RSSB (Patwari, VDO, CET, LDC)|recruit|1|Notice aur Result=https://rssb.rajasthan.gov.in/
+BR|Bihar Board 10th, 12th, STET|board|0|Result=https://results.biharboardonline.com/;Bihar Board site=https://biharboardonline.bihar.gov.in/
+BR|Bihar SSC (BSSC)|recruit|1|Notice aur Result=https://bssc.bihar.gov.in/
+BR|Bihar Police Constable (CSBC)|recruit|1|Notice aur Result=https://csbc.bihar.gov.in/
+BR|Bihar Police SI (BPSSC)|recruit|0|Notice aur Result=https://bpssc.bihar.gov.in/
+MP|MP Board 10th, 12th|board|0|Result=https://mpresults.nic.in/;MPBSE site=https://mpbse.nic.in/
+MP|MPESB (Patwari, Police, MP TET)|recruit|0|Notice aur Result=https://esb.mp.gov.in/
+CG|CG Board 10th, 12th|board|0|Result=https://cgbse.nic.in/
+CG|CG Vyapam (CG TET, bharti)|recruit|0|Notice aur Result=https://vyapamcg.cgstate.gov.in/
+MH|Maharashtra SSC, HSC|board|0|Result=https://mahresult.nic.in/;SSC result=https://sscresult.mahahsscboard.in/
+MH|MAHA TET|tet|1|Result=https://mahatet.in/
+GJ|Gujarat Board 10th, 12th|board|1|Result=https://www.gseb.org/
+GJ|Gujarat TET (SEB)|tet|1|Result=https://www.sebexam.org/
+GJ|GSSSB (Talati, Clerk)|recruit|1|Notice aur Result=https://gsssb.gujarat.gov.in/
+HR|Haryana Board 10th, 12th, HTET|board|1|Result=https://bseh.org.in/
+HR|HSSC (CET, Police, Clerk)|recruit|1|Notice aur Result=https://hssc.gov.in/
+HP|HP Board 10th, 12th, HP TET|board|0|Result=https://www.hpbose.org/
+HP|HPRCA (staff bharti)|recruit|1|Notice aur Result=https://hprca.hp.gov.in/
+PB|Punjab Board 10th, 12th|board|1|Result=https://www.pseb.ac.in/
+PB|PSTET|tet|1|Result=https://pstet.pseb.ac.in/
+PB|PSSSB (Clerk, Patwari)|recruit|1|Notice aur Result=https://sssb.punjab.gov.in/
+UK|Uttarakhand Board 10th, 12th, UTET|board|0|Result=https://uaresults.nic.in/;UBSE site=https://ubse.uk.gov.in/
+UK|UKSSSC|recruit|1|Notice aur Result=https://sssc.uk.gov.in/
+JH|Jharkhand Board 10th, 12th|board|0|Result=https://jacresults.com/
+JH|JSSC|recruit|0|Notice aur Result=https://jssc.jharkhand.gov.in/
+OD|Odisha 10th (BSE), OTET|board|0|Result=https://bseodisha.ac.in/
+OD|Odisha +2 (CHSE)|board|0|Result=https://chseodisha.nic.in/
+OD|OSSSC (RI, Amin, Forester)|recruit|1|Notice aur Result=https://www.osssc.gov.in/
+WB|West Bengal Madhyamik, HS|board|0|Result=https://wbresults.nic.in/;WBBSE site=https://wbbse.wb.gov.in/
+WB|WB Primary TET (WBBPE)|tet|1|Notice aur Result=https://wbbpe.wb.gov.in/
+WB|WB Police (WBPRB)|recruit|1|Notice aur Result=https://prb.wb.gov.in/
+KA|Karnataka SSLC, PUC|board|0|Result=https://karresults.nic.in/
+KA|KARTET|tet|0|Result=https://sts.karnataka.gov.in/TET/
+KL|Kerala SSLC, Plus Two|board|0|Result=https://results.kite.kerala.gov.in/;Result (NIC)=https://keralaresults.nic.in/
+KL|K-TET|tet|1|K-TET site=https://ktet.kerala.gov.in/
+TN|Tamil Nadu SSLC, HSC|board|0|Result=https://tnresults.nic.in/
+TN|TNTET, teacher bharti (TRB)|tet|0|Notice aur Result=https://www.trb.tn.gov.in/
+TN|TN Police (TNUSRB)|recruit|1|Notice aur Result=https://www.tnusrb.tn.gov.in/
+AP|Andhra SSC (10th)|board|0|Result=https://bse.ap.gov.in/
+AP|Andhra Inter (12th)|board|0|Result=https://resultsbie.ap.gov.in/
+AP|AP TET|tet|0|School Education=https://cse.ap.gov.in/
+AP|AP Police (SLPRB)|recruit|1|Notice aur Result=https://slprb.ap.gov.in/
+TG|Telangana SSC (10th)|board|0|Result=https://bse.telangana.gov.in/
+TG|Telangana Inter (12th)|board|0|Result=https://tgbie.cgg.gov.in/
+TG|TG TET|tet|0|School Education=https://schooledu.telangana.gov.in/
+TG|Telangana Police (TGLPRB)|recruit|1|Notice aur Result=https://www.tgprb.in/
+GA|Goa Board 10th, 12th|board|0|Result=https://www.gbshse.in/
+GA|Goa SSC|recruit|1|Notice aur Result=https://gssc.goa.gov.in/
+MN|Manipur HSLC, HSE|board|0|Result=https://manresults.nic.in/
+MN|Manipur SSC|recruit|1|Notice aur Result=https://manipurssc.mn.gov.in/
+ML|Meghalaya SSLC, HSSLC|board|0|Result=https://megresults.nic.in/
+MZ|Mizoram HSLC, HSSLC, MTET|board|1|Result=https://www.mbse.edu.in/
+NL|Nagaland HSLC, HSSLC|board|0|Result=https://www.nbsenl.edu.in/
+NL|Nagaland Staff Selection Board|recruit|1|Notice aur Result=https://nssb.nagaland.gov.in/
+TR|Tripura 10th, 12th|board|0|Result=https://tbresults.tripura.gov.in/
+TR|Tripura TET (TRBT)|tet|0|Notice aur Result=https://trb.tripura.gov.in/
+AR|Arunachal SSB (APSSB)|recruit|1|Notice aur Result=https://apssb.nic.in/
+JK|JK Board 10th, 12th|board|0|Result=https://jkbose.jk.gov.in/results
+LA|Ladakh 10th, 12th (JKBOSE, CBSE)|board|0|JKBOSE result=https://jkbose.jk.gov.in/results;CBSE result=https://results.cbse.nic.in/
+DL|Delhi 10th, 12th (CBSE)|board|1|Result=https://results.cbse.nic.in/
+CH|Chandigarh 10th, 12th (CBSE)|board|1|Result=https://results.cbse.nic.in/
+SK|Sikkim 10th, 12th (CBSE)|board|1|Result=https://results.cbse.nic.in/
+AN|Andaman 10th, 12th (CBSE)|board|1|Result=https://results.cbse.nic.in/
+AR|Arunachal 10th, 12th (CBSE)|board|1|Result=https://results.cbse.nic.in/
+PY|Puducherry (CBSE, Tamil Nadu Board)|board|1|CBSE result=https://results.cbse.nic.in/;TN Board result=https://tnresults.nic.in/
+LD|Lakshadweep (Kerala Board, CBSE)|board|1|Kerala result=https://results.kite.kerala.gov.in/;CBSE result=https://results.cbse.nic.in/
+DH|DNH, Daman Diu (Gujarat Board, CBSE)|board|1|Gujarat Board=https://www.gseb.org/;CBSE result=https://results.cbse.nic.in/

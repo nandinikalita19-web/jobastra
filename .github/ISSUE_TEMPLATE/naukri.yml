@@ -1,0 +1,95 @@
+name: Nayi naukri jodein
+description: Form bharein, naukri JobAstra mein apne aap jud jayegi (sirf project ke malik ke liye)
+title: "Naukri: "
+body:
+  - type: markdown
+    attributes:
+      value: Sirf wahi likhein jo official notice mein hai. Jo pata na ho use khaali chhodein.
+  - {type: input, id: t, attributes: {label: Post ka naam, placeholder: Junior Assistant}, validations: {required: true}}
+  - {type: input, id: o, attributes: {label: Vibhag ya sansthan, placeholder: APSC}, validations: {required: true}}
+  - {type: input, id: n, attributes: {label: Kitni post, placeholder: "25"}}
+  - type: checkboxes
+    id: q
+    attributes:
+      label: Padhai
+      options:
+        - label: 8th
+        - label: 10th
+        - label: 12th
+        - label: ITI
+        - label: Diploma
+        - label: Graduate
+        - label: B.Tech / B.E
+        - label: PG
+        - label: Medical
+        - label: Law
+        - label: PhD
+  - type: dropdown
+    id: s
+    attributes:
+      label: Rajya
+      options:
+        - Poora India
+        - Andaman and Nicobar Islands
+        - Andhra Pradesh
+        - Arunachal Pradesh
+        - Assam
+        - Bihar
+        - Chandigarh
+        - Chhattisgarh
+        - Dadra and Nagar Haveli and Daman and Diu
+        - Delhi
+        - Goa
+        - Gujarat
+        - Haryana
+        - Himachal Pradesh
+        - Jammu and Kashmir
+        - Jharkhand
+        - Karnataka
+        - Kerala
+        - Ladakh
+        - Lakshadweep
+        - Madhya Pradesh
+        - Maharashtra
+        - Manipur
+        - Meghalaya
+        - Mizoram
+        - Nagaland
+        - Odisha
+        - Puducherry
+        - Punjab
+        - Rajasthan
+        - Sikkim
+        - Tamil Nadu
+        - Telangana
+        - Tripura
+        - Uttar Pradesh
+        - Uttarakhand
+        - West Bengal
+    validations: {required: true}
+  - {type: input, id: d, attributes: {label: Zila, description: "App mein jaisa naam hai waisa hi, jaise Jorhat"}}
+  - {type: input, id: c, attributes: {label: Shehar}}
+  - {type: input, id: a, attributes: {label: Form kab se, placeholder: 28-12-2026}}
+  - {type: input, id: l, attributes: {label: Last date, placeholder: 20-01-2027}, validations: {required: true}}
+  - type: dropdown
+    id: m
+    attributes:
+      label: Apply ka tareeka
+      options: [Online, Offline form, Seedha interview]
+    validations: {required: true}
+  - type: dropdown
+    id: k
+    attributes:
+      label: Naukri ka prakaar
+      options: [State, Central, Bank, Railway, Police, Defence, Teaching, Medical, PSU, Court, Research]
+    validations: {required: true}
+  - {type: input, id: u, attributes: {label: Official link, placeholder: "https://"}, validations: {required: true}}
+  - {type: input, id: age, attributes: {label: Umar}}
+  - {type: input, id: fee, attributes: {label: Fee}}
+  - {type: input, id: note, attributes: {label: Dhyaan dein}}
+  - type: checkboxes
+    id: v
+    attributes:
+      label: Jaanch
+      options:
+        - label: Maine last date official notice mein khud dekhi hai

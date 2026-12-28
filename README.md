@@ -12,6 +12,10 @@ Sarkari naukri, result ke official link aur sarkari yojana ek jagah.
 
 `docs/jobs.json` (poori detail wali naukri) `data/jobs.txt` se banta hai. Ise jaanch kar haath se badla jata hai.
 
+## Nayi naukri jodna (phone se)
+
+[Yeh form](https://github.com/nandinikalita19-web/jobastra/issues/new?template=naukri.yml) kholein, bharein aur **Create** dabayein. Naukri kuch minute mein jud jayegi. Sirf project ka malik jod sakta hai.
+
 ## Badlaav karna
 
 1. `data/` ya `web/index.html` badlein.

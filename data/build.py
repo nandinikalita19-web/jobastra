@@ -36,6 +36,8 @@ REN={'KA':{'Shimoga':'Shivamogga','Belgaum':'Belagavi','Bellary':'Ballari','Gulb
 for k,v in D.items():v[1]=sorted({REN.get(k,{}).get(d.strip(),d.strip()) for d in v[1]})
 for p in R('links.txt'):
     L.append(dict(n=p[0],s=p[1],k=p[2],ok=int(p[3]),l=[a.split('=',1) for a in p[4].split(';')]))
+for p in R('results.txt'):
+    L.append(dict(n=p[1],s=p[0],g=p[2],ok=int(p[3]),l=[a.split('=',1) for a in p[4].split(';')]))
 for l in open('psc.txt').read().split('\n'):
     if l.strip():
         c,u=l.split();L.append(dict(n=D[c][0]+' PSC',s=c,k='exam',ok=1,l=[['Official site: Apply aur Result',u]]))
@@ -61,6 +63,17 @@ for j in jobs:
     if j['c']:C[j['s']].add(j['c'])
     assert j['s']=='IN' or j['s'] in D,j
 P={k:dict(n=v[0],d=sorted(v[1]),c=sorted(C[k])) for k,v in D.items()}
+Q=[]
+for l in open('quiz.txt',encoding='utf8').read().split('\n'):
+    if l.startswith('#'):k,h,e=l[1:].split('|');Q.append(dict(k=k,n=[h,e],q=[]))
+    elif l.strip():
+        p=l.split('|');assert len(p)==8,l
+        two=[o.split('~') for o in p[2:6]];assert len({o[0] for o in two})==4,l
+        Q[-1]['q'].append([p[0],p[1],two,p[6],p[7]])
+json.dump(Q,open('../docs/quiz.json','w'),ensure_ascii=False)
+print('quiz',{q['k']:len(q['q']) for q in Q})
+if os.path.exists('extra.json'):
+    have={j['id'] for j in jobs};jobs=[j for j in json.load(open('extra.json')) if j['id'] not in have]+jobs
 json.dump(dict(checked='2026-12-28',jobs=jobs),open('../docs/jobs.json','w'),ensure_ascii=False)
 json.dump(dict(schemes=S,links=L),open('../docs/schemes.json','w'),ensure_ascii=False)
 json.dump(P,open('../docs/places.json','w'),ensure_ascii=False)

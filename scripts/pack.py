@@ -21,6 +21,6 @@ a = s.replace(FONT, '<link id="ff" rel="stylesheet">\n<style>\n@font-face{font-f
 a = a.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', '').replace('css2?family=Anek+Latin:wght@400;500;600;700&family=${f}', 'css2?family=${f}')
 (R/'android/assets').mkdir(exist_ok=True)
 (R/'android/assets/index.html').write_text(a, encoding='utf8')
-for f in ('jobs', 'schemes', 'places', 'i18n', 'notices'):
+for f in ('jobs', 'schemes', 'places', 'i18n', 'notices', 'quiz'):
     if (R/f'docs/{f}.json').exists(): shutil.copy(R/f'docs/{f}.json', R/'android/assets/')
 print('docs/ and android/assets/ are ready')

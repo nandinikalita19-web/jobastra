@@ -38,12 +38,53 @@ public class MainActivity extends Activity {
         Uri u = Uri.parse(url);
         if (HOST.equals(u.getHost())) return false;
         if (!"https".equals(u.getScheme()) && !"http".equals(u.getScheme())) return true;
-        try { startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE)); }
+        Intent i = new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE);
+        // Opens the official site in a tab on top of JobAstra (Chrome Custom Tab); the cross or Back returns here.
+        Bundle x = new Bundle();
+        x.putBinder("android.support.customtabs.extra.SESSION", null);
+        i.putExtras(x);
+        i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xff0c3c96);
+        i.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);
+        try { startActivity(i); }
         catch (Exception e) { Toast.makeText(MainActivity.this, "Phone mein browser nahi mila", Toast.LENGTH_LONG).show(); }
         return true;
       }
     });
-    if (b == null || w.restoreState(b) == null) w.loadUrl(HOME);
+    w.addJavascriptInterface(new Bridge(), "JA");
+    if (b == null || w.restoreState(b) == null) w.loadUrl(HOME + go(getIntent()));
+  }
+
+  static String go(Intent i) {
+    String g = i == null ? null : i.getStringExtra("go");
+    return g != null && g.matches("[a-z0-9]{1,24}") ? "#" + g : "";
+  }
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i);
+    String g = go(i);
+    if (!g.isEmpty()) w.evaluateJavascript("location.hash='" + g + "'", null);
+  }
+
+  /** What the page may ask of the app. Only the packed pages ever run in this WebView. */
+  class Bridge {
+    /** Saves the notification settings and the list of saved jobs. */
+    @JavascriptInterface public void sync(String json) {
+      Check.prefs(MainActivity.this).edit().putString("cfg", json).apply();
+      boolean on = false;
+      try { on = new org.json.JSONObject(json).optBoolean("on"); } catch (org.json.JSONException e) { }
+      Check.plan(MainActivity.this, on);
+    }
+    @JavascriptInterface public boolean allowed() {
+      return android.os.Build.VERSION.SDK_INT < 33 || checkSelfPermission(NOTIFY) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+    @JavascriptInterface public void ask() {
+      if (!allowed()) runOnUiThread(new Runnable() { @Override public void run() { requestPermissions(new String[]{NOTIFY}, 5); } });
+      else done(true);
+    }
+    void done(final boolean ok) { runOnUiThread(new Runnable() { @Override public void run() { w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + ok + ")", null); } }); }
+  }
+  static final String NOTIFY = "android.permission.POST_NOTIFICATIONS";
+  @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) {
+    if (c == 5) w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + (r.length > 0 && r[0] == 0) + ")", null);
   }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); w.saveState(b); }
   @Override public void onBackPressed() {
