@@ -1,6 +1,7 @@
 package in.jobastra.app;
 import android.app.Activity;
 import android.content.Intent;
+import android.location.*;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
@@ -85,6 +86,13 @@ public class MainActivity extends Activity {
       final Intent i = Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null);
       runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(i); } catch (Exception e) { } } });
     }
+    /** Finds the phone's rough location once, when the user taps the button. It goes only to the page in this app. */
+    @JavascriptInterface public void loc() {
+      runOnUiThread(new Runnable() { @Override public void run() {
+        if (checkSelfPermission(PLACE) == android.content.pm.PackageManager.PERMISSION_GRANTED) locate();
+        else requestPermissions(new String[]{PLACE}, 6);
+      } });
+    }
     /** This app's version number, or 0 when it came from the Play Store, which updates it by itself. */
     @JavascriptInterface public int ver() {
       try {
@@ -95,7 +103,46 @@ public class MainActivity extends Activity {
     void done(final boolean ok) { runOnUiThread(new Runnable() { @Override public void run() { w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + ok + ")", null); } }); }
   }
   static final String NOTIFY = "android.permission.POST_NOTIFICATIONS";
+  static final String PLACE = "android.permission.ACCESS_COARSE_LOCATION";
+  boolean waiting;
+
+  void placed(Location l) {
+    if (!waiting) return;
+    waiting = false;
+    w.evaluateJavascript(l == null ? "window.jaNoLoc&&window.jaNoLoc()" : "window.jaLoc&&window.jaLoc(" + l.getLatitude() + "," + l.getLongitude() + ")", null);
+  }
+  /** Uses a recent known location if the phone has one, otherwise asks for a new one and waits up to 25 seconds. */
+  void locate() {
+    waiting = true;
+    final LocationManager m = (LocationManager) getSystemService(LOCATION_SERVICE);
+    if (m == null) { placed(null); return; }
+    Location best = null;
+    java.util.List<String> ps = m.getProviders(true);
+    for (String p : ps) try {
+      Location l = m.getLastKnownLocation(p);
+      if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+    } catch (Exception e) { }
+    if (best != null && System.currentTimeMillis() - best.getTime() < 12 * 3600_000L) { placed(best); return; }
+    final Location old = best;
+    final LocationListener n = new LocationListener() {
+      @Override public void onLocationChanged(Location l) { placed(l); try { m.removeUpdates(this); } catch (Exception e) { } }
+      @Override public void onStatusChanged(String p, int s, Bundle b) { }
+      @Override public void onProviderEnabled(String p) { }
+      @Override public void onProviderDisabled(String p) { }
+    };
+    boolean asked = false;
+    for (String p : ps) if (!"passive".equals(p)) try {
+      m.requestLocationUpdates(p, 0, 0, n, android.os.Looper.getMainLooper());
+      asked = true;
+    } catch (Exception e) { }
+    if (!asked) { placed(old); return; }
+    w.postDelayed(new Runnable() { @Override public void run() {
+      try { m.removeUpdates(n); } catch (Exception e) { }
+      placed(old);
+    } }, 25000);
+  }
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) {
+    if (c == 6) { if (r.length > 0 && r[0] == 0) locate(); else w.evaluateJavascript("window.jaNoLoc&&window.jaNoLoc()", null); }
     if (c == 5) w.evaluateJavascript("window.jaNotify&&window.jaNotify(" + (r.length > 0 && r[0] == 0) + ")", null);
   }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); w.saveState(b); }

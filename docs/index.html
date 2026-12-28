@@ -57,6 +57,7 @@ header{background:var(--bar);color:var(--on-bar)}
 .placebtn{display:flex;align-items:center;gap:7px;min-height:44px;width:100%;text-align:start;color:var(--on-bar2);font-weight:500}
 .placebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .placebtn svg{width:19px;height:19px}
+.placebtn em{margin-inline-start:auto;flex:none;font-style:normal;color:var(--on-bar);text-decoration:underline;text-underline-offset:3px;padding-inline-start:10px}
 .searchbar{position:sticky;top:0;z-index:5;background:var(--bar);padding-block:2px 12px}
 .searchbar label{display:flex;align-items:center;gap:9px;background:var(--card);color:var(--soft);border-radius:12px;padding-inline:13px}
 .searchbar input{flex:1;min-width:0;height:48px;border:0;background:none;outline:0;color:var(--ink);font-size:17px}
@@ -105,6 +106,17 @@ header{background:var(--bar);color:var(--on-bar)}
 .sv[aria-pressed=true]{color:var(--gold)}.sv[aria-pressed=true] svg{fill:currentColor}
 .more{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:12px;background:var(--card);color:var(--blue);font-weight:600}
 .note{background:var(--goldbg);border-radius:12px;padding:12px 14px;margin-block:12px;font-size:15.5px}
+.fit{display:inline-block;margin-top:6px;background:var(--okbg);color:var(--ok);border-radius:7px;padding:1px 8px;font-size:14px;font-weight:600}
+.co{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:13px 14px;color:inherit;text-decoration:none}
+.co>i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--tint);color:var(--blue);font-style:normal;font-weight:700;font-size:17px}
+.co h3{font-size:17.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.co p{color:var(--soft);font-size:15px;margin-top:2px}
+.co .m{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:5px;font-size:15px}
+.co .m .d{color:var(--gold);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.duo button{display:flex;align-items:center;gap:9px;text-align:start;min-height:58px;background:var(--card);border-radius:12px;padding:9px 12px;font-weight:600;line-height:1.2}
+.duo svg{color:var(--blue)}.duo small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.auto{border-radius:12px;padding:11px 14px;background:var(--okbg);font-weight:500}.auto.no{background:var(--goldbg)}.auto:empty{display:none}
 .empty{padding:34px 10px;text-align:center;color:var(--soft)}
 .foot{color:var(--soft);font-size:15px;margin-block:26px 10px;display:grid;gap:7px;max-width:68ch}
 
@@ -261,14 +273,15 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 <header>
   <div class="wrap">
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><b>JobAstra</b><button id="langBtn" type="button"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button></div>
-    <button class="placebtn" id="placeBtn" type="button"><svg aria-hidden="true"><use href="#pin"/></svg><span></span></button>
+    <button class="placebtn" id="placeBtn" type="button"><svg aria-hidden="true"><use href="#pin"/></svg><span></span><em></em></button>
   </div>
 </header>
 <div class="searchbar"><div class="wrap"><label><svg aria-hidden="true"><use href="#search"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"></label></div></div>
 <main class="wrap" id="view"></main>
-<footer class="wrap"><div class="btns" style="margin-block:4px 22px"><a href="naukri/">Sabhi naukri ki list</a><a href="khabar/">Naukri ki khabar</a><a href="rajya/">Apne rajya ka page</a></div></footer>
+<footer class="wrap"><div class="btns" style="margin-block:4px 22px"><a href="naukri/">Sabhi naukri ki list</a><a href="khabar/">Naukri ki khabar</a><a href="company/">Company aur course</a><a href="rajya/">Apne rajya ka page</a></div></footer>
 <nav><div id="tabs"></div></nav>
 <dialog class="sheet" id="filterD"></dialog>
+<dialog class="sheet" id="placeD"></dialog>
 <dialog class="sheet" id="langD"></dialog>
 <dialog class="full" id="detailD"></dialog>
 
@@ -282,8 +295,9 @@ const GO={};
 const goKey=(u,x)=>{let h=5381;for(const c of u+'|'+(x?.n||'')+(x?.j||''))h=(h*33^c.codePointAt(0))>>>0;const k='go-'+h.toString(36);GO[k]={u,...x};return k};
 const link=(u,cls,html,x)=>/^https:\/\//.test(u)?`<a class="${cls}" href="#${goKey(u,x)}">${html}</a>`:'';
 const QUAL={8:'8th',10:'10th',12:'12th',iti:'ITI',dip:'Diploma',grad:'Graduate',eng:'B.Tech / B.E',pg:'PG',med:'Medical',law:'Law',phd:'PhD'};
-const TYPES={state:'State',central:'Central',bank:'Bank',railway:'Railway',police:'Police',defence:'Defence',teaching:'Teaching',medical:'Medical',psu:'PSU',court:'Court',research:'Research',company:'Company'};
-const TICON={defence:'police'};
+const TYPES={state:'State',central:'Central',bank:'Bank',railway:'Railway',police:'Police',defence:'Defence',teaching:'Teaching',medical:'Medical',psu:'PSU',court:'Court',research:'Research',company:'Company',course:'Course'};
+const TICON={defence:'police',course:'prep'};
+const CK={bank:['Bank','Bank'],ins:['Insurance','Insurance'],fin:['Finance, loan','Finance, loans'],it:['IT, office','IT, office'],shop:['Dukaan, delivery','Stores, delivery'],care:['Hotel, airline','Hotels, airlines'],make:['Factory','Factory']};
 const SK={women:['Mahila','Women'],health:['Ilaj','Health'],farm:['Kisan','Farmers'],student:['Student','Students'],youth:['Yuva','Youth'],business:['Karobar','Business'],home:['Ghar','Home'],pension:['Pension, bima','Pension'],worker:['Mazdoor','Workers']};
 const NCS=[['Sabhi jobs','All jobs',''],['Govt jobs','Govt jobs','?isGovernmentJob=true'],['Mahila ke liye','For women','?genderPreference=FEMALE'],['Divyang ke liye','For persons with disability','?pwdCandidateWelcome=true'],['Purv-sainik ke liye','For ex-servicemen','?exServicemanPreferred=true'],['IT aur computer','IT and computer','?functionalAreas=IT%20and%20ITES,Telecom,IT%20Support%20%26%20BPO'],['Delivery, godown','Logistics','?functionalAreas=Logistics,Logistics%20%26%20Warehousing'],['Factory','Manufacturing','?functionalAreas=Production%20and%20Manufacturing,Manufacturing%20General,Manufacturing%20%26%20Production'],['Bank, finance','Finance','?functionalAreas=BFSI'],['Hospital','Healthcare','?functionalAreas=Healthcare,Healthcare%20%26%20Medical'],['School, tuition','Education','?functionalAreas=Education,Tutors%20and%20Teacher%20Aides'],['Hotel, tourism','Hospitality','?functionalAreas=Tourism%20and%20Hospitality,Hospitality%20%26%20Food%20Service']];
 const EXAMS=[
@@ -295,10 +309,10 @@ const EXAMS=[
 const FONT={hi:'Anek+Devanagari',mr:'Anek+Devanagari',as:'Anek+Bangla',bn:'Anek+Bangla',gu:'Anek+Gujarati',pa:'Anek+Gurmukhi',or:'Anek+Odia',ta:'Anek+Tamil',te:'Anek+Telugu',kn:'Anek+Kannada',ml:'Anek+Malayalam',ur:'Noto+Naskh+Arabic'};
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ja_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ja_'+k,JSON.stringify(v))}catch{}}};
-const base={tab:'jobs',q:'',st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
-let S={...base,...store.get('state',{})};S.q='';
+const base={tab:'jobs',q:'',st:'',di:'',ci:'',set:false,me:[],types:[],quals:[],modes:[],ver:false,only:false,week:false,sort:'rec',sk:'',lang:'hl'};
+let S={...base,...store.get('state',{})};S.q='';if(S.st)S.set=true;S.types=S.types.filter(k=>k in TYPES);
 let saved=store.get('saved',[]),ticks=store.get('ticks',{}),lim={},depth=0,applied=store.get('applied',[]);
-let J=[],SC=[],LK=[],P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
+let J=[],SC=[],LK=[],CO=[],PL=null,far=false,ck='',fr=false,P={},T={},CHECK='',NEWV='',NW=[],NT=[],NTAT='',nk='',lg='',QZ=[],Z=null;
 const APP=location.host==='appassets.androidplatform.net',SITE='https://nandinikalita19-web.github.io/jobastra/';
 
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -323,13 +337,17 @@ function sync(){ // the Android app keeps a copy for its notifications
 }
 window.jaNotify=ok=>{ntf.on=ok;store.set('ntf',ok);sync();draw()};
 
-const score=j=>{let s=Math.log10(j.n+2)*2;if(j.q.some(q=>['8','10','12'].includes(q)))s+=2;else if(j.q.includes('grad'))s+=1.6;else if(j.q.some(q=>q==='iti'||q==='dip'))s+=1;if(j.l&&days(j.l)<=10)s+=.8;if(j.v===1)s+=.6;if(/deputation/.test(j.x?.note||''))s-=2.5;return s};
+const fits=j=>S.me.length>0&&j.q.some(q=>S.me.includes(q));
+const score=j=>{let s=Math.log10(j.n+2)*2;if(j.q.some(q=>['8','10','12'].includes(q)))s+=2;else if(j.q.includes('grad'))s+=1.6;else if(j.q.some(q=>q==='iti'||q==='dip'))s+=1;if(j.l&&days(j.l)<=10)s+=.8;if(j.v===1)s+=.6;if(/deputation|^Sirf unke liye/.test(j.x?.note||''))s-=2.5;if(j.k==='company')s+=1.2;if(fits(j))s+=3;return s};
 const SORTS={rec:(a,b)=>score(b)-score(a),last:(a,b)=>(a.l||'9')<(b.l||'9')?-1:1,neu:(a,b)=>((b.a||'')>(a.a||'')?1:-1),posts:(a,b)=>b.n-a.n};
 const hay=j=>`${j.t} ${j.o} ${j.d} ${j.c} ${sName(j.s)} ${j.q.map(q=>QUAL[q]).join(' ')} ${TYPES[j.k]}`.toLowerCase();
+/* Everything on screen follows the chosen place. z = only people of these states can apply; w = a central body in another state, open to all of India. */
+const mineS=c=>!S.st||far||c===S.st||c==='IN';
+const canApply=j=>!S.st||j.s===S.st||(j.s==='IN'?!j.z||j.z.includes(S.st):!!j.w);
 function match(j){
   if(!alive(j))return false;
-  if(S.st&&j.s!==S.st&&j.s!=='IN')return false;
-  if(S.only&&j.s==='IN')return false;
+  if(!far&&!canApply(j))return false;
+  if(S.only&&(j.s==='IN'||(S.st&&j.s!==S.st)))return false;
   if(S.types.length&&!S.types.includes(j.k))return false;
   if(S.quals.length&&!j.q.some(q=>S.quals.includes(q)))return false;
   if(S.modes.length&&!S.modes.includes(j.m))return false;
@@ -347,24 +365,24 @@ function dateBox(j){
 const when=j=>j.a==='soon'?t('soon'):isSoon(j)?`${t('opens')}: ${dm(j.a)}`:j.l?daysTxt(j.l):t('see');
 const where=j=>j.c&&j.d&&j.c!==j.d?`${j.c}, ${sName(j.s)}`:j.d||j.c?`${j.d||j.c}${sName(j.s)===(j.d||j.c)?'':', '+sName(j.s)}`:sName(j.s);
 const saveBtn=id=>`<button type="button" class="sv" data-save="${id}" aria-pressed="${saved.includes(id)}" aria-label="${esc(t(saved.includes(id)?'unsave':'save'))}">${ic('save')}</button>`;
-const card=j=>`<article class="job"><a href="#${j.id}">${dateBox(j)}<div><h3>${esc(tt(j.t))}</h3><p class="org">${esc(tt(j.o))}</p><div class="m">${j.n?`<b>${esc(t('posts',{n:num(j.n)}))}</b>`:''}<span>${esc(where(j))}</span><span>${esc(j.q.slice(0,3).map(q=>QUAL[q]).join(', '))}</span><span class="d">${esc(when(j))}</span></div><p class="tr${j.v===1?' v':''}">${ic(j.v===1?'ok':'info')}${esc(t(j.v===1?'ver':'rep'))}</p></div></a>${saveBtn(j.id)}</article>`;
+const card=j=>`<article class="job"><a href="#${j.id}">${dateBox(j)}<div><h3>${esc(tt(j.t))}</h3><p class="org">${esc(tt(j.o))}</p><div class="m">${j.n?`<b>${esc(t('posts',{n:num(j.n)}))}</b>`:''}${j.sp?.[S.st]?`<b>${esc(sName(S.st))}: ${j.sp[S.st]}</b>`:''}<span>${esc(where(j))}</span>${j.q.length?`<span>${esc(j.q.slice(0,3).map(q=>QUAL[q]).join(', '))}</span>`:''}<span class="d">${esc(when(j))}</span></div><p class="tr${j.v===1?' v':''}">${ic(j.v===1?'ok':'info')}${esc(t(j.v===1?'ver':'rep'))}</p>${fits(j)?`<span class="fit">${esc(t('fit'))}</span>`:''}</div></a>${saveBtn(j.id)}</article>`;
 function group(key,title,list){
   if(!list.length)return'';
-  const n=lim[key]||(key==='soon'?8:20);
+  const n=lim[key]||(key==='soon'||key==='out'?8:20);
   return `<h2 class="grp">${esc(title)} <small>${list.length}</small></h2><div class="list">${list.slice(0,n).map(card).join('')}</div>${list.length>n?`<button type="button" class="more" data-more="${key}">+ ${list.length-n}</button>`:''}`;
 }
-const nFilters=()=>S.types.length+S.quals.length+S.modes.length+(S.ver?1:0)+(S.only?1:0)+(S.week?1:0)+(S.st?1:0)+(S.di?1:0)+(S.ci?1:0);
+const nFilters=()=>S.types.length+S.quals.length+S.modes.length+(S.ver?1:0)+(S.only?1:0)+(S.week?1:0);
 
 /* Job news: cards to swipe on the first page, and a full page for each that swipes to the next. */
 const NTAG={elaan:['Bharti ka elaan','Announced'],notice:['Notice ka intezaar','Notice awaited'],form:['Form ki tareekh','Form dates'],exam:['Exam','Exam'],cal:['Calendar','Calendar'],new:['Naya notice','New notice']};
 function feed(){
-  const q=S.q.toLowerCase().split(/\s+/).filter(Boolean),rank=n=>!S.st||n.s===S.st?0:n.s==='IN'?1:2;
-  return NW.filter(n=>n.h>=TODAY&&q.every(w=>(n.t.join(' ')+' '+sName(n.s)+' '+n.b.join(' ')).toLowerCase().includes(w))).map((n,i)=>[rank(n),i,n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]);
+  const q=S.q.toLowerCase().split(/\s+/).filter(Boolean),rank=n=>!S.st||n.s===S.st?0:1;
+  return NW.filter(n=>n.h>=TODAY&&mineS(n.s)&&q.every(w=>(n.t.join(' ')+' '+sName(n.s)+' '+n.b.join(' ')).toLowerCase().includes(w))).map((n,i)=>[rank(n),i,n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]);
 }
 const nHead=n=>`<span class="nl"><b>${esc(two(NTAG[n.k]))}</b>${esc(sName(n.s))}</span>`;
 function newsStrip(){
   const a=feed();if(!a.length)return'';
-  return `<h2 class="grp" style="margin-top:8px">${esc(t('news'))} <small>${a.length}</small></h2>${S.st&&!S.q&&!a.some(n=>n.s===S.st)?`<p class="foot" style="margin:-4px 0 9px">${ci()?`We found no big upcoming job news for ${esc(sName(S.st))} yet. Here is the rest of India.`:`${esc(sName(S.st))} ki koi badi aane wali bharti ki khabar abhi nahi mili. Baaki India ki khabar dekhein.`}</p>`:''}<div class="ns">${a.map(n=>`<a class="nc" href="#${n.id}">${nHead(n)}<h3>${esc(two(n.t))}</h3><p>${esc(two(n.b))}</p><time>${dm(n.d)}</time></a>`).join('')}</div>`;
+  return `<h2 class="grp" style="margin-top:8px">${esc(t('news'))} <small>${a.length}</small></h2>${S.st&&!S.q&&!a.some(n=>n.s===S.st)?`<p class="foot" style="margin:-4px 0 9px">${ci()?`We found no big upcoming job news for ${esc(sName(S.st))} yet. Here is the all-India news.`:`${esc(sName(S.st))} ki koi badi aane wali bharti ki khabar abhi nahi mili. Poore India wali khabar dekhein.`}</p>`:''}<div class="ns">${a.map(n=>`<a class="nc" href="#${n.id}">${nHead(n)}<h3>${esc(two(n.t))}</h3><p>${esc(two(n.b))}</p><time>${dm(n.d)}</time></a>`).join('')}</div>`;
 }
 function newsItem(n){
   const j=n.j&&J.find(x=>x.id===n.j&&alive(x)),o=n.u?.[1];
@@ -381,30 +399,54 @@ function newsAt(){ // which news is on the screen now
   return i;
 }
 
-function company(){
-  const pl=S.ci||S.di||(S.st?sName(S.st):'India'),slug=(S.st?P[S.st].n:'India').toLowerCase().replace(/[^a-z]+/g,'-');
-  const pv=`<h2 class="grp">Naukri.com ${ci()?'and':'aur'} LinkedIn</h2><div class="tiles">${link('https://www.naukri.com/jobs-in-'+slug,'',`<span>Naukri.com: ${esc(S.st?P[S.st].n:'India')}</span>${ic('next')}`)}${link('https://www.linkedin.com/jobs/search/?location='+encodeURIComponent([S.ci||S.di,S.st&&P[S.st].n,'India'].filter(Boolean).join(', ')),'',`<span>LinkedIn: ${esc(pl)}</span>${ic('next')}`)}</div>`;
-  return `${S.st?'':`<button type="button" class="more" data-open="filter">${esc(t('place'))}</button>`}<h2 class="grp">${esc(t('company'))}</h2><p class="note">${esc(t('warn'))}</p><div class="tiles">${NCS.map(n=>link('https://ncs.gov.in/job-listing'+n[2],'',`<span>${esc(n[ci()])}</span>${ic('next')}`)).join('')}${link('https://ncs.gov.in/job-fair-list','',`<span>${ci()?'Job fairs':'Rozgar mela'}</span>${ic('next')}`)}${link('https://ncs.gov.in/cvbuilder','',`<span>${ci()?'Make a free resume':'Muft resume banayein'}</span>${ic('next')}`)}</div><p class="foot">${ci()?'These open live lists on National Career Service (NCS), the Labour Ministry portal. NCS charges no fee. Helpline 1514.':'Yeh Labour Ministry ke portal National Career Service (NCS) ki live list hai. NCS koi fee nahi leta. Helpline 1514.'}</p>${pv}`}
+const ini=n=>{const w=n.replace(/\(.*/,'').split(/[^A-Za-z]+/).filter(Boolean);return(/^[A-Z]{2,4}$/.test(w[0])?w[0]:w.slice(0,2).map(x=>x[0]).join('')).toUpperCase()};
+const coIn=c=>!S.st||far||c.s[0]==='IN'||c.s.includes(S.st);
+const coHay=c=>`${c.n} ${c.r.join(' ')} ${c.k==='course'?'course training skill':CK[c.k].join(' ')} ${c.q.map(q=>QUAL[q]).join(' ')}`.toLowerCase();
+const coFind=k=>{const q=S.q.toLowerCase().split(/\s+/).filter(Boolean);return CO.filter(c=>coIn(c)&&(!k||(k==='course')===(c.k==='course'))&&q.every(w=>coHay(c).includes(w)))};
+const coCard=c=>`<a class="co" href="#${c.id}"><i aria-hidden="true"${ini(c.n).length>3?' style="font-size:13.5px"':''}>${c.k==='course'?ic('prep'):esc(ini(c.n))}</i><div><h3>${esc(c.n)}</h3><p>${esc(two(c.r))}</p><div class="m">${c.p?`<span>${esc(two(c.p))}</span>`:''}${c.q.length?`<span>${esc(c.q.map(q=>QUAL[q]).join(', '))}</span>`:''}${c.k!=='course'&&c.fr?`<span class="d">${ci()?'Freshers too':'Fresher bhi'}</span>`:''}${c.k==='course'&&c.f&&/^(Muft|Training)/.test(c.f[0])?`<span class="d">${ci()?'Free':'Muft'}</span>`:''}</div></div></a>`;
+const coPlace=()=>[S.ci||S.di,S.st&&P[S.st].n].filter(Boolean).join(', ');
+const lkIn=n=>'https://www.linkedin.com/jobs/search/?'+(n?'keywords='+encodeURIComponent(n.replace(/ \(.*/,''))+'&':'')+'location='+encodeURIComponent([coPlace(),'India'].filter(Boolean).join(', '));
+const nkIn=n=>'https://www.naukri.com/'+(n?n.replace(/ \(.*/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-':'')+'jobs'+(n&&!S.st?'':'-in-'+(S.st?P[S.st].n:'India').toLowerCase().replace(/[^a-z]+/g,'-'));
+const cWarn=()=>ci()?'No genuine company takes money to give a job. If anyone asks, refuse and call 1930.':'Asli company naukri dene ke liye paisa nahi leti. Koi maange to mana karein aur 1930 par call karein.';
+function viewCompany(k){
+  const course=k==='course',all=coFind(k),ks=Object.keys(CK).filter(x=>all.some(c=>c.k===x)),q=!!S.q;
+  if(ck&&!ks.includes(ck))ck='';
+  const list=all.filter(c=>(course||!ck||c.k===ck)&&(course||!fr||c.fr)),now=J.filter(j=>j.k==='company'&&match(j)).sort(SORTS.last);
+  let h=course?`<h2 class="grp">${esc(t('course'))} <small>${list.length}</small></h2><p class="foot" style="margin:-4px 0 10px">${ci()?'First a training course, then a job or help to find one. Check the fee and the job promise before you join.':'Pehle training, phir naukri ya naukri dhoondhne mein madad. Judne se pehle fee aur naukri ki shart zaroor padhein.'}</p>`
+    :`<div class="chips scroll" style="padding-top:4px"><button type="button" data-ck="" aria-pressed="${!ck}">${esc(t('all'))}</button><button type="button" data-fr aria-pressed="${fr}">Fresher</button>${ks.map(x=>`<button type="button" data-ck="${x}" aria-pressed="${ck===x}">${esc(CK[x][ci()])}</button>`).join('')}</div>${!ck&&!fr&&now.length?`<h2 class="grp">${ci()?'Open now':'Abhi khuli naukri'} <small>${now.length}</small></h2><div class="list">${now.map(card).join('')}</div>`:''}<h2 class="grp">${esc(t('company'))} <small>${list.length}</small></h2><p class="foot" style="margin:-4px 0 10px">${ci()?'Each one leads to the company\'s own careers site, where the live job list is.':'Har company ke page se uski apni careers site khulti hai, jahan khuli naukri ki taza list hoti hai.'}</p>`;
+  h+=list.length?`<div class="list">${list.map(coCard).join('')}</div>`:`<p class="empty">${esc(t('none'))}</p>`;
+  if(!course&&!q)h+=`<h2 class="grp">${ci()?'All companies, live list':'Sabhi company, taza list'}${S.st?`: ${esc(coPlace())}`:''}</h2><div class="tiles">${link(lkIn(''),'',`<span>LinkedIn</span>${ic('next')}`)}${link(nkIn(''),'',`<span>Naukri.com</span>${ic('next')}`)}</div><h2 class="grp">${ci()?'Government job portal (NCS)':'Sarkari job portal (NCS)'}</h2><div class="tiles">${NCS.map(n=>link('https://ncs.gov.in/job-listing'+n[2],'',`<span>${esc(n[ci()])}</span>${ic('next')}`)).join('')}${link('https://ncs.gov.in/job-fair-list','',`<span>${ci()?'Job fairs':'Rozgar mela'}</span>${ic('next')}`)}${link('https://ncs.gov.in/cvbuilder','',`<span>${ci()?'Make a free resume':'Muft resume banayein'}</span>${ic('next')}`)}</div><p class="foot">${ci()?'NCS is the Labour Ministry portal. It charges no fee. Helpline 1514.':'NCS Labour Ministry ka portal hai. Koi fee nahi leta. Helpline 1514.'}</p>`;
+  return h+`<p class="note">${esc(cWarn())}</p>`;
+}
+const CSTEP=[['Resume taiyaar rakhein: naam, phone, padhai aur kaam ka anubhav. NCS ki site par muft banta hai.','Keep a resume ready: name, phone, education and work experience. The NCS site makes one for free.'],['Company ki site kholein aur location mein apna shehar ya rajya chunein.','Open the company site and choose your city or state as the location.'],['Apni padhai aur anubhav se milti post kholein, poora padhein, phir Apply dabayein.','Open a post that fits your education and experience, read it fully, then press Apply.'],['Interview ka message company ke official email ya number se aaya hai ya nahi, dekh lein. Kisi ko paisa na dein.','Check that any interview message is from the official email or number of the company. Pay nobody.']];
+const TSTEP=[['Official page par umar, padhai, fee aur training ki jagah dekhein.','Check the age, education, fee and place of training on the official page.'],['Likhit mein poochhein: naukri pakki hai ya sirf madad milegi, aur beech mein chhodne par kya hoga.','Ask in writing: is the job assured or only helped with, and what happens if you leave midway.'],['Online register karein ya center par naam likhwayein. Aadhaar, marksheet, photo aur bank passbook saath rakhein.','Register online or at the centre. Carry Aadhaar, marksheets, a photo and your bank passbook.'],['Training poori karke certificate lein, phir company ke interview dein.','Finish the training, take the certificate, then attend company interviews.']];
+function coPage(c){
+  const course=c.k==='course',pl=coPlace()||'India',like=CO.filter(x=>x.id!==c.id&&x.k===c.k&&coIn(x)).slice(0,4);
+  return head(c.n,c.id)+`<div class="pg"><div><h1>${esc(c.n)}</h1><p class="org">${esc(course?t('course'):two(CK[c.k]))}</p></div>${dl([[course?(ci()?'What you get':'Kya hai'):(ci()?'Kinds of jobs':'Kaisi naukri'),two(c.r)],[t('who'),c.q.map(q=>QUAL[q]).join(', ')||(ci()?'Differs by post, see the site':'Har post ki alag, site par dekhein')],['Fresher',c.fr?(ci()?'Can apply':'Apply kar sakte hain'):''],[t('loc'),two(c.p)],[t('fee'),two(c.f)||(course?(ci()?'Ask before you join':'Judne se pehle poochhein'):'')],[t('note'),two(c.w)]])}<p class="src${c.v===1?' v':''}">${c.v===1?(ci()?`Read on the official site on ${dm(CHECK)}. The list of open posts changes every day, so see it there.`:`${dm(CHECK)} ko official site ki jaankari se likha gaya. Khuli post roz badalti hain, isliye taza list wahin dekhein.`):`${esc(t('rep'))} (${dm(CHECK)}).`}</p>${steps(c.id,(course?TSTEP:CSTEP).map(two))}${course?'':`<h2 class="grp" style="margin:6px 0 0">${esc(pl)}</h2><div class="tiles">${link(lkIn(c.n),'',`<span>LinkedIn</span>${ic('next')}`,{n:c.n+', '+pl})}${link(nkIn(c.n),'',`<span>Naukri.com</span>${ic('next')}`,{n:c.n+', '+pl})}</div>`}<label class="apd"><input type="checkbox" data-ap="${c.id}"${applied.includes(c.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(cWarn())}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(coCard).join('')}</div>`:''}</div><div class="act">${link(c.u,'bt p',`${esc(t('site'))} ${ic('next')}`,{n:c.n})}</div>`;
+}
+const farBtn=()=>S.q&&S.st&&!far?`<button type="button" class="bt" data-far style="width:100%;margin-top:12px">${ic('search')}${esc(t('far'))}</button>`:'';
 
 function viewJobs(){
-  const types=`<div class="types" role="group" aria-label="${esc(t('type'))}">${['','state','central','bank','railway','police','teaching','medical','psu','defence','court','research','company'].map(k=>`<button type="button" data-type="${k}" aria-pressed="${k?S.types.includes(k):!S.types.length}"><i>${ic(k?TICON[k]||k:'jobs')}</i>${esc(k?TYPES[k]:t('all'))}</button>`).join('')}</div>`;
-  if(S.types.includes('company'))return types+company();
+  const types=`<div class="types" role="group" aria-label="${esc(t('type'))}">${['','state','central','company','course','bank','railway','police','teaching','medical','psu','defence','court','research'].map(k=>`<button type="button" data-type="${k}" aria-pressed="${k?S.types.includes(k):!S.types.length}"><i>${ic(k?TICON[k]||k:'jobs')}</i>${esc(k?TYPES[k]:t('all'))}</button>`).join('')}</div>`;
+  const co=S.types.find(k=>k==='company'||k==='course');if(co)return types+viewCompany(co)+farBtn();
   const all=J.filter(match),srt=SORTS[S.sort]||SORTS.rec;
   const open=all.filter(j=>!isSoon(j)).sort(srt),soon=all.filter(isSoon).sort(srt);
   const nf=nFilters();
-  let h=(NEWV?`<div class="note" style="display:grid;gap:9px"><span>${ci()?`A new version of the app (${esc(NEWV)}) is ready. Your saved jobs will stay.`:`App ka naya version (${esc(NEWV)}) aa gaya hai. Aapki saved naukri bani rahegi.`}</span><a class="bt p" href="${SITE}JobAstra.apk" target="_blank" rel="noopener">${ci()?'Download the new app':'Naya app download karein'} ${ic('next')}</a></div>`:'')+types+(S.types.length||S.quals.length||S.week?'':newsStrip())+`<div class="chips scroll quick"><button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-qq="${q}" aria-pressed="${S.quals.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div><div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
+  let h=(NEWV?`<div class="note" style="display:grid;gap:9px"><span>${ci()?`A new version of the app (${esc(NEWV)}) is ready. Your saved jobs will stay.`:`App ka naya version (${esc(NEWV)}) aa gaya hai. Aapki saved naukri bani rahegi.`}</span><a class="bt p" href="${SITE}JobAstra.apk" target="_blank" rel="noopener">${ci()?'Download the new app':'Naya app download karein'} ${ic('next')}</a></div>`:'')+types+(S.types.length||S.quals.length||S.week?'':newsStrip()+(S.q?'':`<div class="duo">${['company','course'].map(k=>`<button type="button" data-type="${k}">${ic(TICON[k]||k)}<span>${esc(t(k))}<small>${coFind(k).length}</small></span></button>`).join('')}</div>`))+`<div class="chips scroll quick"><button type="button" data-week aria-pressed="${S.week}">${esc(t('week'))}</button>${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-qq="${q}" aria-pressed="${S.quals.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div><div class="tools"><button type="button" data-open="filter">${ic('filter')}<span>${esc(t('filter'))}</span>${nf?`<span class="cnt">${nf}</span>`:''}</button><label>${ic('sort')}<span>${esc(t({rec:'sRec',last:'sLast',neu:'sNew',posts:'sPosts'}[S.sort]))}</span><select id="sort" aria-label="${esc(t('sort'))}">${[['rec','sRec'],['last','sLast'],['neu','sNew'],['posts','sPosts']].map(([v,k])=>`<option value="${v}"${S.sort===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label></div>`;
   const age=-days(CHECK);
   if(age>2)h+=`<p class="note">${ci()?`This list was checked on ${dm(CHECK)}. For jobs announced after that, use the official links in the ${t('links')} tab.`:`Yeh list ${dm(CHECK)} ko check hui thi. Uske baad aayi naukri ke liye ${t('links')} tab ke official link dekhein.`}</p>`;
-  if(S.st||S.modes.length||S.ver||S.only)h+=`<div class="on">${S.st?`<button type="button" data-rm="st">${esc([S.ci,S.di,sName(S.st)].filter(Boolean).join(', '))}${ic('x')}</button>`:''}${S.modes.map(m=>`<button type="button" data-rm="modes:${m}">${esc(t(m))}${ic('x')}</button>`).join('')}${S.ver?`<button type="button" data-rm="ver">${esc(t('ver'))}${ic('x')}</button>`:''}${S.only?`<button type="button" data-rm="only">${esc(t('only'))}${ic('x')}</button>`:''}</div>`;
-  if(!all.length)return h+`<p class="empty">${esc(t('none'))}</p>`;
-  if(S.st){
+  if(S.modes.length||S.ver||S.only)h+=`<div class="on">${S.modes.map(m=>`<button type="button" data-rm="modes:${m}">${esc(t(m))}${ic('x')}</button>`).join('')}${S.ver?`<button type="button" data-rm="ver">${esc(t('ver'))}${ic('x')}</button>`:''}${S.only?`<button type="button" data-rm="only">${esc(t('only'))}${ic('x')}</button>`:''}</div>`;
+  if(S.q&&!S.types.length&&!S.quals.length&&!S.week){const c=coFind('');if(c.length)h+=`<h2 class="grp">${esc(t('company'))}, course <small>${c.length}</small></h2><div class="list">${c.slice(0,lim.co||4).map(coCard).join('')}</div>${c.length>(lim.co||4)?`<button type="button" class="more" data-more="co">+ ${c.length-(lim.co||4)}</button>`:''}`}
+  if(!all.length)return h+(h.includes('class="co"')?'':`<p class="empty">${esc(t('none'))}</p>`)+farBtn();
+  if(S.st&&!far){
     const mine=open.filter(j=>j.s===S.st),inC=j=>S.ci&&j.c===S.ci,inD=j=>S.di&&j.d===S.di;
     const near=mine.filter(j=>inC(j)||inD(j)),wide=mine.filter(j=>!near.includes(j)&&!j.d),oth=mine.filter(j=>!near.includes(j)&&j.d);
     if(S.di||S.ci)h+=group('near',t('here',{p:S.ci||S.di}),near)+group('wide',t('whole',{p:sName(S.st)}),wide)+group('oth',t('other',{p:sName(S.st)}),oth);
     else h+=group('st',sName(S.st),mine);
     h+=group('in',t('india'),open.filter(j=>j.s==='IN'));
+    const w=open.filter(j=>j.w&&j.s!==S.st);if(w.length)h+=group('out',t('outC'),w).replace('</h2>',`</h2><p class="foot" style="margin:-4px 0 9px">${ci()?`These are central institutes, so people of ${esc(sName(S.st))} can usually apply too. Check the notice for any state condition.`:`Yeh Central sansthan hain, isliye aam taur par ${esc(sName(S.st))} ke log bhi apply kar sakte hain. Notice mein rajya ki koi shart ho to zaroor padhein.`}</p>`);
   }else h+=group('all',t('jobs'),open);
-  return h+group('soon',t('soon'),soon)+foot();
+  return h+group('soon',t('soon'),soon)+farBtn()+foot();
 }
 const foot=()=>`<div class="foot"><p>${esc(t('warn'))}</p><p>${ci()?`Dates checked on ${dm(CHECK)}. JobAstra is not a government site. Always confirm on the official site before you fill a form.`:`Tareekhein ${dm(CHECK)} ko dekhi gayi. JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor milayein.`}</p>${location.host.endsWith('github.io')?`<p><a href="JobAstra.apk" download>${ci()?'Download the Android app':'Android app download karein'}</a></p>`:''}<p>Your Career. Your Future. Your Astra.</p></div>`;
 
@@ -412,25 +454,25 @@ const benefit=s=>s.b?two(s.b):t(s.f[0]==='text'?'x':s.f[0],{x:s.f[1]}).replace(/
 const schCard=s=>`<a class="sch" href="#${s.id}"><h3>${esc(s.t)}</h3><p class="b">${esc(benefit(s))}</p>${s.w?`<p class="w">${esc(two(s.w))}</p>`:''}</a>`;
 function viewSchemes(){
   const q=S.q.toLowerCase(),f=s=>(!S.sk||s.k===S.sk)&&(!q||(s.t+benefit(s)+two(s.w)+sName(s.s)).toLowerCase().includes(q));
-  const st=SC.filter(s=>s.s===S.st&&f(s)),ct=SC.filter(s=>s.s==='IN'&&f(s)),ot=SC.filter(s=>s.s!=='IN'&&s.s!==S.st&&f(s));
+  const st=SC.filter(s=>s.s===S.st&&f(s)),ct=SC.filter(s=>s.s==='IN'&&f(s)),ot=SC.filter(s=>s.s!=='IN'&&s.s!==S.st&&mineS(s.s)&&f(s));
   let h=`<div class="chips scroll">${['',...Object.keys(SK)].map(k=>`<button type="button" data-sk="${k}" aria-pressed="${S.sk===k}">${esc(k?SK[k][ci()]:t('all'))}</button>`).join('')}</div>`;
   const ms=c=>['AN','DH','CH','LA','LD'].includes(c)?'https://www.myscheme.gov.in/find-scheme':'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[c].n);
   if(S.st){
-    h+=`<h2 class="grp">${esc(sName(S.st))} <small>${st.length}</small></h2><div class="list">${st.map(schCard).join('')}</div>`;
+    if(st.length||!q)h+=`<h2 class="grp">${esc(sName(S.st))} <small>${st.length}</small></h2><div class="list">${st.map(schCard).join('')}</div>`;
     h+=link(ms(S.st),'bt more',`${ci()?`All ${esc(sName(S.st))} schemes on myScheme`:`${esc(sName(S.st))} ki sabhi yojana, sarkari myScheme par`} ${ic('next')}`).replace('class="bt more"','class="bt" style="margin-top:12px"');
     h+=`<div class="st" style="margin-top:12px"><h2>${ci()?`Where to go in ${esc(S.di||'your district')}`:`${esc(S.di||'Apne zile')} mein kahan jaayein`}</h2><p>${ci()?'CSC: online forms and Aadhaar work. Gram Panchayat or block office: housing, ration and pension. DC or Collector office, social welfare section: women, widow and disability schemes. Bank or post office: loans, insurance and savings.':'CSC: online form aur Aadhaar ka kaam. Gram Panchayat ya block office: ghar, ration aur pension. DC ya Collector office ka samaj kalyan vibhag: mahila, vidhwa aur divyang yojana. Bank ya post office: loan, bima aur bachat.'}</p></div>`;
-  }else h+=`<button type="button" class="bt p" data-open="filter" style="width:100%;margin-top:12px">${ic('pin')}${esc(t('place'))}</button>`;
+  }else h+=`<button type="button" class="bt p" data-place style="width:100%;margin-top:12px">${ic('pin')}${esc(t('place'))}</button>`;
   h+=ct.length?`<h2 class="grp">${esc(t('india'))} <small>${ct.length}</small></h2><div class="list">${ct.map(schCard).join('')}</div>`:'';
-  if(!S.st||q)h+=ot.length?`<h2 class="grp">${esc(t('state'))} <small>${ot.length}</small></h2><div class="list">${ot.slice(0,lim.ot||16).map(s=>schCard(s).replace('<h3>',`<p class="w">${esc(sName(s.s))}</p><h3>`)).join('')}</div>${ot.length>(lim.ot||16)?`<button type="button" class="more" data-more="ot">+ ${ot.length-(lim.ot||16)}</button>`:''}`:'';
+  h+=ot.length?`<h2 class="grp">${esc(t('state'))} <small>${ot.length}</small></h2><div class="list">${ot.slice(0,lim.ot||16).map(s=>schCard(s).replace('<h3>',`<p class="w">${esc(sName(s.s))}</p><h3>`)).join('')}</div>${ot.length>(lim.ot||16)?`<button type="button" class="more" data-more="ot">+ ${ot.length-(lim.ot||16)}</button>`:''}`:'';
   h+=`<div style="margin-top:14px">${link('https://www.myscheme.gov.in/find-scheme','bt',`${ci()?'Tell your age and work, see schemes for you':'Apni umar aur kaam batayein, apni yojana dekhein'} ${ic('next')}`)}</div>`;
-  return h+foot();
+  return h+farBtn()+foot();
 }
 const NK={job:['Bharti','Recruitment'],result:['Result','Results'],admit:['Admit card','Admit cards'],key:['Answer key, syllabus','Answer key, syllabus']};
 const fresh=n=>n.d&&days(n.d)>=-7;
 const noteRow=n=>`<article class="row"><p>${esc(n.o)}${fresh(n)?` <b style="color:var(--gold);font-weight:600">${dm(n.d)}</b>`:''}</p><h3 style="font-weight:500">${esc(n.t)}</h3><div class="btns">${link(n.u,'',esc(t('site')),{n:n.o})}</div></article>`;
 const nSort=a=>[...a].sort((x,y)=>(y.d||'')>(x.d||'')?1:(y.d||'')<(x.d||'')?-1:0);
 function notices(q){
-  let a=NT.filter(n=>(!S.st||n.s===S.st||n.s==='IN')&&(!q||(n.o+' '+n.t).toLowerCase().includes(q)));
+  let a=NT.filter(n=>mineS(n.s)&&(!q||(n.o+' '+n.t).toLowerCase().includes(q)));
   if(!a.length)return '';
   const kinds=Object.keys(NK).filter(k=>a.some(n=>n.k===k));
   if(nk&&kinds.includes(nk))a=a.filter(n=>n.k===nk);
@@ -441,19 +483,19 @@ function notices(q){
 const LG={board:['Board 10th, 12th','Board 10th, 12th'],tet:['TET','TET'],recruit:['Bharti','Recruitment'],entrance:['JEE, NEET, NET','JEE, NEET, NET']};
 const gOf=l=>l.g||(/TET/.test(l.n)?'tet':'recruit');
 function viewLinks(){
-  const q=S.q.toLowerCase(),f=l=>(!lg||gOf(l)===lg)&&(!q||q.split(/\s+/).every(w=>(l.n+' '+sName(l.s)+' '+l.l.map(a=>a[0]).join(' ')).toLowerCase().includes(w)));
+  const q=S.q.toLowerCase(),f=l=>mineS(l.s)&&(!lg||gOf(l)===lg)&&(!q||q.split(/\s+/).every(w=>(l.n+' '+sName(l.s)+' '+l.l.map(a=>a[0]).join(' ')).toLowerCase().includes(w)));
   const row=l=>`<article class="row">${l.s!=='IN'&&l.s!==S.st?`<p>${esc(sName(l.s))}</p>`:''}<h3>${esc(l.n)}</h3>${l.ok?'':`<p>${ci()?'Did not open during our check. Try from India.':'Hamari jaanch mein nahi khuli thi. India se kholkar dekhein.'}</p>`}<div class="btns">${l.l.map(a=>link(a[1],'',esc(a[0]),{n:l.n+': '+a[0]})).join('')}</div></article>`;
   const sec=(n,a)=>a.length?`<h2 class="grp">${esc(n)} <small>${a.length}</small></h2><div class="list">${a.map(row).join('')}</div>`:'';
   const ex=EXAMS.filter(e=>e[0]>=TODAY&&(!q||e[1].toLowerCase().includes(q)));
-  const pick=`<div class="chips scroll">${['',...Object.keys(LG)].map(k=>`<button type="button" data-lg="${k}" aria-pressed="${lg===k}">${esc(k?LG[k][ci()]:t('all'))}</button>`).join('')}</div>${S.st?'':`<button type="button" class="bt p" data-open="filter" style="width:100%;margin-top:8px">${ic('pin')}${esc(t('place'))}</button>`}`;
+  const pick=`<div class="chips scroll">${['',...Object.keys(LG)].map(k=>`<button type="button" data-lg="${k}" aria-pressed="${lg===k}">${esc(k?LG[k][ci()]:t('all'))}</button>`).join('')}</div>${S.st?'':`<button type="button" class="bt p" data-place style="width:100%;margin-top:8px">${ic('pin')}${esc(t('place'))}</button>`}`;
   let h=lg||q?'':ex.length?`<h2 class="grp">${ci()?'Exam news':'Exam ki khabar'}</h2><div class="list">${ex.map(e=>`<article class="row"><h3>${esc(e[1])}</h3><p>${esc(e[2+ci()])}</p><div class="btns">${link(e[4],'',esc(t('site')),{n:e[1]})}</div></article>`).join('')}</div>`:'';
   if(!lg&&!q)h+=notices(q);
   if(S.st)h+=sec(sName(S.st),LK.filter(l=>l.s===S.st&&f(l)));
   h+=sec(t('india'),LK.filter(l=>l.s==='IN'&&f(l)));
   if(lg==='board'&&!q)h=sec(sName(S.st),S.st?LK.filter(l=>l.s===S.st&&f(l)):[])+sec(t('india'),LK.filter(l=>l.s==='IN'&&f(l)))+sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
-  else if(!S.st||q||lg)h+=sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
+  else h+=sec(t('state'),LK.filter(l=>l.s!=='IN'&&l.s!==S.st&&f(l)));
   if(q)h+=notices(q);
-  return pick+(h||`<p class="empty">${esc(t('none'))}</p>`)+foot();
+  return pick+(h||`<p class="empty">${esc(t('none'))}</p>`)+farBtn()+foot();
 }
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pickOne=a=>a[R(0,a.length-1)],mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const f2=n=>String(typeof n==='number'?+n.toFixed(2):n);
@@ -489,15 +531,16 @@ function viewPrep(){
 }
 const bell=()=>window.JA?`<div class="row" style="margin-top:14px"><label class="sw">${esc(t('ntf'))}<input type="checkbox" data-ntf${ntf.on?' checked':''}></label></div>`:'';
 function viewSaved(){
-  const ap=J.filter(j=>applied.includes(j.id)),js=J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)),ss=SC.filter(s=>saved.includes(s.id));
-  if(!js.length&&!ss.length&&!ap.length)return bell()+`<p class="empty">${ci()?'Nothing saved yet. Tap the bookmark on a job to keep it here.':'Abhi kuch save nahi hai. Naukri ke saath bane bookmark ko dabayein, woh yahan dikhegi.'}</p>`;
-  return bell()+(ap.length?`<h2 class="grp">${esc(t('appliedT'))} <small>${ap.length}</small></h2><div class="list">${ap.map(card).join('')}</div>`:'')+(js.length?`<h2 class="grp">${esc(t('saved'))} <small>${js.length}</small></h2><div class="list">${js.map(card).join('')}</div>`:'')+(ss.length?`<h2 class="grp">${esc(t('schemes'))}</h2><div class="list">${ss.map(schCard).join('')}</div>`:'');
+  const cs=CO.filter(c=>saved.includes(c.id)||applied.includes(c.id)),ap=J.filter(j=>applied.includes(j.id)),js=J.filter(j=>saved.includes(j.id)&&!applied.includes(j.id)),ss=SC.filter(s=>saved.includes(s.id));
+  if(!js.length&&!ss.length&&!ap.length&&!cs.length)return bell()+`<p class="empty">${ci()?'Nothing saved yet. Tap the bookmark on a job to keep it here.':'Abhi kuch save nahi hai. Naukri ke saath bane bookmark ko dabayein, woh yahan dikhegi.'}</p>`;
+  return bell()+(ap.length?`<h2 class="grp">${esc(t('appliedT'))} <small>${ap.length}</small></h2><div class="list">${ap.map(card).join('')}</div>`:'')+(js.length?`<h2 class="grp">${esc(t('saved'))} <small>${js.length}</small></h2><div class="list">${js.map(card).join('')}</div>`:'')+(cs.length?`<h2 class="grp">${esc(t('company'))} <small>${cs.length}</small></h2><div class="list">${cs.map(coCard).join('')}</div>`:'')+(ss.length?`<h2 class="grp">${esc(t('schemes'))}</h2><div class="list">${ss.map(schCard).join('')}</div>`:'');
 }
 function draw(){
   $('#view').innerHTML={jobs:viewJobs,schemes:viewSchemes,links:viewLinks,prep:viewPrep,saved:viewSaved}[S.tab]();
   $('#tabs').innerHTML=[['jobs','jobs'],['schemes','schemes'],['links','links'],['prep','prep'],['saved','save']].map(([k,i])=>`<button type="button" data-tab="${k}"${S.tab===k?' aria-current="page"':''}>${ic(i)}${esc(t(k))}</button>`).join('');
-  $('#placeBtn span').textContent=S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('place');
+  $('#placeBtn span').textContent=S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('india');$('#placeBtn em').textContent=t('change');
   $('#langBtn span').textContent=T[S.lang]._;
+  const ty=$('.types'),on=ty?.querySelector('[aria-pressed=true]');if(on)ty.scrollLeft+=on.getBoundingClientRect().left-ty.getBoundingClientRect().left-(ty.clientWidth-on.clientWidth)/2;
   $('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
   persist();
 }
@@ -509,10 +552,36 @@ function setLang(l){
 }
 const opt=(a,v)=>`<option value="">${esc(t('all'))}</option>`+a.map(x=>{const[k,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`}).join('');
 function drawFilter(){
-  const p=P[S.st],sts=Object.entries(P).map(([k,v])=>[k,v.n]).sort((a,b)=>a[1]<b[1]?-1:1),keep=$('#filterD .bd')?.scrollTop||0,job=S.tab==='jobs';
+  const keep=$('#filterD .bd')?.scrollTop||0,job=S.tab==='jobs';
   const chips=(key,m)=>`<div class="chips">${Object.entries(m).map(([k,n])=>`<button type="button" data-f="${key}:${k}" aria-pressed="${S[key].includes(k)}">${esc(n)}</button>`).join('')}</div>`;
-  $('#filterD').innerHTML=`<div class="hd"><h2>${esc(t('filter'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd"><div class="f3"><label>${esc(t('state'))}<select data-pl="st">${opt(sts,S.st)}</select></label>${p?`<label>${esc(t('district'))}<select data-pl="di">${opt(p.d,S.di)}</select></label><label>${esc(t('city'))}<select data-pl="ci">${opt(p.c,S.ci)}</select></label>`:''}</div>${job?`<div class="f"><h3>${esc(t('qual'))}</h3>${chips('quals',Object.fromEntries(['8','10','12','iti','dip','grad','eng','pg','med','law','phd'].map(k=>[k+'',QUAL[k]])))}</div><div class="f"><h3>${esc(t('type'))}</h3>${chips('types',TYPES)}</div><div class="f"><h3>${esc(t('mode'))}</h3>${chips('modes',{online:t('online'),offline:t('offline'),walkin:t('walkin')})}</div><div><label class="sw">${esc(t('verOnly'))}<input type="checkbox" data-b="ver"${S.ver?' checked':''}></label><label class="sw">${esc(t('only'))}<input type="checkbox" data-b="only"${S.only?' checked':''}></label></div>`:''}</div><div class="ft"><button type="button" class="bt" data-clear>${esc(t('clear'))}</button><button type="button" class="bt p" data-close>${esc(job?t('show',{n:J.filter(match).length}):'OK')}</button></div>`;
+  $('#filterD').innerHTML=`<div class="hd"><h2>${esc(t('filter'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd"><button type="button" class="bt" data-place style="justify-content:flex-start;text-align:start">${ic('pin')}<span style="flex:1">${esc(S.st?[S.ci,S.di,sName(S.st)].filter(Boolean).join(', '):t('india'))}</span>${esc(t('change'))}</button>${job?`<div class="f"><h3>${esc(t('qual'))}</h3>${chips('quals',Object.fromEntries(['8','10','12','iti','dip','grad','eng','pg','med','law','phd'].map(k=>[k+'',QUAL[k]])))}</div><div class="f"><h3>${esc(t('type'))}</h3>${chips('types',Object.fromEntries(Object.entries(TYPES).filter(([k])=>k!=='company'&&k!=='course')))}</div><div class="f"><h3>${esc(t('mode'))}</h3>${chips('modes',{online:t('online'),offline:t('offline'),walkin:t('walkin')})}</div><div><label class="sw">${esc(t('verOnly'))}<input type="checkbox" data-b="ver"${S.ver?' checked':''}></label><label class="sw">${esc(t('only'))}<input type="checkbox" data-b="only"${S.only?' checked':''}></label></div>`:''}</div><div class="ft"><button type="button" class="bt" data-clear>${esc(t('clear'))}</button><button type="button" class="bt p" data-close>${esc(job?t('show',{n:J.filter(match).length}):'OK')}</button></div>`;
   $('#filterD .bd').scrollTop=keep;
+}
+/* The place sheet. Shown once at the start; after that only when the user taps the place on top. */
+let found='';
+function drawPlace(){
+  const p=P[PL.st],sts=Object.entries(P).map(([k,v])=>[k,v.n]).sort((a,b)=>a[1]<b[1]?-1:1),keep=$('#placeD .bd')?.scrollTop||0;
+  $('#placeD').innerHTML=`<div class="hd"><h2 tabindex="-1" autofocus style="outline:0">${esc(t('pTitle'))}</h2><button type="button" class="ic" data-close aria-label="${esc(t('back'))}">${ic('x')}</button></div><div class="bd" style="gap:13px"><button type="button" class="bt p" data-auto>${ic('pin')}${esc(t('pAuto'))}</button><p class="auto${found==='pNo'?' no':''}" role="status">${found?esc(t(found,{p:[PL.di,PL.st&&P[PL.st].n].filter(Boolean).join(', ')})):''}</p><div class="f3"><label>${esc(t('state'))}<select data-pl="st"><option value="">${esc(t('india'))}</option>${opt(sts,PL.st).replace(/^<option.*?<\/option>/,'')}</select></label>${p?`<label>${esc(t('district'))}<select data-pl="di">${opt(p.d,PL.di)}</select></label><label>${esc(t('city'))}<select data-pl="ci">${opt(p.c,PL.ci)}</select></label>`:''}</div><div class="f"><h3>${esc(t('me'))}</h3><div class="chips">${['8','10','12','iti','dip','grad','eng','pg'].map(q=>`<button type="button" data-me="${q}" aria-pressed="${PL.me.includes(q)}">${esc(QUAL[q])}</button>`).join('')}</div></div><p class="foot" style="margin:0">${esc(t('pNote'))}</p></div><div class="ft"><button type="button" class="bt" data-india>${esc(t('india'))}</button><button type="button" class="bt p" data-keep>${esc(t('pKeep'))}</button></div>`;
+  $('#placeD .bd').scrollTop=keep;
+}
+function openPlace(){PL={st:S.st,di:S.di,ci:S.ci,me:[...S.me]};found='';document.querySelectorAll('.sheet[open]').forEach(d=>d.close());drawPlace();$('#placeD').showModal()}
+function keepPlace(all){Object.assign(S,PL,all?{st:'',di:'',ci:''}:{},{set:true});far=false;lim={};$('#placeD').close();draw();scrollTo(0,0)}
+/* Turns a location into a state and district on the phone itself, from geo.json. Nothing is sent out. */
+const B64='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_',n64=s=>{let n=0;for(const c of s)n=n*64+B64.indexOf(c);return n};
+function areaAt(g,r,c){if(r<0||c<0||!g.r[r])return null;let n=0;for(const x of g.r[r].split(',')){const[a,b]=x.split('.');n+=n64(a);if(c<n)return b===undefined?null:g.a[n64(b)]}return null}
+function area(g,la,lo){
+  const r=Math.floor((la-g.y)/g.s),c=Math.floor((lo-g.x)/g.s);
+  for(let k=0;k<4;k++)for(let i=-k;i<=k;i++)for(let j=-k;j<=k;j++)if(Math.max(Math.abs(i),Math.abs(j))===k){const a=areaAt(g,r+i,c+j);if(a)return a}
+  return null;
+}
+window.jaLoc=(la,lo)=>load('geo.json').then(g=>{if(!$('#placeD').open||found!=='pWait')return;const a=area(g,la,lo);if(a&&P[a[0]]){PL.st=a[0];PL.di=P[a[0]].d.includes(a[1])?a[1]:'';PL.ci='';found='pOk'}else found='pNo';drawPlace()}).catch(()=>jaNoLoc());
+window.jaNoLoc=()=>{if($('#placeD').open&&found==='pWait'){found='pNo';drawPlace()}};
+function autoPlace(){
+  found='pWait';drawPlace();
+  if(window.JA?.loc)JA.loc();
+  else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>jaLoc(p.coords.latitude,p.coords.longitude),jaNoLoc,{timeout:15000,maximumAge:36e5});
+  else jaNoLoc();
+  setTimeout(jaNoLoc,40000);
 }
 function drawLang(){
   const o=['hl','hi','en',...Object.keys(T).filter(k=>!['hl','hi','en'].includes(k))];
@@ -526,6 +595,7 @@ function shareText(id){
   const j=J.find(x=>x.id===id),n=NW.find(x=>x.id===id);
   if(j)return `${tt(j.t)}, ${tt(j.o)}${j.n?': '+t('posts',{n:num(j.n)}):''}${j.l?`, ${t('last')} ${dm(j.l)}`:''}\n${pageUrl('naukri',J,x=>x.o+' '+x.t,j)}`;
   if(n)return two(n.t)+'\n'+(n.k==='new'?SITE:pageUrl('khabar',NW.filter(x=>x.k!=='new'),x=>x.t[1],n));
+  const c=CO.find(x=>x.id===id);if(c)return c.n+': '+two(c.r)+'\n'+SITE+'company/'+c.id.slice(2)+'/';
   return 'JobAstra\n'+SITE;
 }
 function share(id){
@@ -539,10 +609,10 @@ const head=(title,id)=>`<div class="hd"><button type="button" class="ic" data-ba
 const dl=a=>`<div class="box"><dl>${a.filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>`;
 function jobPage(j){
   const x=(ci()&&j.e)||j.x||{},seq={online:['s1','o2','o3','o4','o5','o6'],offline:['s1','f2','f3','f4','f5'],walkin:['s1','w2','w3']}[j.m];
-  const like=J.filter(o=>o.id!==j.id&&alive(o)&&(o.s===j.s||o.s==='IN'||o.s===S.st)).map(o=>[(o.k===j.k?3:0)+(o.s===j.s?2:0)+o.q.filter(q=>j.q.includes(q)).length+(o.d&&o.d===j.d?3:0),o]).filter(a=>a[0]>2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
-  const src=j.r?j.r[1]:j.s==='IN'?'https://www.freejobalert.com/government-jobs/':'https://www.freejobalert.com/state-government-jobs/';
+  const like=J.filter(o=>o.id!==j.id&&alive(o)&&(o.s===j.s||o.s==='IN'||o.s===S.st)&&canApply(o)).map(o=>[(o.k===j.k?3:0)+(o.s===j.s?2:0)+o.q.filter(q=>j.q.includes(q)).length+(o.d&&o.d===j.d?3:0),o]).filter(a=>a[0]>2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
+  const own=j.k==='company'&&j.u,src=j.r?j.r[1]:own?j.u:j.s==='IN'?'https://www.freejobalert.com/government-jobs/':'https://www.freejobalert.com/state-government-jobs/';
   const u=j.u||src;
-  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${dl([[t('note'),x.note],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),x.loc||where(j)],[t('send'),x.send],[t('mode'),t(j.m)]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
+  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),x.loc||where(j)],[t('send'),x.send],[t('mode'),t(j.m)]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
 }
 function schPage(s){
   const u=s.u||(P[s.s]&&!['AN','DH','CH','LA','LD'].includes(s.s)?'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[s.s].n):'https://www.myscheme.gov.in/find-scheme');
@@ -555,12 +625,12 @@ function goPage(g){
   return `<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>JobAstra</b></div><div class="pg"><div>${g.n?`<p class="org" style="margin:0 0 4px">${esc(g.n)}</p>`:''}<h1>${esc(t('go'))}</h1></div><div class="box" style="padding:14px"><strong style="font-size:21px;font-weight:600;overflow-wrap:anywhere" dir="ltr">${esc(h)}</strong><p class="tr${k==='gGov'?' v':''}" style="font-size:15.5px">${ic(k==='gGov'?'ok':'info')}<span>${esc(g.w?t(k).match(/^[^.।۔]+[.।۔]?/)[0]:t(k))}</span></p></div>${j&&!isSoon(j)?`<div class="box" style="padding:14px;display:grid;gap:10px">${j.l?`<p><strong style="font-weight:600">${esc(t('last'))}: ${dm(j.l)}</strong></p>`:''}<p>${esc(t(j.m==='online'?'o2':j.m==='walkin'?'w2':'f2'))}</p><p>${esc(t('gBack'))}</p></div>`:''}<p class="note" style="margin:0">${esc(t('warn'))}</p></div><div class="act"><a class="bt p" href="${esc(g.u)}" target="_blank" rel="noopener">${esc(t('gBtn'))} ${ic('out')}</a></div>`;
 }
 function route(){
-  const id=location.hash.slice(1),d=$('#detailD'),j=J.find(x=>x.id===id),s=SC.find(x=>x.id===id),g=Object.hasOwn(GO,id)&&GO[id],n=NW.find(x=>x.id===id);
+  const id=location.hash.slice(1),d=$('#detailD'),j=J.find(x=>x.id===id),s=SC.find(x=>x.id===id),g=Object.hasOwn(GO,id)&&GO[id],n=NW.find(x=>x.id===id),c=CO.find(x=>x.id===id);
   d.classList.toggle('rd',!!n);
   if(n){let a=feed();if(!a.includes(n))a=[n,...a];d.innerHTML=newsPage(a);if(!d.open)d.showModal();
     const p=$('.np'),el=document.getElementById('p-'+id);p.scrollLeft+=el.getBoundingClientRect().left-p.getBoundingClientRect().left;newsAt();
     p.addEventListener('scroll',()=>{clearTimeout(p.w);p.w=setTimeout(newsAt,60)},{passive:true});d.focus?.()}
-  else if(j||s||g){d.innerHTML=j?jobPage(j):s?schPage(s):goPage(g);if(!d.open)d.showModal();d.scrollTop=0;d.focus?.()}
+  else if(j||s||g||c){d.innerHTML=j?jobPage(j):s?schPage(s):c?coPage(c):goPage(g);if(!d.open)d.showModal();d.scrollTop=0;d.focus?.()}
   else{depth=0;if(d.open)d.close()}
 }
 const closeDetail=()=>{if(depth>0){depth--;history.back()}else location.hash='home'};
@@ -569,8 +639,16 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
   if(b.matches('a[href^="#"]')){depth++;return}
   const d=b.dataset;
-  if('tab'in d){S.tab=d.tab;S.q='';$('#q').value='';lim={};draw();scrollTo(0,0)}
-  else if('type'in d){S.types=d.type?[d.type]:[];lim={};draw()}
+  if('tab'in d){S.tab=d.tab;S.q='';far=false;$('#q').value='';lim={};draw();scrollTo(0,0)}
+  else if('type'in d){const top=b.closest('.duo');S.types=d.type?[d.type]:[];ck='';fr=false;lim={};draw();if(top)scrollTo(0,0)}
+  else if('place'in d||b.id==='placeBtn')openPlace();
+  else if('auto'in d)autoPlace();
+  else if('me'in d){tog(PL.me,d.me);drawPlace()}
+  else if('keep'in d)keepPlace();
+  else if('india'in d)keepPlace(true);
+  else if('far'in d){far=true;lim={};draw();scrollTo(0,0)}
+  else if('ck'in d){ck=d.ck;if(!ck)fr=false;draw()}
+  else if('fr'in d){fr=!fr;draw()}
   else if('week'in d){S.week=!S.week;lim={};draw()}
   else if('qq'in d){tog(S.quals,d.qq);lim={};draw()}
   else if('lg'in d){lg=d.lg;draw()}
@@ -580,31 +658,32 @@ document.addEventListener('click',e=>{
   else if('nk'in d){nk=d.nk;delete lim.nt;draw()}
   else if('sk'in d){S.sk=d.sk;draw()}
   else if('more'in d){lim[d.more]=(lim[d.more]||20)+30;draw()}
-  else if('open'in d||b.id==='placeBtn'){drawFilter();$('#filterD').showModal()}
+  else if('open'in d){drawFilter();$('#filterD').showModal()}
   else if(b.id==='langBtn'){drawLang();$('#langD').showModal()}
   else if('lang'in d){setLang(d.lang);$('#langD').close();draw()}
   else if('close'in d)b.closest('dialog').close();
   else if('share'in d)share(d.share);
   else if('back'in d)closeDetail();
   else if('np'in d){const p=$('.np');p.scrollBy({left:p.clientWidth*d.np*(document.documentElement.dir==='rtl'?-1:1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-  else if('clear'in d){Object.assign(S,{st:'',di:'',ci:'',types:[],quals:[],modes:[],ver:false,only:false,week:false});drawFilter();draw()}
+  else if('clear'in d){Object.assign(S,{types:[],quals:[],modes:[],ver:false,only:false,week:false});drawFilter();draw()}
   else if('f'in d){const[k,v]=d.f.split(':');tog(S[k],v);drawFilter();draw()}
-  else if('rm'in d){const[k,v]=d.rm.split(':');if(k==='st')S.st=S.di=S.ci='';else if(v)tog(S[k],v);else S[k]=false;draw()}
+  else if('rm'in d){const[k,v]=d.rm.split(':');if(v)tog(S[k],v);else S[k]=false;draw()}
   else if('save'in d){tog(saved,d.save);store.set('saved',saved);sync();const on=saved.includes(d.save);document.querySelectorAll(`[data-save="${d.save}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',t(on?'unsave':'save'))});if(S.tab==='saved')draw()}
 });
 document.addEventListener('change',e=>{
   const x=e.target,d=x.dataset;
   if(x.id==='sort'){S.sort=x.value;draw()}
-  else if(d.pl){S[d.pl]=x.value;if(d.pl==='st')S.di=S.ci='';drawFilter();draw()}
+  else if(d.pl){PL[d.pl]=x.value;if(d.pl==='st')PL.di=PL.ci='';found='';drawPlace()}
   else if(d.b){S[d.b]=x.checked;drawFilter();draw()}
   else if('ntf'in d){if(x.checked)JA.ask();else jaNotify(false)}
   else if(d.ap){tog(applied,d.ap);store.set('applied',applied);sync();if(S.tab==='saved')draw()}
   else if(d.tick){const[id,i]=d.tick.split(':');ticks[id]=ticks[id]||[];tog(ticks[id],+i);store.set('ticks',ticks)}
 });
-$('#q').addEventListener('input',e=>{S.q=e.target.value.trim();lim={};draw()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim();if(!S.q)far=false;lim={};draw()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('#detailD').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 document.querySelectorAll('.sheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#placeD').addEventListener('close',()=>{if(!S.set){S.set=true;persist()}});
 addEventListener('hashchange',route);
 
 // Left open since yesterday, or for hours: load again so that dates and lists are today's.
@@ -613,16 +692,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||Z||$('.she
 window.jaBack=()=>{const o=$('.sheet[open]');if(o){o.close();return 1}if($('#detailD').open){closeDetail();return 1}if(S.tab==='prep'&&Z){Z=null;draw();return 1}if(S.tab!=='jobs'){S.tab='jobs';S.q='';$('#q').value='';draw();scrollTo(0,0);return 1}return 0};
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const loadN=f=>load(f).catch(()=>({notices:[],news:[]}));
-function use(a,b,n,w){J=a.jobs;CHECK=a.checked;SC=b.schemes;LK=b.links;NT=n.notices||[];NTAT=n.updated||'';
+function use(a,b,n,w){J=a.jobs;CHECK=a.checked;SC=b.schemes;LK=b.links;CO=b.co?.length?b.co:CO;NT=n.notices||[];NTAT=n.updated||'';
   // New official notices join the news by themselves for a week.
   NW=[...(w?.news||[]),...nSort(NT.filter(fresh)).slice(0,12).map(x=>({id:goKey(x.u,{n:x.o}).replace('go-','n-x'),s:x.s,k:'new',d:x.d,h:TODAY,v:1,t:[x.t],b:[`Yeh suchna ${x.o} ki official site se aayi hai.`,`This notice is from the official site of ${x.o}.`],u:[x.o,x.u]}))];
-  J.forEach(jobPage);NW.forEach(newsItem);SC.forEach(schPage);viewLinks();draw()}
+  J.forEach(jobPage);NW.forEach(newsItem);SC.forEach(schPage);CO.forEach(coPage);viewLinks();draw()}
 const good=(a,b)=>Array.isArray(a?.jobs)&&a.jobs.length&&Array.isArray(b?.schemes)&&b.schemes.length;
 Promise.all([load('jobs.json'),load('schemes.json'),load('places.json'),load('i18n.json'),loadN('notices.json'),load('quiz.json').catch(()=>[]),loadN('news.json')]).then(([a,b,c,d,n,q,w])=>{
   P=c;T=d;QZ=q;setLang(S.lang);
   const old=APP&&store.get('data',null);
-  if(old&&good(old.a,old.b)&&old.a.checked>=a.checked)use(old.a,old.b,old.n||n,old.w?.news?.length?old.w:w);else use(a,b,n,w);
+  if(old&&good(old.a,old.b)&&old.b.co&&old.a.checked>=a.checked)use(old.a,old.b,old.n||n,old.w?.news?.length?old.w:w);else use(a,b,n,w);
   route();
+  if(!S.set&&!$('#detailD').open)openPlace();
   if(APP&&window.JA?.ver){const v=JA.ver();if(v)load(SITE+'app.json').then(x=>{if(x.v>v){NEWV=String(x.n);draw()}}).catch(()=>{})}
   // The app shows its own copy at once, then takes the newest list from the website.
   if(APP)Promise.all([load(SITE+'jobs.json'),load(SITE+'schemes.json'),loadN(SITE+'notices.json'),loadN(SITE+'news.json')]).then(([a,b,n,x])=>{if(good(a,b)&&a.checked>=CHECK){if(!x.news?.length)x=w;use(a,b,n,x);store.set('data',{a,b,n,w:x})}}).catch(()=>{});

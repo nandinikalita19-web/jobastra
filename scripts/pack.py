@@ -19,13 +19,13 @@ head = f'''<meta name="description" content="{D}">
 # Plain links that search engines can follow. Only on the website, not in the app.
 VIEW = '<main class="wrap" id="view"></main>'
 assert VIEW in s
-more = VIEW + '''\n<footer class="wrap"><div class="btns" style="margin-block:4px 22px"><a href="naukri/">Sabhi naukri ki list</a><a href="khabar/">Naukri ki khabar</a><a href="rajya/">Apne rajya ka page</a></div></footer>'''
+more = VIEW + '''\n<footer class="wrap"><div class="btns" style="margin-block:4px 22px"><a href="naukri/">Sabhi naukri ki list</a><a href="khabar/">Naukri ki khabar</a><a href="company/">Company aur course</a><a href="rajya/">Apne rajya ka page</a></div></footer>'''
 (R/'docs/index.html').write_text(s.replace('<link rel="preconnect"', head + '<link rel="preconnect"', 1).replace(VIEW, more), encoding='utf8')
 a = s.replace(FONT, '<link id="ff" rel="stylesheet">\n<style>\n@font-face{font-family:"Anek Latin";src:url(anek.woff2) format("woff2");font-weight:100 800;font-display:swap}')
 a = a.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', '').replace('css2?family=Anek+Latin:wght@400;500;600;700&family=${f}', 'css2?family=${f}')
 (R/'android/assets').mkdir(exist_ok=True)
 (R/'android/assets/index.html').write_text(a, encoding='utf8')
-for f in ('jobs', 'schemes', 'places', 'i18n', 'notices', 'news', 'quiz'):
+for f in ('jobs', 'schemes', 'places', 'i18n', 'notices', 'news', 'quiz', 'geo'):
     if (R/f'docs/{f}.json').exists(): shutil.copy(R/f'docs/{f}.json', R/'android/assets/')
 m = (R/'android/AndroidManifest.xml').read_text(encoding='utf8')
 (R/'docs/app.json').write_text(json.dumps(dict(v=int(re.search(r'versionCode="(\d+)"', m)[1]), n=re.search(r'versionName="([^"]+)"', m)[1])), encoding='utf8')

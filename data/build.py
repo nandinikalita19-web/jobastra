@@ -8,6 +8,9 @@ EN=dict(l.split('=',1) for l in open('en.txt',encoding='utf8').read().split('\n'
 for p in R('jobs.txt','~'):
     x=dict(kv.split('=',1) for kv in p[13].split(';;') if '=' in kv)
     j=dict(id='j'+hashlib.md5((p[0]+p[1]).encode()).hexdigest()[:7],t=p[0],o=p[1],n=int(p[2]) if p[2] else 0,q=[q for q in p[3].split(',') if q],s=p[4],d=p[5],c=p[6],a=p[7],l=p[8],m=p[9],k=p[10],v=int(p[11]),u=p[12])
+    if x.pop('wide',''):j['w']=1  # Central sansthan: doosre rajya wale bhi apply kar sakte hain
+    if 'only' in x:j['z']=x.pop('only').split(',')  # sirf in rajyon ke log
+    if 'per' in x:j['sp']={a.split(':')[0]:int(a.split(':')[1]) for a in x.pop('per').split(',')}  # kis rajya mein kitni post
     if x:
         j['x']=x;j['e']={k:v if k=='send' else EN[v] for k,v in x.items()}
     if p[1]=='Guwahati Municipal Corporation':j['u']='https://gmc.assam.gov.in/document-details/advertisement-notice-engagement-'+('office-assistants-guwahati-municipal-corporation-contractual-basis' if p[0]=='Office Assistant' else 'multi-purpose-assistants-guwahati-municipal-corporation-under')
@@ -87,6 +90,17 @@ assert len({n['id'] for n in N})==len(N)
 json.dump(dict(news=N),open('../docs/news.json','w'),ensure_ascii=False)
 print('news',len(N),len({n['s'] for n in N}))
 json.dump(dict(checked='2026-12-28',jobs=jobs),open('../docs/jobs.json','w'),ensure_ascii=False)
-json.dump(dict(schemes=S,links=L),open('../docs/schemes.json','w'),ensure_ascii=False)
+CO=[]
+for p in R('company.txt','~'):
+    if p[0][0]=='#':continue
+    assert len(p)==16 and p[14].startswith('https://') and p[2] in('bank','ins','fin','it','shop','care','make','course'),p[0]
+    c=dict(id='c-'+p[0],n=p[1],k=p[2],q=[q for q in p[3].split(',') if q],fr=int(p[4] or 0),s=p[5].split(','),r=p[6:8],u=p[14],v=int(p[15]))
+    for k,i in(('p',8),('f',10),('w',12)):
+        assert bool(p[i])==bool(p[i+1]),(p[0],k)
+        if p[i]:c[k]=p[i:i+2]
+    CO.append(c)
+assert len({c['id'] for c in CO})==len(CO)
+json.dump(dict(schemes=S,links=L,co=CO),open('../docs/schemes.json','w'),ensure_ascii=False)
 json.dump(P,open('../docs/places.json','w'),ensure_ascii=False)
+print('company',sum(c['k']!='course' for c in CO),'course',sum(c['k']=='course' for c in CO))
 print(len(jobs),len(S),len(L),sum(len(v['c']) for v in P.values()),miss,sum(j['n'] for j in jobs),{k:sum(1 for j in jobs if j['s']==k) for k in P if not any(j['s']==k for j in jobs)})

@@ -35,3 +35,10 @@ JobAstra sarkari site nahi hai. Form bharne se pehle official site par zaroor mi
 - `data/posted.txt`: official notice ki tareekh. Sirf in naukriyon par Google job box ka code lagta hai.
 - Naya domain lene par address `scripts/config.py` aur `web/index.html` ki `SITE` mein badlein.
 - Cloudflare Pages par build command: `python3 scripts/pages.py`, folder: `docs`.
+
+## Jagah, company aur course
+
+- App pehli baar jagah poochta hai (apne aap ya haath se) aur yaad rakhta hai. Phir usi rajya ki aur poore India ki naukri, khabar, result aur yojana dikhti hai.
+- `data/jobs.txt` ke andar: `only=TN,KL` (sirf in rajyon ke log apply kar sakte hain), `wide=1` (Central sansthan, doosre rajya wale bhi apply kar sakte hain), `per=AS:12` (kis rajya mein kitni post).
+- `data/company.txt`: company aur training course, sirf unki official site ke link ke saath.
+- `docs/geo.json`: location se zila pata karne ka naksha, `data/geo.py` se banta hai. Location phone se bahar nahi jaati. Naksha: Pathways Data (ODbL 1.0) aur DataMeet India (CC BY 2.5 IN), geoBoundaries ke zariye.

@@ -76,7 +76,7 @@ public class Check extends JobService {
     JSONArray jobs = new JSONObject(get(SITE + "jobs.json")).getJSONArray("jobs");
     for (int i = 0; i < jobs.length(); i++) {
       JSONObject j = jobs.getJSONObject(i);
-      if (seen.add(j.getString("id")) && mine(st, j.optString("s"))) fresh.add(new String[]{j.optString("t"), j.optString("o"), j.getString("id")});
+      if (seen.add(j.getString("id")) && mine(st, j.optString("s")) && open(st, j.optJSONArray("z"))) fresh.add(new String[]{j.optString("t"), j.optString("o"), j.getString("id")});
     }
     try {
       JSONArray ns = new JSONObject(get(SITE + "notices.json")).getJSONArray("notices");
@@ -90,6 +90,12 @@ public class Check extends JobService {
     String[] x = fresh.get(0);
     if (fresh.size() == 1) show(c, 7, x[0], x[1], x[2]);
     else show(c, 7, f.optString("newN") + ": " + fresh.size(), x[0] + ", " + fresh.get(1)[0], "home");
+  }
+  /** Some central jobs are only for people of certain states. */
+  static boolean open(String st, JSONArray z) {
+    if (z == null || st.isEmpty()) return true;
+    for (int i = 0; i < z.length(); i++) if (st.equals(z.optString(i))) return true;
+    return false;
   }
   static boolean mine(String st, String s) { return st.isEmpty() || st.equals(s) || "IN".equals(s); }
 
