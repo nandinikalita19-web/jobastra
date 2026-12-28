@@ -1,5 +1,5 @@
 """Builds docs/ (website) and android/assets/ (app) from web/index.html and the data files."""
-import json, re, shutil, pathlib
+import shutil, pathlib
 from config import SITE
 R = pathlib.Path(__file__).resolve().parent.parent
 s = (R/'web/index.html').read_text(encoding='utf8')
@@ -27,6 +27,4 @@ a = a.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n<lin
 (R/'android/assets/index.html').write_text(a, encoding='utf8')
 for f in ('jobs', 'schemes', 'places', 'i18n', 'notices', 'news', 'quiz', 'geo'):
     if (R/f'docs/{f}.json').exists(): shutil.copy(R/f'docs/{f}.json', R/'android/assets/')
-m = (R/'android/build.gradle').read_text(encoding='utf8')
-(R/'docs/app.json').write_text(json.dumps(dict(v=int(re.search(r'versionCode (\d+)', m)[1]), n=re.search(r"versionName '([^']+)'", m)[1])), encoding='utf8')
 print('docs/ and android/assets/ are ready')

@@ -21,14 +21,14 @@ top(){ adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResu
 adb emu geo fix 91.7362 26.1445 >/dev/null 2>&1; adb shell settings put secure location_mode 3 >/dev/null 2>&1
 adb shell am start -W -n $P/.MainActivity > /dev/null; sleep 6
 has 'Where do you want jobs' 25; ok 'first start asks for the place, in English' $?; shot 1-place
-tap 'Find my location'; sleep 2; shot 2-permission; tap 'while using|^Allow|only this time'; has 'You are here' 20; ok 'location found by itself' $?; has 'Kamrup' 2; ok 'place is Kamrup, Assam' $?; shot 3-found
+tap 'Find my location'; sleep 2; shot 2-permission; tap 'While using the app'; has 'You are here' 20; ok 'location found by itself' $?; has 'Kamrup' 2; ok 'place is Kamrup, Assam' $?; shot 3-found
 tap 'Keep this place'; has 'Job news' 6; ok 'home page opens' $?; shot 4-home
 adb shell input swipe 500 1500 500 500 300; sleep 1; shot 5-list
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5; has 'Job news' 10; ok 'place is remembered after closing the app' $?
 tap 'Search job'; sleep 2; adb shell input text upsc; sleep 2; shot 6-keyboard; adb shell input keyevent 66; sleep 1; has 'UPSC' 4; ok 'search with the keyboard' $?
 adb shell am start -n $P/.MainActivity --es go j92e7403 >/dev/null; has 'Technical Assistant' 6; ok 'a job opens from a notification' $?; shot 7-job
 adb shell input keyevent 4; sleep 2; top | grep -q $P; ok 'Back from a job stays in the app' $?; has 'Jobs' 3; shot 8-back
-tap '^Saved|\|Saved'; has 'Notif|notif' 4; ok 'Saved tab' $?; tap 'Reminders|notif'; sleep 2; shot 9-notif; tap '^Allow'; sleep 2; shot 10-notif-on
+tap '^Saved[|]|[|]Saved$'; has 'Notif|notif' 4; ok 'Saved tab' $?; tap 'Notify me'; sleep 2; shot 9-notif; tap '^Allow[|]'; sleep 2; shot 10-notif-on
 adb shell dumpsys jobscheduler | grep -q "$P/.Check"; ok 'notification check is planned' $?
 adb shell input keyevent 4; sleep 2; top | grep -q $P; ok 'Back goes to the Jobs tab first' $?
 adb shell input keyevent 4; sleep 3; if top | grep -q $P; then false; else true; fi; ok 'Back on the first page leaves the app' $?
