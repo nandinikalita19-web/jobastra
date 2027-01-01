@@ -83,6 +83,10 @@ dl div+div{border-top:1px solid var(--line)}dt{color:var(--soft)}dd{overflow-wra
 .bt{min-height:50px;border-radius:12px;padding:8px 18px;font-weight:600;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.25;overflow-wrap:anywhere;min-width:0}
 .bt.p{background:var(--blue);color:var(--card)}
 .acts{display:grid;gap:9px}
+.lks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt{display:block;border-radius:12px;padding:12px;background:var(--card);border-left:4px solid var(--blue);color:var(--ink);text-decoration:none;min-height:74px}
+.lt.g{border-color:var(--ok)}.lt.y{border-color:var(--gold)}.lt b{display:block;font-weight:600}.lt small{display:block;color:var(--soft);font-size:14px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+.lt.off{border-color:var(--line)}.lt.off b{color:var(--soft)}
 .ls{display:grid;gap:9px}.ls a{display:block;background:var(--card);border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none}
 .ls b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.ls small{font-size:15px;color:var(--soft);display:block;margin-top:2px}
 .ls em{font-style:normal;color:var(--gold);font-weight:500}
@@ -151,6 +155,18 @@ from config import DEG, FLD, closure
 short = lambda c: DEG[c][1]
 STEP = {'online':['s1','o2','o3','o4','o5','o6'], 'offline':['s1','f2','f3','f4','f5'], 'walkin':['s1','w2','w3'], '':['s1','o2','o4','o6']}
 
+def linkbox(j, label):
+    """Official website, apply, notification and result links of one job. A link we do not have is shown as missing."""
+    k = j.get('lk', {}); doc = lambda u: bool(re.search(r'\.pdf($|\?)|document-details', u, re.I))
+    def tile(c, name, p, sub=''):
+        if not p: return f'<span class="lt off"><b>{e(name)}</b><small>{e(sub or T("lkX"))}</small></span>'
+        return f'<a class="lt {c}" href="{e(p[0])}" target="_blank" rel="noopener"><b>{e(name)}</b><small>{e(sub or host(p[0]))}{"" if p[1] else " *"}</small></a>'
+    s = k.get('s'); ap = [j['u'], s[1] if s and host(s[0]) == host(j['u']) else 1] if j['u'] and not doc(j['u']) else s if j['m'] == 'online' else None
+    A = (None, T('last') + ': ' + dm(j['l'])) if closed(j) else (None, T('lkO')) if j['m'] == 'offline' else (None, T('walkin')) if j['m'] == 'walkin' else (ap, '' if not (ap and j['a'] and j['a'] != 'soon' and j['a'] > TODAY) else T('opens') + ': ' + dm(j['a']))
+    n = k.get('n'); r = k.get('r') or s
+    h = tile('', T('lkS'), s) + tile('g', T('lkA'), *A) + tile('y', T('lkN'), n, T('lkP') + ': ' + host(n[0]) if n and len(n) > 2 else '') + tile('', T('links')[:-1] if T('links') == 'Results' else T('links'), r, T('lkR') if r else '')
+    return f'<h2>{e(T("lkT"))}</h2><div class="lks">{h}</div>' + (f'<p class="soft">{e(T("lkQ"))}</p>' if ' *</small>' in h else '')
+
 def job(j):
     x, y, up, n = j.get('x', {}), j.get('e') or j.get('x', {}), '../../', num(j['n']) if j['n'] else ''
     t2, o2 = en(j['t']), en(j['o'])
@@ -185,6 +201,7 @@ def job(j):
 <div class="card key{' shut' if closed(j) else ''}" id="ky"{f' data-l="{l}"' if l else ''}><strong>{e(head)}</strong>{f'{n} ' + ('post' if j['n'] == 1 else 'posts') if n else ''}</div>
 {trust}
 {acts}
+{linkbox(j, label)}
 <h2>Full details</h2>
 {table(rows2)}
 {steps}
@@ -328,6 +345,11 @@ page('privacy/', 'Privacy policy | JobAstra', 'JobAstra has no account and colle
 HOSTS = sorted({host(u) for l in LINKS for _, u in l['l']} | {host(j['u']) for j in JOBS if j['u'] and j['v'] == 1})
 page('about/', 'About JobAstra and its sources | JobAstra', 'JobAstra is a private, independent app. It is not a government app. See where its information comes from.', [('About and sources', 'about/')], f'<h1>About JobAstra and its sources</h1><p class="nt"><strong>JobAstra is not a government app</strong>It is private and independent. It does not represent any government, department or recruiting body, and it does not accept applications. You always apply on the official site.</p><h2>Where the information comes from</h2><p>A green mark means the details were seen on the official site of the department. Everything else says "{e(T("rep"))}" and names its source. Official notices are read from department sites twice a day.</p><h2>Official sites used ({len(HOSTS)})</h2><div class="card"><p style="font-size:16px;line-height:1.7;overflow-wrap:anywhere">{", ".join(e(h) for h in HOSTS)}</p></div><h2>Found a mistake?</h2><p>Tell us here: {out(REPO, "", "report a mistake")}. This page is public, so do not share personal details.</p>')
 page('contact/', 'Contact JobAstra | JobAstra', 'How to reach JobAstra and report a wrong or closed job. JobAstra is a private, independent app, not a government app.', [('Contact', 'contact/')], f'<h1>Contact</h1><p class="nt"><strong>JobAstra is a private, independent app</strong>Made by Nandini Kalita. It is not a government app and does not accept job applications. You always apply on the official site.</p><h2>Reach us</h2><p>Message us here: {out(REPO, "", "JobAstra contact")}. This link is public, so do not share your phone number, documents or any password.</p><h2>Report a wrong or closed job</h2><p>If a job, date or link looks wrong, tell us at the same link and name the job. We check it against the official notice and fix it.</p><section lang="hi-Latn"><h2>Hinglish mein</h2><p style="margin-top:6px">JobAstra ek private app hai, Nandini Kalita ne banaya hai. Yeh sarkari app nahi hai. Koi galti ya band naukri dikhe toh upar diye link par naukri ka naam likhkar batayein. Yahan apna number, kaagaz ya password na daalein.</p></section>')
+# A page for the owner: checks from a phone in India the official sites that did not open from our server. Not in the sitemap.
+import hashlib
+LC = sorted({l.split('|')[1] for l in (R/'data/org.txt').read_text(encoding='utf8').split('\n') if l.strip() and l.split('|')[2] == '0'} | {u for l in LINKS if not l['ok'] for _, u in l['l']})
+(DOC/'jaanch').mkdir(exist_ok=True)
+(DOC/'jaanch/index.html').write_text((R/'web/jaanch.html').read_text(encoding='utf8').replace('__L__', json.dumps(LC)).replace('__N__', str(len(LC))).replace('__V__', hashlib.md5(json.dumps(LC).encode()).hexdigest()[:4]), encoding='utf8')
 MAP.insert(0, (SITE, CHECK))
 (DOC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{e(u)}</loc><lastmod>{m}</lastmod></url>\n' for u, m in MAP) + '</urlset>\n', encoding='utf8')
 (DOC/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf8')

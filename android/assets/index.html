@@ -235,6 +235,17 @@ dialog::backdrop{background:rgba(6,14,34,.55)}
 .st li+li{border-top:1px solid var(--line)}
 .st input{width:26px;height:26px;margin:0;accent-color:var(--ok)}
 .st input:checked+span{color:var(--soft)}
+.lks{background:var(--card);border-radius:14px;padding:12px 14px 14px}
+.lks h2{font-size:19px;font-weight:600;margin-bottom:10px}
+.lks>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt{display:grid;gap:7px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--ink);text-decoration:none;min-height:112px}
+.lt svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--tint);color:var(--blue)}
+.lt.g svg{background:var(--okbg);color:var(--ok)}.lt.y svg{background:var(--goldbg);color:var(--gold)}
+.lt b{display:block;font-weight:600;font-size:16.5px;line-height:1.2}
+.lt small{display:block;color:var(--soft);font-size:14px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+a.lt:active{background:var(--tint)}
+.lt.off{border-style:dashed}.lt.off svg{background:none;color:var(--soft);padding-left:0;padding-right:14px}.lt.off b{color:var(--soft)}
+.lks p{color:var(--soft);font-size:14px;margin-top:10px}
 .act{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .act .bt{max-width:692px;margin:auto}
 @media (min-width:760px){
@@ -743,12 +754,21 @@ function share(id){
 const shareBtn=id=>`<button type="button" class="sv" data-share="${id}" aria-label="${esc(t('share'))}">${ic('share')}</button>`;
 const head=(title,id)=>`<div class="hd"><button type="button" class="ic" data-back aria-label="${esc(t('back'))}">${ic('back')}</button><b>${esc(title)}</b>${id[0]==='s'?'':shareBtn(id)}${saveBtn(id)}</div>`;
 const dl=a=>`<div class="box"><dl>${a.filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>`;
+/* The four links people look for. A link we do not have is shown as missing, never guessed. */
+function linkBox(j){
+  const k=j.lk||{},shut=j.l&&j.l<TODAY,nm={n:tt(j.t)+', '+tt(j.o),j:j.id},host=u=>new URL(u).hostname.replace(/^www\./,''),doc=u=>/\.pdf($|\?)|document-details/i.test(u);
+  const tile=(c,i,name,p,sub)=>p?link(p[0],'lt '+c,`${ic(i)}<span><b>${esc(name)}</b><small>${esc(sub||host(p[0]))}${p[1]?'':' *'}</small></span>`,nm):`<span class="lt off">${ic(i)}<span><b>${esc(name)}</b><small>${esc(sub||t('lkX'))}</small></span></span>`;
+  const ap=j.u&&!doc(j.u)?[j.u,k.s&&host(k.s[0])===host(j.u)?k.s[1]:1]:j.m==='online'&&k.s?k.s:null;
+  const A=shut?[null,t("last")+": "+dm(j.l)]:j.m==='offline'?[null,t('lkO')]:j.m==='walkin'?[null,t('walkin')]:[ap,ap&&isSoon(j)?when(j):''];
+  const a=[tile('','globe',t('lkS'),k.s),tile('g','out',t('lkA'),...A),tile('y','doc',t('lkN'),k.n,k.n?.[2]?t('lkP')+': '+host(k.n[0]):''),tile('','links',t('links'),k.r||k.s,k.r||k.s?t('lkR'):'')];
+  return `<div class="lks"><h2>${esc(t('lkT'))}</h2><div>${a.join('')}</div>${/ \*<\/small>/.test(a.join(''))?`<p>${esc(t('lkQ'))}</p>`:''}</div>`;
+}
 function jobPage(j){
   const x=(ci()&&j.e)||j.x||{},seq={online:['s1','o2','o3','o4','o5','o6'],offline:['s1','f2','f3','f4','f5'],walkin:['s1','w2','w3']}[j.m]||['s1','o2','o4','o6'];
   const like=J.filter(o=>o.id!==j.id&&alive(o)&&(o.s===j.s||o.s==='IN'||o.s===S.st)&&canApply(o)).map(o=>[(o.k===j.k?3:0)+(o.s===j.s?2:0)+o.q.filter(q=>j.q.includes(q)).length+(o.d&&o.d===j.d?3:0),o]).filter(a=>a[0]>2).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
   const own=j.k==='company'&&j.u,src=j.r?j.r[1]:own?j.u:j.s==='IN'?'https://www.freejobalert.com/government-jobs/':'https://www.freejobalert.com/state-government-jobs/';
   const u=j.u||src;
-  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${j.ct?`<p class="note" style="margin:0">${esc(t('ctN'))}</p>`:''}${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('edO'),(j.g||[]).filter(c=>c!=='iti').map(c=>dgN(c)+(j.dn?.[c]?` (${num(j.dn[c])})`:'')).join(', ')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),en(x.loc||'')||where(j)],[t('send'),en(x.send||'')],[t('mode'),t(j.m||'see')]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
+  return head(tt(j.o),j.id)+`<div class="pg"><div><h1>${esc(tt(j.t))}</h1><p class="org">${esc(tt(j.o))}</p></div><div class="key">${dateBox(j)}<div><strong>${esc(when(j))}</strong>${j.l?`${esc(t('last'))}: ${dm(j.l)}<br>`:''}${j.n?esc(t('posts',{n:num(j.n)})):''}</div></div><p class="src${j.v===1?' v':''}">${esc(t(j.v===1?'ver':'rep'))} (${dm(CHECK)}). ${j.v===1?(j.r?link(j.r[1],'',ci()?'Open the official notice':'Official notice kholein',{n:j.t,j:j.id}):''):`${ci()?'Source':'Khabar ka source'}: ${link(src,'',esc(j.r?j.r[0]:'FreeJobAlert'),{n:j.t,j:j.id})}.`}</p>${j.k==='company'?'':linkBox(j)}${j.ct?`<p class="note" style="margin:0">${esc(t('ctN'))}</p>`:''}${dl([[t('note'),x.note],[S.st?sName(S.st):'',j.sp?.[S.st]?t('posts',{n:j.sp[S.st]}):''],[t('who'),j.q.map(q=>QUAL[q]).join(', ')||t('see')],[t('edO'),(j.g||[]).filter(c=>c!=='iti').map(c=>dgN(c)+(j.dn?.[c]?` (${num(j.dn[c])})`:'')).join(', ')],[t('age'),x.age||t('see')],[t('fee'),x.fee||t('see')],[t('sel'),x.sel||t('see')],[t('pay'),x.pay||t('see')],['Exam',x.exam],[t('loc'),en(x.loc||'')||where(j)],[t('send'),en(x.send||'')],[t('mode'),t(j.m||'see')]])}${steps(j.id,seq.map(k=>t(k)))}<label class="apd"><input type="checkbox" data-ap="${j.id}"${applied.includes(j.id)?' checked':''}>${esc(t('applied'))}</label><p class="note" style="margin:0">${esc(j.k==='company'?cWarn():t('warn'))}</p>${like.length?`<h2 class="grp" style="margin:8px 0 0">${esc(t('similar'))}</h2><div class="list">${like.map(card).join('')}</div>`:''}</div><div class="act">${link(u,'bt p',`${esc(t(j.u&&j.m==='online'&&!/document-details/.test(j.u)?'apply':j.u&&!/\.pdf$|document-details/.test(j.u)?'site':'notice'))} ${ic('next')}`,{n:tt(j.t)+', '+tt(j.o),j:j.id})}</div>`;
 }
 function schPage(s){
   const u=s.u||(P[s.s]&&!['AN','DH','CH','LA','LD'].includes(s.s)?'https://www.myscheme.gov.in/search/state/'+encodeURIComponent(P[s.s].n):'https://www.myscheme.gov.in/find-scheme');

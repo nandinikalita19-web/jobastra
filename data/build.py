@@ -34,6 +34,25 @@ for p in R('jobs.txt','~'):
     if p[14]:j['r']=p[14].split('|')
     jobs.append(j)
 assert len({j['id'] for j in jobs})==len(jobs)
+# Official site, exact notice, recruitment page and result page of each organisation. org.txt: name|site|opened in our check (1/0)|recruitment page|result page
+from urllib.parse import urlparse
+HO=lambda u:urlparse(u).netloc.replace('www.','')
+ORG={p[0]:p for p in R('org.txt')}
+NOTE=[p for p in R('notice.txt','~')]  # organisation~start of the post name~exact official notice~opened (1/0)
+SEEN={HO(u) for j in jobs if j['v']==1 for u in (j.get('u',''),(j.get('r') or ['',''])[1]) if u}  # official pages already read for a job
+for j in jobs:
+    o=ORG.get(j['o']);k={}
+    ok=lambda u,f=0:1 if f or HO(u) in SEEN else 0
+    if o:
+        k['s']=[o[1],ok(o[1],int(o[2]))]
+        if o[4]:k['r']=[o[4],1]
+    n=next((p for p in NOTE if p[0]==j['o'] and j['t'].startswith(p[1])),None)
+    r=j.get('r')
+    if n:k['n']=[n[2],ok(n[2],int(n[3]))]
+    elif r and (j['v']==1 or re.search('official',r[0],re.I)):k['n']=[r[1],1 if j['v']==1 else ok(r[1])]
+    elif j.get('u') and re.search(r'\.pdf($|\?)|document-details',j['u'],re.I):k['n']=[j['u'],ok(j['u'])]
+    elif o and o[3]:k['n']=[o[3],1,1]  # no exact notice yet: the recruitment page of the same official site
+    if k:j['lk']=k
 S=[]
 for i,p in enumerate(R('central.txt')):
     S.append(dict(id='s%d'%i,s='IN',t=p[0],k=p[1],b=[p[2],p[3]],w=[p[4],p[5]],doc=p[6],h=[p[7],p[8]],u=p[9]))

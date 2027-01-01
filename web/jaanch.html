@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link jaanch | JobAstra</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../page.css">
+<style>
+.w{max-width:620px;margin:auto;padding:18px 16px 60px;display:grid;gap:14px}
+.w h1{font-size:25px;line-height:1.2;margin:0}.w p{margin:0}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:52px;padding:10px 16px;background:var(--blue);color:var(--card);cursor:pointer}
+button[disabled]{opacity:.55}button.b2{background:var(--tint);color:var(--blue)}
+progress{width:100%;height:12px;accent-color:var(--ok)}
+.n{display:grid;grid-template-columns:1fr 1fr;gap:8px}.n div{background:var(--card);border-radius:12px;padding:12px}.n b{display:block;font-size:27px;line-height:1.1}
+textarea{width:100%;min-height:110px;font:14px/1.5 monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}li{background:var(--card);border-radius:10px;padding:9px 12px;font-size:15px;overflow-wrap:anywhere}
+</style></head><body><main class="w">
+<h1>Link jaanch</h1>
+<p>Yeh page aapke phone se __N__ site ko ek ek baar kholkar dekhta hai ki India se khulti hain ya nahi. Lagbhag 2 se 4 minute lagenge. Yeh page khula rakhein.</p>
+<button id="go">Jaanch shuru karein</button>
+<div id="st" hidden style="display:grid;gap:12px"><progress id="pr" max="__N__" value="0"></progress>
+<div class="n"><div><b id="y">0</b>khul gayi</div><div><b id="x">0</b>nahi khuli</div></div></div>
+<div id="end" hidden style="display:grid;gap:12px"><p><strong>Ho gaya.</strong> Neeche ka text copy karke Claude ko bhej dein.</p><button id="cp">Copy karein</button><textarea id="o" readonly></textarea><button class="b2" id="ag">Jo nahi khuli unhe dobara jaanchein</button><ul id="li"></ul></div>
+<p style="color:var(--soft);font-size:14px">Yeh page kuch save ya bhejta nahi hai. Jaanch ka natija sirf aapke phone par dikhta hai.</p>
+</main>
+<script>
+const L=__L__,V='__V__',$=i=>document.getElementById(i);
+document.querySelectorAll('[hidden]').forEach(x=>x.style.display='none');const show=i=>{$(i).hidden=false;$(i).style.display='grid'};
+let bad=[];
+// "no-cors" tells only whether the site answered. The page cannot read anything from the site.
+const open1=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);return fetch(u,{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(()=>true,()=>false).finally(()=>clearTimeout(t))};
+async function run(ids){
+  let i=0,y=L.length-ids.length,done=0;bad=[];show('st');$('end').style.display='none';$('go').disabled=true;$('pr').max=ids.length;$('pr').value=0;$('y').textContent=y;$('x').textContent=0;
+  await Promise.all(Array.from({length:6},async()=>{while(i<ids.length){const k=ids[i++];if(await open1(L[k]))y++;else bad.push(k);$('pr').value=++done;$('y').textContent=y;$('x').textContent=bad.length}}));
+  bad.sort((a,b)=>a-b);$('o').value=`JobAstra jaanch ${V}: khuli ${y}, nahi khuli ${bad.length}. Nahi khuli: ${bad.join(',')||'koi nahi'}`;
+  $('li').innerHTML='';for(const k of bad){const l=document.createElement('li'),a=document.createElement('a');a.href=L[k];a.target='_blank';a.rel='noopener noreferrer';a.textContent=k+'. '+new URL(L[k]).hostname;l.append(a);$('li').append(l)}
+  $('ag').style.display=bad.length?'':'none';$('go').style.display='none';show('end');$('end').scrollIntoView({behavior:'smooth'});
+}
+$('go').onclick=()=>run(L.map((_,i)=>i));$('ag').onclick=()=>run(bad);
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('o').value)}catch{$('o').select();document.execCommand('copy')}$('cp').textContent='Copy ho gaya'};
+</script></body></html>

@@ -1,0 +1,232 @@
+UP Roadways (UPSRTC)|https://upsrtc.up.gov.in|0||
+UP Police (UPPRPB)|https://uppbpb.gov.in|1||https://uppbpb.gov.in/Home/Result
+Western Railway (RRC-WR)|https://www.rrc-wr.com|1||https://www.rrc-wr.com/Home/Results
+Eastern Railway (RRC-ER)|https://www.rrcer.org|1||
+ICAR (ASRB)|https://asrb.gov.in|0||
+Odisha SSC (OSSC)|https://www.ossc.gov.in|0||
+ESIC|https://esic.gov.in|0||
+Himachal (HPRCA)|https://hprca.hp.gov.in|0||
+Oriental Insurance (OICL)|https://www.orientalinsurance.org.in|1|https://www.orientalinsurance.org.in/careers|
+NLC India|https://www.nlcindia.in|0||
+Telangana PSC (TGPSC)|https://www.tgpsc.gov.in|0||
+JKSSB|https://www.jkssb.nic.in|0||
+United India Insurance (UIIC)|https://uiic.co.in|0||
+MPPSC|https://mppsc.mp.gov.in|0||
+India Post Payments Bank|https://ippbonline.bank.in|0||
+Indian Navy|https://www.joinindiannavy.gov.in|0||
+NMDC|https://www.nmdc.co.in|1||
+Mazagon Dock Shipbuilders|https://mazagondock.in|1||
+SEBI|https://www.sebi.gov.in|1|https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes|
+WAPCOS|https://www.wapcos.co.in|1|https://www.wapcos.co.in/hindi/career/|https://www.wapcos.co.in/hindi/careerresult/
+National Seeds Corporation|https://www.indiaseeds.com|0||
+NABARD|https://www.nabard.org|0||
+PGIMS Rohtak|https://uhsr.ac.in|1|https://uhsr.ac.in/recruitment|https://uhsr.ac.in/recruitment-results
+Ladakh (LSSSSB)|https://ladakh.gov.in|0||
+DLSA Shivamogga|https://shivamogga.dcourts.gov.in|1|https://shivamogga.dcourts.gov.in/notice-category/recruitments/|
+WCD Mancherial|https://mancherial.telangana.gov.in|1|https://mancherial.telangana.gov.in/notice_category/recruitment/|
+Madras High Court|https://www.mhc.tn.gov.in|0||
+NCS, Labour Ministry|https://ncs.gov.in|1||
+AIIMS Patna|https://aiimspatna.edu.in|1||
+Enforcement Directorate (ED)|https://enforcementdirectorate.gov.in|1|https://enforcementdirectorate.gov.in/others/vacancies/|
+Maharashtra Motor Vehicle Department|https://transport.maharashtra.gov.in|1|https://transport.maharashtra.gov.in/1215/Vehicle-Driver-Recruitment|
+Ri Bhoi District (DSC)|https://ribhoi.gov.in|1|https://ribhoi.gov.in/notice_category/recruitment/|
+DLSA Banka|https://banka.dcourts.gov.in|1|https://banka.dcourts.gov.in/notice-category/recruitments/|
+Gujarat (GPSSB)|https://gpssb.gujarat.gov.in|0||
+SVIMS Tirupati|https://svimstpt.ap.nic.in|0||
+Sikkim University|https://cus.ac.in|0||
+ESIC Hyderabad|https://esic.gov.in|0||
+AIIMS Bilaspur|https://aiimsbilaspur.edu.in|1|https://aiimsbilaspur.edu.in/index%2ephp/recruitment|
+Mizoram PSC|https://mpsc.mizoram.gov.in|0||
+CSIR-CIMFR|https://www.cimfr.res.in|1|https://cimfr.res.in/vacancies.html|
+Dhanamanjuri University|https://www.dmu.ac.in|1|https://www.dmu.ac.in/p/recruitments|https://www.dmu.ac.in/p/recruitment-result
+RPCAU Pusa|https://www.rpcau.ac.in|1|https://rpcau.ac.in/job-opportunities/|
+AIIMS Bathinda|https://aiimsbathinda.edu.in|0||
+AIIMS Rajkot|https://www.aiimsrajkot.edu.in|0||
+ICMR Jabalpur|https://www.nirth.res.in|0||
+Andaman (IPA-ALHW)|https://ipa.nic.in|0||
+District Commissioner, Kokrajhar|https://kokrajhar.assam.gov.in|0||
+District Health Society Vellore|https://vellore.nic.in|1|https://vellore.nic.in/notice_category/recruitment/|
+Ludhiana District Court|https://ludhiana.dcourts.gov.in|1|https://ludhiana.dcourts.gov.in/notice-category/recruitments/|
+Basic Shiksha Office, Deoria|https://deoria.nic.in|1|https://deoria.nic.in/notice_category/recruitment/|
+Collector Office, Vadodara|https://vadodara.nic.in|1|https://vadodara.nic.in/notice_category/recruitments/|
+DLSA Jhajjar|https://jhajjar.dcourts.gov.in|1|https://jhajjar.dcourts.gov.in/notice-category/recruitments/|
+District Commissioner, South Salmara|https://southsalmaramankachar.assam.gov.in|0||
+District Commissioner, Kamrup|https://kamrup.assam.gov.in|0||
+Homi Bhabha Cancer Hospital|https://tmc.gov.in|1|https://tmc.gov.in/postmaster/Careers|https://tmc.gov.in/postmaster/Results
+Uttarakhand (UKMSSB)|https://ukmssb.org|1||https://ukmssb.org/results/
+LIC Housing Finance|https://www.lichousing.com|1|https://www.lichousing.com/careers|
+Janpad Panchayat, Geedam|https://dantewada.nic.in|1|https://dantewada.nic.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+CMHO Bijapur|https://bijapur.gov.in|1|https://bijapur.gov.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+Guwahati Municipal Corporation|https://gmc.assam.gov.in|0||
+District Commissioner, Hailakandi|https://hailakandi.assam.gov.in|0||
+NHM Tamil Nadu|https://nhm.tn.gov.in|1|https://nhm.tn.gov.in/careers/|
+Manipur Technical University|https://mtu.ac.in|0||
+NIT Arunachal Pradesh|https://www.nitap.ac.in|1|https://www.nitap.ac.in/notices/|
+NESAC (ISRO), Umiam|https://nesac.gov.in|0||
+Basic Shiksha Office, Jalaun|https://jalaun.nic.in|1||
+APCRDA|https://crda.ap.gov.in|1||
+RITES Ltd|https://www.rites.com|0||
+APPSC|https://psc.ap.gov.in|0||
+BMC Mumbai|https://portal.mcgm.gov.in|1||
+Belagavi District Court|https://belagavi.dcourts.gov.in|1|https://belagavi.dcourts.gov.in/notice-category/recruitments/|
+Sainik School Chhingchhip|https://sschhingchhip.mizoram.gov.in|0||
+NRLM Maharajganj|https://maharajganj.nic.in|1|https://maharajganj.nic.in/notice_category/recruitment/|
+University of Kerala|https://www.keralauniversity.ac.in|1|https://www.keralauniversity.ac.in/jobs|
+SRTMU Nanded|https://srtmun.ac.in|1|https://srtmun.ac.in/recruitments|
+Central University of Jharkhand|https://cuj.ac.in|1|https://cuj.ac.in/careers.php|
+District Judge, Kamrup (Metro)|https://kamrupmetro.dcourts.gov.in|1|https://kamrupmetro.dcourts.gov.in/notice-category/recruitments/|
+Bihar Vidhan Sabha|https://vidhansabha.bihar.gov.in|1|https://vidhansabha.bihar.gov.in/Recruitment%20Advertisment.html|https://vidhansabha.bihar.gov.in/Results.html
+Watershed Uttarakhand|https://wmduk.gov.in|1|https://wmduk.gov.in/recruitment|
+Forest Office, Latehar|https://latehar.nic.in|1|https://latehar.nic.in/notice_category/recruitment/|
+Goa Housing Board|https://ghb.goa.gov.in|0||
+NIT Agartala|https://www.nita.ac.in|1|https://www.nita.ac.in/UserPanel/Minutes_Others.aspx?file=Recruitment|
+DLSA Kota|https://kota.dcourts.gov.in|0||
+ESIC Kolkata|https://esic.gov.in|0||
+ESIC Andhra Pradesh|https://esic.gov.in|0||
+ZP Amravati|https://zpamravati.gov.in|1||
+Krishnagar Govt PTTI|https://nadia.gov.in|1|https://nadia.gov.in/notice_category/recruitment/|
+Chennai Metro (CMRL)|https://chennaimetrorail.org|1|https://chennaimetrorail.org/job-notifications/|
+District Judge, Ludhiana|https://ludhiana.dcourts.gov.in|1|https://ludhiana.dcourts.gov.in/notice-category/recruitments/|
+ICSIL Delhi|https://icsil.in|0||
+Family Court, Damoh|https://damoh.nic.in|1|https://damoh.nic.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+SI-MET Kerala|https://www.simet.in|1|https://simet.in/category/careers/notifications/|
+Kerala KPESRB|https://kpesrb.kerala.gov.in|1|https://kpesrb.kerala.gov.in/vacancy-notification/|
+Armed Forces Tribunal, Guwahati|https://aftdelhi.nic.in|0||
+ICAR-CRRI|https://icar-crri.in|1|https://icar-crri.in/vacancies/|
+Panjab University|https://puchd.ac.in|1|https://jobs.puchd.ac.in/list-jobs.php|
+AIIMS Rishikesh|https://aiimsrishikesh.edu.in|1|https://aiimsrishikesh.edu.in/a1_1/?page_id=10688|
+Canara Bank|https://canarabank.bank.in|1||
+Co-District Commissioner, Margherita|https://tinsukia.assam.gov.in|0||
+BPSC|https://bpsc.bihar.gov.in|0||
+Punjab Agricultural University|https://www.pau.edu|0||
+Sainik School Chittorgarh|https://www.sschittorgarh.com|0||
+Sikkim High Court|https://hcs.gov.in|0||
+SLSA Chandigarh|https://chdslsa.gov.in|0||
+Child Protection Unit, Chengalpattu|https://chengalpattu.nic.in|1|https://chengalpattu.nic.in/notice_category/recruitment/|
+BARC|https://www.barc.gov.in|0||
+Deendayal Port Authority (DPA)|https://www.deendayalport.gov.in|0||
+RCF Ltd|https://www.rcfltd.com|1|https://www.rcfltd.com/hrrecruitment/recruitment-1|
+District Commissioner, Baksa|https://baksa.assam.gov.in|0||
+DCPU Charaideo|https://charaideo.assam.gov.in|0||
+DCPU Dima Hasao|https://dimahasao.assam.gov.in|0||
+DCPU Golaghat|https://golaghat.assam.gov.in|0||
+District Commissioner, Tinsukia|https://tinsukia.assam.gov.in|0||
+Co-District Commissioner, Sadiya|https://tinsukia.assam.gov.in|0||
+Indian Statistical Institute (ISI)|https://www.isical.ac.in|0||
+TNPSC|https://www.tnpsc.gov.in|0||
+NHM Murshidabad (CMOH)|https://murshidabad.gov.in|1|https://murshidabad.gov.in/notice_category/recruitment/|
+Gauhati Medical College (GMCH), Microbiology|https://gmchassam.gov.in|0||
+NHM Sivaganga (District Health Society)|https://sivaganga.nic.in|1|https://sivaganga.nic.in/notice_category/recruitment/|
+District Health Samity (DHFWS), Howrah|https://howrah.gov.in|1|https://howrah.gov.in/notice_category/recruitment/|
+CMOH Purulia|https://purulia.gov.in|1|https://purulia.gov.in/notice_category/recruitment/|https://purulia.gov.in/notice_category/result/
+District Health Samity (DHFWS), Purulia|https://purulia.gov.in|1|https://purulia.gov.in/notice_category/recruitment/|https://purulia.gov.in/notice_category/result/
+Malda Medical College|https://malda.gov.in|1|https://malda.gov.in/notice_category/recruitment/|
+District Health Society, Jagtial|https://jagtial.telangana.gov.in|1|https://jagtial.telangana.gov.in/notice_category/recruitment/|
+Civil Hospital, Bhandara|https://bhandara.gov.in|1|https://bhandara.gov.in/notice_category/recruitment/|
+AIIMS Bhopal|https://aiimsbhopal.edu.in|0||
+THSTI Faridabad|https://thsti.res.in|1|https://thsti.res.in/en/Jobs|https://thsti.res.in/en/notification-results
+Banaras Locomotive Works (BLW)|https://blw.indianrailways.gov.in|0||
+ECHS Polyclinic, Karnataka|https://www.echs.gov.in|0||
+ECHS Polyclinic, Himachal|https://www.echs.gov.in|0||
+Guru Nanak Dev University, Amritsar|https://gndu.ac.in|1||
+National Sanskrit University, Tirupati|https://nsktu.ac.in|1|https://nsktu.ac.in/index.php/vacancies/|
+Anand Agricultural University|https://www.aau.in|0||
+Calicut University|https://uoc.ac.in|1|https://uoc.ac.in/index.php/info-desk/vacancies|
+College of Art, Delhi|https://colart.delhi.gov.in|1||
+IIT Delhi|https://home.iitd.ac.in|1|https://home.iitd.ac.in/jobs-iitd/index.php|
+Gauhati University|https://www.gauhati.ac.in|1|https://gauhati.ac.in/notices/recruitment/|
+NIT Silchar|https://www.nits.ac.in|1|https://www.nits.ac.in/recruitment-view-all|
+ICAR-CTCRI Thiruvananthapuram|https://www.ctcri.org|1|https://www.ctcri.org/en/careers|
+CSIR-NML Jamshedpur|https://nml.res.in|1||
+Gram Panchayat, Udupi zila|https://udupi.nic.in|1||
+Zilla Panchayat, Dakshina Kannada|https://dk.nic.in|1||
+Janpad Panchayat, Orchha|https://narayanpur.gov.in|1|https://narayanpur.gov.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+Janpad Panchayat, Kuakonda|https://dantewada.nic.in|1|https://dantewada.nic.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+Janpad Panchayat, Katekalyan|https://dantewada.nic.in|1|https://dantewada.nic.in/notice_category/%e0%a4%ad%e0%a4%b0%e0%a5%8d%e0%a4%a4%e0%a5%80/|
+Uttarakhand (UKSSSC)|https://sssc.uk.gov.in|1|https://sssc.uk.gov.in/recruitment-notification/|
+ICDS Lodam|https://jashpur.nic.in|0||
+ICDS Jashpur|https://jashpur.nic.in|0||
+CDPO Beerwah|https://budgam.nic.in|1||
+CDPO Khag|https://budgam.nic.in|1||
+CDPO Narbal|https://budgam.nic.in|1||
+CDPO Nagam|https://budgam.nic.in|1||
+CDPO B.K. Pora|https://budgam.nic.in|1||
+CDPO Khansahib|https://budgam.nic.in|1||
+CDPO Singhpora|https://baramulla.nic.in|1|https://baramulla.nic.in/notices/|
+Collectorate, Begusarai|https://begusarai.nic.in|1|https://begusarai.nic.in/notice_category/recruitment/|
+Women and Child Welfare Department, Jagtial|https://jagtial.telangana.gov.in|1|https://jagtial.telangana.gov.in/notice_category/recruitment/|
+District Office, Mahabubabad|https://mahabubabad.telangana.gov.in|1|https://mahabubabad.telangana.gov.in/notice_category/recruitment/|https://mahabubabad.telangana.gov.in/results/
+Collector Office, Mancherial|https://mancherial.telangana.gov.in|1|https://mancherial.telangana.gov.in/notice_category/recruitment/|
+Collector Office, Mulugu|https://mulugu.telangana.gov.in|0||
+Civil Court, Ramgarh|https://ramgarh.dcourts.gov.in|0||
+Raigad District Court|https://raigad.dcourts.gov.in|0||
+Chikkaballapur District Court|https://chikkaballapur.dcourts.gov.in|1|https://chikkaballapur.dcourts.gov.in/notice-category/recruitments/|
+Mandya District Court|https://mandya.dcourts.gov.in|0||
+Raichur District Court|https://raichur.dcourts.gov.in|1|https://raichur.dcourts.gov.in/notice-category/recruitments/|
+District Urban Development Cell, Dakshina Kannada|https://dk.nic.in|1||
+Ministry of Water Resources, Delhi|https://www.jalshakti-dowr.gov.in|0||
+Prisons Department, Mizoram|https://prisons.mizoram.gov.in|0||
+Goa Staff Selection Commission|https://gssc.goa.gov.in|1|https://gssc.goa.gov.in/recruitment/candidates/advertisements/|https://gssc.goa.gov.in/recruitment/candidates/results/
+Karnataka Power (KPTCL)|https://kptcl.karnataka.gov.in|0||
+Kerala High Court|https://hckrecruitment.keralacourts.in|0||
+ATMA Giridih|https://giridih.nic.in|1|https://giridih.nic.in/notice_category/recruitment/|
+Naval Dockyard, Visakhapatnam|https://indiannavy.gov.in|1||
+Animal Husbandry Department, Himachal|https://hpanimalhusbandry.hp.gov.in|0||
+CSIR-IMTECH, Chandigarh|https://www.imtech.res.in|1|https://www.imtech.res.in/recruitment|
+Bihar PSC (BPSC)|https://bpsc.bihar.gov.in|0||
+Krishi Vigyan Kendra, Washim|https://washim.gov.in|1||
+Bihar Animal Sciences University (BASU)|https://basu.org.in|1|https://basu.org.in/recruitments/|
+Directorate of Health Services, Meghalaya|https://meghealth.gov.in|1||
+Heavy Water Board, Atomic Energy Department|https://www.hwb.gov.in|1|https://www.hwb.gov.in/recruitment-advertisement|https://www.hwb.gov.in/recruitment-results
+NHM Sindhudurg (AYUSH Hospital)|https://sindhudurg.gov.in|1||
+Health and Family Welfare Department, Kalimpong|https://kalimpong.gov.in|1|https://kalimpong.gov.in/notice_category/recruitment/|
+District Health Society, Thoothukudi|https://thoothukudi.nic.in|1|https://thoothukudi.nic.in/notice_category/recruitment/|
+District Health Society, Virudhunagar|https://virudhunagar.nic.in|1|https://virudhunagar.nic.in/notice_category/recruitment/|
+PGIMER Chandigarh|https://pgimer.edu.in|0||
+Indian Institute of Science (IISc), Bengaluru|https://iisc.ac.in|1||
+IIIT Delhi|https://iiitd.ac.in|0||
+NIT Andhra Pradesh|https://www.nitandhra.ac.in|1||
+Hemchand Yadav University, Durg|https://www.durguniversity.ac.in|0||
+NIT Warangal|https://nitw.ac.in|1|https://nitw.ac.in/careers/|
+CIHTS Sarnath, Varanasi|https://cihts.ac.in|1|https://cihts.ac.in/recruitment/|
+SECI (Solar Energy Corporation)|https://www.seci.co.in|1||
+UP Medical Supplies Corporation|https://upmsc.in|0||
+Madras Fertilizers (MFL)|https://madrasfert.co.in|1||
+ECIL Hyderabad|https://www.ecil.co.in|0||
+BEL Chennai|https://bel-india.in|0||
+MIDHANI Hyderabad|https://midhani-india.in|1|https://midhani-india.in/department_hrd/career-at-midhani/|
+CSIR-CBRI Roorkee|https://cbri.res.in|1||
+HOCL Kochi|https://www.hoclindia.com|0||
+NIOT Chennai|https://www.niot.res.in|0||
+IIFT Delhi|https://www.iift.ac.in|1|https://www.iift.ac.in/career#administrative|
+ICAR-IASRI, Delhi|https://iasri.res.in|0||
+ICMR, Delhi|https://www.icmr.gov.in|1||https://www.icmr.gov.in/career-results
+MAHA-Metro, Pune|https://www.mahametro.org|1|https://www.mahametro.org/Career.aspx|
+GRID-INDIA (bijli)|https://grid-india.in|0||
+Bal Bharati Public School, Noida|https://bbpsnoida.balbharati.org|0||
+NIPER Guwahati|https://niperguwahati.ac.in|1|https://niperguwahati.ac.in/permanent_recruitment.html|
+Airports Authority of India (AAI)|https://www.aai.aero|1||
+AI Airport Services (AIASL)|https://www.aiasl.in|0||
+UPSC (Advt 16/2026)|https://www.upsc.gov.in|1||https://www.upsc.gov.in/status-of-recruitment-cases-advertisement-wise/results/
+APSC (APGCL ke liye)|https://apsc.nic.in|1||
+APSC (Titabor, Jorhat)|https://apsc.nic.in|1||
+Indian Army|https://joinindianarmy.nic.in|0||
+CRPF|https://rect.crpf.gov.in|0||
+Indian Coast Guard|https://joinindiancoastguard.cdac.in|0||
+Railway (RRB), CEN 10/2026|https://www.rrbguwahati.gov.in|0||
+Assam Rifles|https://www.assamrifles.gov.in|0||
+CSIR-NEIST, Jorhat|https://neist.res.in|0||
+NEEPCO|https://neepco.co.in|0||
+Indian Air Force (Agniveer Vayu)|https://iafrecruitment.edcil.co.in|0||
+MHRB, Assam|https://nhm.assam.gov.in|0||
+ARIAS Society, Assam|https://www.arias.in|0||
+District Commissioner, Bongaigaon|https://bongaigaon.assam.gov.in|0||
+DSSSB|https://dsssb.delhi.gov.in|1|https://dsssb.delhi.gov.in/dsssb-vacancies|https://dsssb.delhi.gov.in/doit/dsssb/latest-result
+Odisha (OSSSC)|https://www.osssc.gov.in|0||
+Odisha PSC (OPSC)|https://opsc.gov.in|1|https://opsc.gov.in/advertisement/|https://opsc.gov.in/results/
+West Bengal PSC (WBPSC)|https://psc.wb.gov.in|0||
+West Bengal Police (WBPRB)|https://prb.wb.gov.in|0||
+Chhattisgarh (CGSSB)|https://cgssb.cgstate.gov.in|0||
+Karnataka (KEA)|https://cetonline.karnataka.gov.in/kea/|0||
+NaBFID|https://nabfid.org|1|https://nabfid.org/careers|
+Haryana (HSSC)|https://www.hssc.gov.in|0||
