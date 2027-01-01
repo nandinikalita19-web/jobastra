@@ -25,6 +25,7 @@ for p in R('jobs.txt','~'):
     g=set(j.get('g',[]))
     for k,ds in DF.items():
         if k not in j['f'] and g&set(ds.split(',')) and (len(g)<=8 or k in('vet','lib')):j['f'].append(k)
+    if 'ck' in x:j['ck']=x.pop('ck')  # the day this job was read again, if later than the whole list
     if 'pm' in x:  # mahine ki fixed salary
         j['p']=[int(a) for a in x.pop('pm').split('-')];r=[f'₹{a:,}' for a in j['p']]
         x['pay']=' se '.join(r)+' mahina, fixed';EN[x['pay']]=' to '.join(r)+' a month, fixed'
@@ -144,7 +145,8 @@ TR=dict(l.split('=',1) for l in open('tr.txt',encoding='utf8').read().split('\n'
 HW=re.compile(r"\b(aur|ka|ki|ke|ko|mein|hai|bharti|sahayata|muft|kaagaz|praman|jaankari|sabhi|purane|chalu|suchna)\b",re.I)
 left=[x for x in [s[k] for s in S for k in('t','doc') if s.get(k)]+[l['n'] for l in L]+[a[0] for l in L for a in l['l']]+[c['n'] for c in CO] if HW.search(x) and x not in TR]
 assert not left,('data/tr.txt mein English likhein:',left)
-json.dump(dict(schemes=S,links=L,co=CO,tr=TR),open('../docs/schemes.json','w'),ensure_ascii=False)
+ST=[dict(g=p[0],n=p[1],u=p[2],ok=int(p[3])) for p in R('sites.txt') if p[0][0]!='#']  # job sites, newspapers and exam sites that are not official
+json.dump(dict(schemes=S,links=L,co=CO,tr=TR,sites=ST),open('../docs/schemes.json','w'),ensure_ascii=False)
 json.dump(P,open('../docs/places.json','w'),ensure_ascii=False)
 print('company',sum(c['k']!='course' for c in CO),'course',sum(c['k']=='course' for c in CO))
 print(len(jobs),len(S),len(L),sum(len(v['c']) for v in P.values()),miss,sum(j['n'] for j in jobs),{k:sum(1 for j in jobs if j['s']==k) for k in P if not any(j['s']==k for j in jobs)})

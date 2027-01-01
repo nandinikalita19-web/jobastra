@@ -1,0 +1,107 @@
+# The owner's list of 170 sites. Group|name|address|1 = opened in our check, 2 = the site stops automatic checks, so we could not open it ourselves
+# Left out after the check: CareerAge, Hirect, Examrace, Mizoram Post (did not open), Eastern Sentinel (certificate expired), Jobbatical (visa help, not jobs), e-pao.net (is not The Sangai Express), GrabJobs, CareerBuilder, SimplyHired (open US jobs), Shine, TimesJobs (not checked yet)
+job|Naukri.com|https://www.naukri.com/|2
+job|Indeed|https://in.indeed.com/|2
+job|LinkedIn Jobs|https://www.linkedin.com/jobs|2
+job|Foundit|https://www.foundit.in/|2
+job|Apna|https://apna.co/|1
+job|WorkIndia|https://www.workindia.in/|2
+job|Job Hai|https://www.jobhai.com/|2
+job|Freshersworld|https://www.freshersworld.com/|2
+job|Firstnaukri|https://www.firstnaukri.com/|2
+job|PlacementIndia|https://www.placementindia.com/|1
+job|Quikr Jobs|https://www.quikr.com/jobs|1
+job|Glassdoor|https://www.glassdoor.co.in/|2
+job|Youth4work|https://www.youth4work.com/|2
+job|CareerJet|https://www.careerjet.co.in/|1
+job|Jooble|https://in.jooble.org/|2
+job|Jora|https://in.jora.com/|2
+job|Adzuna|https://www.adzuna.in/|2
+job|Jobrapido|https://in.jobrapido.com/|2
+prep|FreeJobAlert|https://www.freejobalert.com/|2
+prep|Sarkari Result|https://www.sarkariresult.com/|2
+prep|Sarkari Exam|https://www.sarkariexam.com/|2
+prep|Sarkari Naukri|https://www.sarkarinaukri.com/|1
+prep|Result Bharat|https://www.resultbharat.com/|1
+prep|AssamCareer|https://www.assamcareer.com/|1
+prep|JobAssam|https://jobassam.in/|1
+prep|Jagran Josh|https://www.jagranjosh.com/|1
+prep|Career India|https://www.careerindia.com/|1
+prep|Testbook|https://testbook.com/|1
+prep|Adda247|https://www.adda247.com/|2
+prep|Career Power|https://www.careerpower.in/|2
+prep|BankersAdda|https://www.bankersadda.com/|2
+prep|Oliveboard|https://www.oliveboard.in/|1
+prep|Guidely|https://guidely.in/|1
+prep|ixamBee|https://www.ixambee.com/|2
+prep|Drishti IAS|https://www.drishtiias.com/|1
+prep|IndiaBIX|https://www.indiabix.com/|1
+prep|StudyCafe|https://studycafe.in/|1
+prep|Careers360|https://www.careers360.com/|1
+prep|Shiksha|https://www.shiksha.com/|2
+ne|The Assam Tribune|https://assamtribune.com/|2
+ne|Asomiya Pratidin|https://www.asomiyapratidin.in/|1
+ne|Pratidin Time|https://www.pratidintime.com/|1
+ne|Sentinel Assam|https://www.sentinelassam.com/|1
+ne|G Plus|https://www.guwahatiplus.com/|1
+ne|DY365|https://dy365live.com/|1
+ne|Prag News|https://pragnews.com/|1
+ne|News Live|https://newslivetv.com/|2
+ne|Northeast Now|https://nenow.in/|1
+ne|North East Live|https://northeastlivetv.com/|2
+ne|EastMojo|https://www.eastmojo.com/|1
+ne|The Shillong Times|https://theshillongtimes.com/|1
+ne|Meghalaya Monitor|https://meghalayamonitor.com/|1
+ne|Nagaland Post|https://nagalandpost.com/|1
+ne|Morung Express|https://www.morungexpress.com/|1
+ne|Arunachal Times|https://arunachaltimes.in/|1
+ne|Tripura Times|https://tripuratimes.com/|2
+paper|The Hindu|https://www.thehindu.com/|1
+paper|The Indian Express|https://indianexpress.com/|2
+paper|Times of India|https://timesofindia.indiatimes.com/|1
+paper|Hindustan Times|https://www.hindustantimes.com/|1
+paper|The Tribune|https://www.tribuneindia.com/|1
+paper|The Telegraph|https://www.telegraphindia.com/|2
+paper|The Statesman|https://www.thestatesman.com/|2
+paper|The Pioneer|https://www.dailypioneer.com/|1
+paper|Deccan Herald|https://www.deccanherald.com/|1
+paper|The New Indian Express|https://www.newindianexpress.com/|1
+paper|Economic Times|https://economictimes.indiatimes.com/|2
+paper|Business Standard|https://www.business-standard.com/|2
+paper|Mint|https://www.livemint.com/|1
+paper|Dainik Jagran|https://www.jagran.com/|1
+paper|Dainik Bhaskar|https://www.bhaskar.com/|1
+paper|Amar Ujala|https://www.amarujala.com/|1
+paper|Hindustan|https://www.livehindustan.com/|1
+paper|Rajasthan Patrika|https://www.patrika.com/|1
+paper|Prabhat Khabar|https://www.prabhatkhabar.com/|1
+paper|Navbharat Times|https://navbharattimes.indiatimes.com/|2
+paper|BBC Hindi|https://www.bbc.com/hindi|1
+paper|ABP News|https://www.abplive.com/|1
+paper|NDTV|https://www.ndtv.com/|2
+paper|India Today|https://www.indiatoday.in/|1
+paper|News18|https://www.news18.com/|1
+paper|Zee News|https://zeenews.india.com/|1
+paper|DD News|https://ddnews.gov.in/|2
+paper|PTI|https://www.ptinews.com/|1
+paper|ANI|https://www.aninews.in/|2
+paper|The Wire|https://thewire.in/|1
+home|Freelancer|https://www.freelancer.com/|1
+home|Upwork|https://www.upwork.com/|2
+home|Fiverr|https://www.fiverr.com/|2
+home|Truelancer|https://www.truelancer.com/|2
+home|PeoplePerHour|https://www.peopleperhour.com/|1
+home|Guru|https://www.guru.com/|2
+home|Remote OK|https://remoteok.com/|1
+home|We Work Remotely|https://weworkremotely.com/|2
+home|Remotive|https://remotive.com/|1
+home|Himalayas|https://himalayas.app/|1
+home|Working Nomads|https://www.workingnomads.com/jobs|1
+home|Jobspresso|https://jobspresso.co/|1
+home|FlexJobs|https://www.flexjobs.com/|2
+home|Remote.co|https://remote.co/|2
+home|Wellfound|https://wellfound.com/|1
+home|Arc|https://arc.dev/|1
+home|Turing|https://www.turing.com/|1
+home|Toptal|https://www.toptal.com/|2
+home|Dice|https://www.dice.com/|1

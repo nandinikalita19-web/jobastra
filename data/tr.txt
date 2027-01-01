@@ -82,3 +82,4 @@ Group B aur Group C post=Group B and Group C posts
 Officer aur Executive post=Officer and Executive posts
 Officer post=Officer posts
 Project post=Project posts
+Naukri aur register=Jobs and registration

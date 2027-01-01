@@ -183,7 +183,7 @@ def job(j):
     elif a: lead += f" Form {dm(a)} se khulega."; lead2 += f" Applications open on {dm(a)}."
     else: lead += ' Form ki tareekh abhi nahi aayi.'; lead2 += ' Application dates are not out yet.'
     src = j['r'] if j.get('r') else ['FreeJobAlert', 'https://www.freejobalert.com/government-jobs/' if j['s'] == 'IN' else 'https://www.freejobalert.com/state-government-jobs/']
-    trust = (f"<p class=\"ok\">{e(T('ver'))}, {dm(CHECK)}.{' ' + out(src[1], '', 'Open the official notice') if j.get('r') else ''}</p>" if j['v'] == 1 else f"<p class=\"nt\">{e(T('rep'))}. Source: {out(src[1], '', e(src[0]))}.</p>")
+    trust = (f"<p class=\"ok\">{e(T('ver'))}, {dm(j.get('ck') or CHECK)}.{' ' + out(src[1], '', 'Open the official notice') if j.get('r') else ''}</p>" if j['v'] == 1 else f"<p class=\"nt\">{e(T('rep'))} ({dm(j.get('ck') or CHECK)}). Source: {out(src[1], '', e(src[0]))}.</p>")
     u = j['u'] or src[1]
     label = 'Open the official site to apply' if j['u'] and j['m'] == 'online' else 'Open the official notice' if j['u'] else f"See the notice link ({src[0]})"
     head = 'Form closed' if closed(j) else 'Form opens soon' if j['a'] == 'soon' else f'Form opens: {dm(a)}' if soon(j) else f'Last date: {dm(l)}' if l else 'See the notice for the last date'

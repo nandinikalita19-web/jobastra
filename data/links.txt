@@ -33,3 +33,16 @@ Gauhati High Court|AS|court|0|Official site=https://ghconline.gov.in
 DSSSB|DL|exam|1|Apply=https://dsssbonline.nic.in;Vacancy=https://dsssb.delhi.gov.in/dsssb-vacancies;Result=https://dsssb.delhi.gov.in/doit/dsssb/latest-result;Admit card=https://dsssbonline.nic.in/AdmitCardEntry.aspx
 JKSSB|JK|exam|0|Official site=https://www.jkssb.nic.in
 OSSC|OD|exam|0|Official site=https://www.ossc.gov.in
+Employment News (Rozgar Samachar)|IN|central|1|Official site=https://employmentnews.gov.in/
+National Career Service (NCS)|IN|central|1|Naukri aur register=https://ncs.gov.in/
+FCI|IN|central|1|Official site=https://fci.gov.in/
+BARC|IN|central|1|Bharti=https://www.barc.gov.in/careers/recruitment.html
+DRDO|IN|central|0|Official site=https://www.drdo.gov.in
+CSIR|IN|central|1|Official site=https://www.csir.res.in/
+ICMR|IN|medical|1|Bharti=https://www.icmr.gov.in/employment-opportunities;Result=https://www.icmr.gov.in/career-results
+ESIC|IN|medical|0|Official site=https://www.esic.gov.in
+EPFO|IN|central|0|Official site=https://www.epfindia.gov.in
+BHEL|IN|central|1|Official site=https://www.bhel.com/
+ONGC|IN|central|1|Official site=https://ongcindia.com/
+NEEPCO|IN|central|0|Official site=https://neepco.co.in
+CSIR-NEIST, Jorhat|AS|research|0|Official site=https://neist.res.in
