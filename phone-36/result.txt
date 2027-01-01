@@ -1,0 +1,21 @@
+OK   first start asks for the place, in English
+OK   location found by itself
+OK   place is Kamrup, Assam
+OK   degree list opens
+OK   back to the place list with the degree
+OK   home page opens
+OK   jobs for the chosen degree
+OK   list of fields opens
+OK   place is remembered after closing the app
+OK   search with the keyboard
+OK   Back clears the search first
+OK   language list opens
+OK   a job opens from a notification
+OK   Back from a job stays in the app
+OK   Saved tab
+OK   notification check is planned
+OK   Back goes to the Jobs tab first
+OK   Back on the first page leaves the app
+OK   no crash and no page error
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)
