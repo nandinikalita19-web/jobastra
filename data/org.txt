@@ -199,7 +199,7 @@ CSIR-CBRI Roorkee|https://cbri.res.in|1||
 HOCL Kochi|https://www.hoclindia.com|0||
 NIOT Chennai|https://www.niot.res.in|0||
 IIFT Delhi|https://www.iift.ac.in|1|https://www.iift.ac.in/career#administrative|
-ICAR-IASRI, Delhi|https://iasri.res.in|0||
+ICAR-IASRI, Delhi|https://www.iasri.res.in|1||
 ICMR, Delhi|https://www.icmr.gov.in|1||https://www.icmr.gov.in/career-results
 MAHA-Metro, Pune|https://www.mahametro.org|1|https://www.mahametro.org/Career.aspx|
 GRID-INDIA (bijli)|https://grid-india.in|0||

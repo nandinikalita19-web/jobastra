@@ -29,12 +29,13 @@ async function allowed(url) { // rules for "*" or for this bot; the longest matc
 }
 const GROUP = [['result', /result|merit|select(ion)? list|परिणाम/i], ['jobs', /recruit|career|vacanc|advertis|\bjobs?\b|opportunit|engagement|भर्ती|विज्ञापन/i], ['notice', /notice|notification|what'?s new|latest|announce|सूचना/i]];
 function find(html, base) {
-  const out = { result: [], jobs: [], notice: [] }, seen = new Set(), re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi; let m;
+  const out = { result: [], jobs: [], notice: [], files: [] }, seen = new Set(), re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi; let m;
   while ((m = re.exec(html))) {
     const h = m[1].match(/href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i), raw = h && (h[2] ?? h[3] ?? h[4]);
     if (!raw || /^(#|javascript:|mailto:|tel:)/i.test(raw.trim())) continue;
     let u; try { u = new URL(raw.trim().replace(/&amp;/g, '&'), base).href; } catch { continue; }
     const t = (txt(m[2]) || (m[1].match(/title\s*=\s*"([^"]*)"/i) || [])[1] || '').slice(0, 90); if (!t || seen.has(u)) continue;
+    if (process.argv[4] && (/\.(pdf|docx?)($|\?)|\.(gov|nic)\.in\//i.test(u) || /apply|form/i.test(t)) && out.files.length < 25 && new URL(u).host !== new URL(base).host) out.files.push([txt(html.slice(Math.max(0, m.index - 700), m.index)).slice(-60) + ' | ' + t, u]);
     const g = GROUP.find(([, r]) => r.test(t) || r.test(decodeURI2(new URL(u).pathname))); if (!g || out[g[0]].length >= 7) continue;
     seen.add(u); out[g[0]].push([t, u]);
   }
