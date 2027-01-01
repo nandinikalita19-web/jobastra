@@ -41,6 +41,7 @@ HO=lambda u:urlparse(u).netloc.replace('www.','')
 ORG={p[0]:p for p in R('org.txt')}
 NOTE=[p for p in R('notice.txt','~')]  # organisation~start of the post name~exact official notice~opened (1/0)
 SEEN={HO(u) for j in jobs if j['v']==1 for u in (j.get('u',''),(j.get('r') or ['',''])[1]) if u}  # official pages already read for a job
+OPENED={HO(p[1]) for p in ORG.values() if p[2]=='1'}
 for j in jobs:
     o=ORG.get(j['o']);k={}
     ok=lambda u,f=0:1 if f or HO(u) in SEEN else 0
@@ -53,6 +54,7 @@ for j in jobs:
     elif r and (j['v']==1 or re.search('official',r[0],re.I)):k['n']=[r[1],1 if j['v']==1 else ok(r[1])]
     elif j.get('u') and re.search(r'\.pdf($|\?)|document-details',j['u'],re.I):k['n']=[j['u'],ok(j['u'])]
     elif o and o[3]:k['n']=[o[3],1,1]  # no exact notice yet: the recruitment page of the same official site
+    if j.get('u') and not re.search(r'\.pdf($|\?)|document-details',j['u'],re.I):k['a']=[j['u'],1 if j['v']==1 else ok(j['u'],HO(j['u']) in OPENED)]
     if k:j['lk']=k
 S=[]
 for i,p in enumerate(R('central.txt')):

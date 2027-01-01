@@ -161,7 +161,7 @@ def linkbox(j, label):
     def tile(c, name, p, sub=''):
         if not p: return f'<span class="lt off"><b>{e(name)}</b><small>{e(sub or T("lkX"))}</small></span>'
         return f'<a class="lt {c}" href="{e(p[0])}" target="_blank" rel="noopener"><b>{e(name)}</b><small>{e(sub or host(p[0]))}{"" if p[1] else " *"}</small></a>'
-    s = k.get('s'); ap = [j['u'], s[1] if s and host(s[0]) == host(j['u']) else 1] if j['u'] and not doc(j['u']) else s if j['m'] == 'online' else None
+    s = k.get('s'); ap = k['a'] if k.get('a') else s if j['m'] == 'online' else None
     A = (None, T('last') + ': ' + dm(j['l'])) if closed(j) else (None, T('lkO')) if j['m'] == 'offline' else (None, T('walkin')) if j['m'] == 'walkin' else (ap, '' if not (ap and j['a'] and j['a'] != 'soon' and j['a'] > TODAY) else T('opens') + ': ' + dm(j['a']))
     n = k.get('n'); r = k.get('r') or s
     h = tile('', T('lkS'), s) + tile('g', T('lkA'), *A) + tile('y', T('lkN'), n, T('lkP') + ': ' + host(n[0]) if n and len(n) > 2 else '') + tile('', T('links')[:-1] if T('links') == 'Results' else T('links'), r, T('lkR') if r else '')
@@ -347,7 +347,7 @@ page('about/', 'About JobAstra and its sources | JobAstra', 'JobAstra is a priva
 page('contact/', 'Contact JobAstra | JobAstra', 'How to reach JobAstra and report a wrong or closed job. JobAstra is a private, independent app, not a government app.', [('Contact', 'contact/')], f'<h1>Contact</h1><p class="nt"><strong>JobAstra is a private, independent app</strong>Made by Nandini Kalita. It is not a government app and does not accept job applications. You always apply on the official site.</p><h2>Reach us</h2><p>Message us here: {out(REPO, "", "JobAstra contact")}. This link is public, so do not share your phone number, documents or any password.</p><h2>Report a wrong or closed job</h2><p>If a job, date or link looks wrong, tell us at the same link and name the job. We check it against the official notice and fix it.</p><section lang="hi-Latn"><h2>Hinglish mein</h2><p style="margin-top:6px">JobAstra ek private app hai, Nandini Kalita ne banaya hai. Yeh sarkari app nahi hai. Koi galti ya band naukri dikhe toh upar diye link par naukri ka naam likhkar batayein. Yahan apna number, kaagaz ya password na daalein.</p></section>')
 # A page for the owner: checks from a phone in India the official sites that did not open from our server. Not in the sitemap.
 import hashlib
-LC = sorted({l.split('|')[1] for l in (R/'data/org.txt').read_text(encoding='utf8').split('\n') if l.strip() and l.split('|')[2] == '0'} | {u for l in LINKS if not l['ok'] for _, u in l['l']})
+LC = sorted({l.split('|')[1] for l in (R/'data/org.txt').read_text(encoding='utf8').split('\n') if l.strip() and l.split('|')[2] == '0'} | {u for l in LINKS if not l['ok'] for _, u in l['l']} | {j['lk']['a'][0] for j in OPEN if j.get('lk', {}).get('a', [0, 1])[1] == 0})
 (DOC/'jaanch').mkdir(exist_ok=True)
 (DOC/'jaanch/index.html').write_text((R/'web/jaanch.html').read_text(encoding='utf8').replace('__L__', json.dumps(LC)).replace('__N__', str(len(LC))).replace('__V__', hashlib.md5(json.dumps(LC).encode()).hexdigest()[:4]), encoding='utf8')
 MAP.insert(0, (SITE, CHECK))

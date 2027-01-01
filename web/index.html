@@ -768,7 +768,7 @@ const dl=a=>`<div class="box"><dl>${a.filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0
 function linkBox(j){
   const k=j.lk||{},shut=j.l&&j.l<TODAY,nm={n:tt(j.t)+', '+tt(j.o),j:j.id},host=u=>new URL(u).hostname.replace(/^www\./,''),doc=u=>/\.pdf($|\?)|document-details/i.test(u);
   const tile=(c,i,name,p,sub)=>p?link(p[0],'lt '+c,`${ic(i)}<span><b>${esc(name)}</b><small>${esc(sub||host(p[0]))}${p[1]?'':' *'}</small></span>`,nm):`<span class="lt off">${ic(i)}<span><b>${esc(name)}</b><small>${esc(sub||t('lkX'))}</small></span></span>`;
-  const ap=j.u&&!doc(j.u)?[j.u,k.s&&host(k.s[0])===host(j.u)?k.s[1]:1]:j.m==='online'&&k.s?k.s:null;
+  const ap=k.a?k.a:j.m==='online'&&k.s?k.s:null;
   const A=shut?[null,t("last")+": "+dm(j.l)]:j.m==='offline'?[null,t('lkO')]:j.m==='walkin'?[null,t('walkin')]:[ap,ap&&isSoon(j)?when(j):''];
   const a=[tile('','globe',t('lkS'),k.s),tile('g','out',t('lkA'),...A),tile('y','doc',t('lkN'),k.n,k.n?.[2]?t('lkP')+': '+host(k.n[0]):''),tile('','links',t('links'),k.r||k.s,k.r||k.s?t('lkR'):'')];
   return `<div class="lks"><h2>${esc(t('lkT'))}</h2><div>${a.join('')}</div>${/ \*<\/small>/.test(a.join(''))?`<p>${esc(t('lkQ'))}</p>`:''}</div>`;
