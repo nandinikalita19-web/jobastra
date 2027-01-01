@@ -1,0 +1,215 @@
+WAPCOS|https://www.wapcos.co.in|https://wapcos.gov.in
+PGIMS Rohtak|https://uhsr.ac.in|https://www.pgimsrohtak.ac.in
+Ladakh (LSSSSB)|https://ladakh.gov.in
+DLSA Shivamogga|https://shivamogga.dcourts.gov.in
+WCD Mancherial|https://mancherial.telangana.gov.in
+Enforcement Directorate (ED)|https://enforcementdirectorate.gov.in
+Ri Bhoi District (DSC)|https://ribhoi.gov.in
+DLSA Banka|https://banka.dcourts.gov.in
+Gujarat (GPSSB)|https://gpssb.gujarat.gov.in
+SVIMS Tirupati|https://svimstpt.ap.nic.in
+CSIR-CIMFR|https://cimfr.nic.in|https://www.cimfr.res.in
+Dhanamanjuri University|https://www.dmu.ac.in|https://dmu.ac.in
+RPCAU Pusa|https://www.rpcau.ac.in
+ICMR Jabalpur|https://www.nirth.res.in
+Andaman (IPA-ALHW)|https://alhw.and.nic.in|https://ipa.nic.in
+District Health Society Vellore|https://vellore.nic.in
+Ludhiana District Court|https://ludhiana.dcourts.gov.in
+Basic Shiksha Office, Deoria|https://deoria.nic.in
+Basic Shiksha Office, Jalaun|https://jalaun.nic.in
+Collector Office, Vadodara|https://vadodara.nic.in
+DLSA Jhajjar|https://jhajjar.dcourts.gov.in
+Uttarakhand (UKMSSB)|https://ukmssb.org
+LIC Housing Finance|https://www.lichousing.com
+Dantewada|https://dantewada.nic.in
+Bijapur|https://bijapur.gov.in
+Narayanpur|https://narayanpur.gov.in
+Jashpur|https://jashpur.nic.in
+NHM Tamil Nadu|https://nhm.tn.gov.in
+Manipur Technical University|https://mtu.ac.in
+NIT Arunachal Pradesh|https://www.nitap.ac.in
+NESAC (ISRO), Umiam|https://nesac.gov.in
+APCRDA|https://crda.ap.gov.in
+RITES Ltd|https://www.rites.com
+BMC Mumbai|https://portal.mcgm.gov.in|https://www.mcgm.gov.in
+Belagavi District Court|https://belagavi.dcourts.gov.in
+Sainik School Chhingchhip|https://sschhingchhip.mizoram.gov.in|https://www.sschhingchhip.in
+NRLM Maharajganj|https://maharajganj.nic.in
+University of Kerala|https://www.keralauniversity.ac.in
+SRTMU Nanded|https://srtmun.ac.in
+Central University of Jharkhand|https://cuj.ac.in
+District Judge, Kamrup (Metro)|https://kamrupmetro.dcourts.gov.in|https://kamrupmetrojudiciary.gov.in
+Bihar Vidhan Sabha|https://vidhansabha.bihar.gov.in
+Homi Bhabha Cancer Hospital|https://tmc.gov.in
+Watershed Uttarakhand|https://wmduk.gov.in
+Forest Office, Latehar|https://latehar.nic.in
+State Bank of India (SBI)|https://sbi.bank.in/web/careers/current-openings
+Goa Housing Board|https://ghb.goa.gov.in|https://housingboard.goa.gov.in
+NIT Agartala|https://www.nita.ac.in
+DLSA Kota|https://kota.dcourts.gov.in
+ZP Amravati|https://zpamravati.gov.in|https://amravati.gov.in
+Krishnagar Govt PTTI|https://nadia.gov.in
+Chennai Metro (CMRL)|https://chennaimetrorail.org
+ICSIL Delhi|https://icsil.in
+Family Court, Damoh|https://damoh.dcourts.gov.in|https://damoh.nic.in
+SI-MET Kerala|https://www.simet.in
+Kerala KPESRB|https://kpesrb.kerala.gov.in
+Armed Forces Tribunal, Guwahati|https://aftdelhi.nic.in|https://aftguwahati.nic.in
+ICAR-CRRI|https://icar-crri.in
+Panjab University|https://puchd.ac.in
+AIIMS Jodhpur|https://www.aiimsjodhpur.edu.in
+AIIMS Rishikesh|https://aiimsrishikesh.edu.in
+AIIMS Patna|https://aiimspatna.edu.in
+AIIMS Bilaspur|https://aiimsbilaspur.edu.in
+AIIMS Rajkot|https://www.aiimsrajkot.edu.in
+AIIMS Bathinda|https://aiimsbathinda.edu.in
+AIIMS Bhopal|https://aiimsbhopal.edu.in
+Canara Bank|https://canarabank.bank.in
+Punjab Agricultural University|https://www.pau.edu
+PMB Andaman|https://pmb.and.nic.in
+Sainik School Chittorgarh|https://www.sschittorgarh.com
+Sikkim High Court|https://hcs.gov.in
+Tripura Sports Department|https://sports.tripura.gov.in
+SLSA Chandigarh|https://chdslsa.gov.in
+Mormugao Port|https://www.mptgoa.gov.in
+Chengalpattu|https://chengalpattu.nic.in
+Deendayal Port Authority (DPA)|https://www.deendayalport.gov.in
+RCF Ltd|https://www.rcfltd.com
+National Seeds Corporation|https://www.indiaseeds.com
+NABARD|https://www.nabard.org
+United India Insurance (UIIC)|https://uiic.co.in
+India Post Payments Bank|https://ippbonline.bank.in|https://www.ippbonline.com
+Kokrajhar|https://kokrajhar.assam.gov.in
+South Salmara|https://southsalmaramankachar.assam.gov.in
+Kamrup|https://kamrup.assam.gov.in
+GMC|https://gmc.assam.gov.in
+Hailakandi|https://hailakandi.assam.gov.in
+Baksa|https://baksa.assam.gov.in
+Charaideo|https://charaideo.assam.gov.in
+Dima Hasao|https://dimahasao.assam.gov.in|https://dimahasao.gov.in
+Golaghat|https://golaghat.assam.gov.in
+Tinsukia|https://tinsukia.assam.gov.in
+Bongaigaon|https://bongaigaon.assam.gov.in
+Murshidabad|https://murshidabad.gov.in
+WB Health|https://www.wbhealth.gov.in
+Gauhati Medical College (GMCH), Microbiology|https://gmchassam.gov.in|https://gmch.assam.gov.in
+Sivaganga|https://sivaganga.nic.in
+Howrah|https://howrah.gov.in
+Purulia|https://purulia.gov.in
+Malda|https://malda.gov.in
+Bhandara|https://bhandara.gov.in
+THSTI Faridabad|https://thsti.res.in
+Banaras Locomotive Works (BLW)|https://blw.indianrailways.gov.in
+ECHS|https://www.echs.gov.in
+Guru Nanak Dev University, Amritsar|https://gndu.ac.in
+National Sanskrit University, Tirupati|https://nsktu.ac.in
+Anand Agricultural University|https://www.aau.in
+Calicut University|https://uoc.ac.in
+College of Art, Delhi|https://colart.delhi.gov.in
+IIT Delhi|https://home.iitd.ac.in
+NIT Silchar|https://www.nits.ac.in
+Gauhati University|https://www.gauhati.ac.in
+Rampur Raza Library|https://razalibrary.gov.in
+ICAR-CTCRI Thiruvananthapuram|https://www.ctcri.org
+CSIR-NML Jamshedpur|https://nml.res.in|https://www.nmlindia.org
+Udupi|https://udupi.nic.in
+Dakshina Kannada|https://dk.nic.in
+Uttarakhand (UKSSSC)|https://sssc.uk.gov.in
+Budgam|https://budgam.nic.in
+Baramulla|https://baramulla.nic.in
+Begusarai|https://begusarai.nic.in
+Jagtial|https://jagtial.telangana.gov.in
+Mahabubabad|https://mahabubabad.telangana.gov.in
+Mulugu|https://mulugu.telangana.gov.in
+Civil Court, Ramgarh|https://ramgarh.dcourts.gov.in
+Raigad District Court|https://raigad.dcourts.gov.in
+Chikkaballapur District Court|https://chikkaballapura.dcourts.gov.in|https://chikkaballapur.dcourts.gov.in
+Mandya District Court|https://mandya.dcourts.gov.in
+Raichur District Court|https://raichur.dcourts.gov.in
+Ministry of Water Resources, Delhi|https://www.jalshakti-dowr.gov.in
+Prisons Department, Mizoram|https://prisons.mizoram.gov.in
+Goa Staff Selection Commission|https://gssc.goa.gov.in
+Karnataka Power (KPTCL)|https://kptcl.karnataka.gov.in
+Kerala High Court|https://hckrecruitment.keralacourts.in|https://highcourt.kerala.gov.in
+ATMA Giridih|https://giridih.nic.in
+Naval Dockyard, Visakhapatnam|https://indiannavy.gov.in
+Animal Husbandry Department, Himachal|https://hpanimalhusbandry.hp.gov.in|https://himachal.nic.in
+CSIR-IMTECH, Chandigarh|https://www.imtech.res.in
+Krishi Vigyan Kendra, Washim|https://washim.gov.in
+Bihar Animal Sciences University (BASU)|https://basu.org.in
+Directorate of Health Services, Meghalaya|https://meghealth.gov.in
+Heavy Water Board, Atomic Energy Department|https://www.hwb.gov.in
+Sindhudurg|https://sindhudurg.gov.in|https://sindhudurg.nic.in
+Kalimpong|https://kalimpong.gov.in
+Thoothukudi|https://thoothukudi.nic.in
+Virudhunagar|https://virudhunagar.nic.in
+PGIMER Chandigarh|https://pgimer.edu.in
+Indian Institute of Science (IISc), Bengaluru|https://iisc.ac.in
+IIIT Delhi|https://iiitd.ac.in
+NIT Andhra Pradesh|https://www.nitandhra.ac.in
+Hemchand Yadav University, Durg|https://www.durguniversity.ac.in
+NIT Warangal|https://nitw.ac.in
+CIHTS Sarnath, Varanasi|https://cihts.ac.in
+SECI (Solar Energy Corporation)|https://www.seci.co.in
+UP Medical Supplies Corporation|https://upmsc.in
+Madras Fertilizers (MFL)|https://madrasfert.co.in|https://www.madrasfert.co.in
+ECIL Hyderabad|https://www.ecil.co.in
+BEL Chennai|https://bel-india.in
+MIDHANI Hyderabad|https://midhani-india.in
+CSIR-CBRI Roorkee|https://cbri.res.in
+HOCL Kochi|https://www.hoclindia.com
+NIOT Chennai|https://www.niot.res.in
+IIFT Delhi|https://www.iift.ac.in|https://www.iift.edu
+ICAR-IASRI, Delhi|https://iasri.icar.gov.in|https://iasri.res.in
+ICMR, Delhi|https://www.icmr.gov.in
+MAHA-Metro, Pune|https://www.mahametro.org|https://www.punemetrorail.org
+GRID-INDIA (bijli)|https://grid-india.in
+NIPER Guwahati|https://niperguwahati.ac.in
+Airports Authority of India (AAI)|https://www.aai.aero
+AI Airport Services (AIASL)|https://www.aiasl.in
+UP Roadways (UPSRTC)|https://upsrtc.up.gov.in
+UP Police (UPPRPB)|https://uppbpb.gov.in
+Western Railway (RRC-WR)|https://www.rrc-wr.com
+Eastern Railway (RRC-ER)|https://www.rrcer.org
+ICAR (ASRB)|https://asrb.gov.in
+Odisha SSC (OSSC)|https://www.ossc.gov.in
+ESIC|https://esic.gov.in
+Himachal (HPRCA)|https://hprca.hp.gov.in
+Oriental Insurance (OICL)|https://www.orientalinsurance.org.in
+NLC India|https://www.nlcindia.in
+Telangana PSC (TGPSC)|https://www.tgpsc.gov.in
+JKSSB|https://www.jkssb.nic.in
+MPPSC|https://mppsc.mp.gov.in
+Indian Navy|https://www.joinindiannavy.gov.in
+NMDC|https://www.nmdc.co.in
+Mazagon Dock Shipbuilders|https://mazagondock.in
+SEBI|https://www.sebi.gov.in
+Madras High Court|https://www.mhc.tn.gov.in
+NCS, Labour Ministry|https://ncs.gov.in
+Maharashtra Motor Vehicle Department|https://transport.maharashtra.gov.in
+Sikkim University|https://cus.ac.in
+Mizoram PSC|https://mpsc.mizoram.gov.in
+APPSC|https://psc.ap.gov.in
+BPSC|https://bpsc.bihar.gov.in
+BARC|https://www.barc.gov.in
+TNPSC|https://www.tnpsc.gov.in
+Indian Statistical Institute (ISI)|https://www.isical.ac.in
+Bal Bharati Public School, Noida|https://bbpsnoida.balbharati.org
+Assam Rifles|https://assamrifles.gov.in|https://www.assamrifles.gov.in
+CSIR-NEIST, Jorhat|https://neist.res.in
+NEEPCO|https://neepco.co.in
+Indian Air Force|https://iafrecruitment.edcil.co.in
+Agnipath Vayu|https://agnipathvayu.cdac.in
+NHM Assam|https://nhm.assam.gov.in
+ARIAS Society|https://www.arias.in
+Dibrugarh University|https://dibru.ac.in
+MSSV Nagaon|https://mssv.ac.in
+OSSSC|https://www.osssc.gov.in
+Odisha PSC|https://opsc.gov.in
+West Bengal PSC|https://psc.wb.gov.in
+WB Police (WBPRB)|https://prb.wb.gov.in
+DSSSB|https://dsssb.delhi.gov.in
+Chhattisgarh Vyapam|https://vyapamcg.cgstate.gov.in
+KEA Karnataka|https://cetonline.karnataka.gov.in/kea
+NaBFID|https://nabfid.org
+HSSC|https://hssc.gov.in

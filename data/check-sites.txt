@@ -1,0 +1,128 @@
+# Sites from the owner's list of 170. Number, name, address
+1 Naukri|https://www.naukri.com
+2 Indeed|https://in.indeed.com
+3 LinkedIn Jobs|https://www.linkedin.com/jobs
+4 Foundit|https://www.foundit.in
+7 Apna|https://apna.co
+8 WorkIndia|https://www.workindia.in
+9 Freshersworld|https://www.freshersworld.com
+10 PlacementIndia|https://www.placementindia.com
+11 Quikr Jobs|https://www.quikr.com/jobs
+12 CareerAge|https://www.careerage.com
+13 Glassdoor|https://www.glassdoor.co.in
+14 CareerJet|https://www.careerjet.co.in
+15 Jooble|https://in.jooble.org
+16 Jora|https://in.jora.com
+17 Adzuna|https://www.adzuna.in
+18 GrabJobs|https://grabjobs.co
+19 Jobrapido|https://in.jobrapido.com
+20 SimplyHired|https://www.simplyhired.com
+21 CareerBuilder|https://www.careerbuilder.com
+22 Hirect|https://www.hirect.in
+23 Youth4work|https://www.youth4work.com
+24 Firstnaukri|https://www.firstnaukri.com
+25 Job Hai|https://www.jobhai.com
+26 Employment News|https://employmentnews.gov.in
+27 National Career Service|https://www.ncs.gov.in
+32 SBI Careers|https://sbi.co.in/web/careers
+36 DRDO|https://www.drdo.gov.in
+39 Indian Air Force|https://indianairforce.nic.in
+42 FCI|https://fci.gov.in
+43 ESIC|https://www.esic.gov.in
+44 EPFO|https://www.epfindia.gov.in
+46 BARC|https://www.barc.gov.in
+47 CSIR|https://www.csir.res.in
+48 ICMR|https://www.icmr.gov.in
+49 BHEL|https://www.bhel.com
+50 ONGC|https://ongcindia.com
+51 Sarkari Result|https://www.sarkariresult.com
+52 FreeJobAlert|https://www.freejobalert.com
+53 Sarkari Naukri|https://www.sarkarinaukri.com
+54 Sarkari Exam|https://www.sarkariexam.com
+55 Result Bharat|https://www.resultbharat.com
+56 Jagran Josh|https://www.jagranjosh.com
+57 Adda247|https://www.adda247.com
+58 Testbook|https://testbook.com
+59 Career Power|https://www.careerpower.in
+60 Career India|https://www.careerindia.com
+61 Careers360|https://www.careers360.com
+62 Shiksha|https://www.shiksha.com
+63 Drishti IAS|https://www.drishtiias.com
+64 IndiaBix|https://www.indiabix.com
+65 Examrace|https://www.examrace.com
+66 StudyCafe|https://www.studycafe.in
+67 BankersAdda|https://www.bankersadda.com
+68 Oliveboard|https://www.oliveboard.in
+69 Guidely|https://guidely.in
+70 ixamBee|https://www.ixambee.com
+71 The Hindu|https://www.thehindu.com
+72 The Indian Express|https://indianexpress.com
+73 Times of India|https://timesofindia.indiatimes.com
+74 Hindustan Times|https://www.hindustantimes.com
+75 Economic Times|https://economictimes.indiatimes.com
+76 Business Standard|https://www.business-standard.com
+77 Mint|https://www.livemint.com
+78 The Telegraph|https://www.telegraphindia.com
+79 Deccan Herald|https://www.deccanherald.com
+80 The New Indian Express|https://www.newindianexpress.com
+81 The Tribune|https://www.tribuneindia.com
+82 The Statesman|https://www.thestatesman.com
+83 The Pioneer|https://www.dailypioneer.com
+84 Dainik Jagran|https://www.jagran.com
+85 Amar Ujala|https://www.amarujala.com
+86 Dainik Bhaskar|https://www.bhaskar.com
+87 Hindustan|https://www.livehindustan.com
+88 Rajasthan Patrika|https://www.patrika.com
+89 Prabhat Khabar|https://www.prabhatkhabar.com
+90 Navbharat Times|https://navbharattimes.indiatimes.com
+91 ABP News|https://www.abplive.com
+92 NDTV|https://www.ndtv.com
+93 India Today|https://www.indiatoday.in
+94 News18|https://www.news18.com
+95 Zee News|https://zeenews.india.com
+96 DD News|https://ddnews.gov.in
+97 ANI|https://www.aninews.in
+98 PTI|https://www.ptinews.com
+99 BBC Hindi|https://www.bbc.com/hindi
+100 The Wire|https://thewire.in
+101 The Assam Tribune|https://assamtribune.com
+102 Asomiya Pratidin|https://www.asomiyapratidin.in
+103 Pratidin Time|https://www.pratidintime.com
+104 News Live|https://newslivetv.com
+105 Northeast Now|https://nenow.in
+106 Sentinel Assam|https://www.sentinelassam.com
+107 G Plus|https://www.guwahatiplus.com
+108 DY365|https://dy365.in
+109 Prag News|https://pragnews.com
+110 EastMojo|https://www.eastmojo.com
+111 The Shillong Times|https://theshillongtimes.com
+112 Nagaland Post|https://nagalandpost.com
+113 Morung Express|https://morungexpress.com
+114 Arunachal Times|https://arunachaltimes.in
+115 Eastern Sentinel|https://easternsentinel.in
+116 Mizoram Post|https://themizorampost.com
+117 Tripura Times|https://tripuratimes.com
+118 The Sangai Express|https://e-pao.net
+119 Meghalaya Monitor|https://meghalayamonitor.com
+120 North East Live|https://northeastlivetv.com
+123 Meghalaya PSC|https://mpsc.nic.in
+151 Upwork|https://www.upwork.com
+152 Fiverr|https://www.fiverr.com
+153 Freelancer|https://www.freelancer.com
+154 Truelancer|https://www.truelancer.com
+155 Toptal|https://www.toptal.com
+156 FlexJobs|https://www.flexjobs.com
+157 Remote OK|https://remoteok.com
+158 We Work Remotely|https://weworkremotely.com
+159 Remotive|https://remotive.com
+160 Wellfound|https://wellfound.com
+161 Himalayas|https://himalayas.app
+162 Working Nomads|https://www.workingnomads.com
+163 Jobspresso|https://jobspresso.co
+164 Arc|https://arc.dev
+165 Turing|https://www.turing.com
+166 Dice|https://www.dice.com
+167 PeoplePerHour|https://www.peopleperhour.com
+168 Guru|https://www.guru.com
+169 Remote.co|https://remote.co
+170 Jobbatical|https://www.jobbatical.com

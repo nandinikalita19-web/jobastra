@@ -1,0 +1,57 @@
+// JobAstra link check. Run by hand from GitHub Actions ("Check links").
+// Opens the home page of every site in the list once, obeying its robots.txt, and writes down whether it opened,
+// where it landed, its title, and the links on it that lead to recruitment, notice or result pages.
+// It reads nothing behind a login and tries nothing again when a site says no.
+import { readFile, writeFile } from 'node:fs/promises';
+
+const UA = 'JobAstraBot/1.0 (+https://github.com/nandinikalita19-web/jobastra)';
+const ROWS = (await readFile(process.argv[2], 'utf8')).split('\n').filter(l => l.trim() && l[0] !== '#').map(l => { const [n, ...u] = l.trim().split('|'); return { n, u }; });
+const txt = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+async function get(url, ms) {
+  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(ms) });
+  return { s: r.status, t: await r.text(), u: r.url };
+}
+async function allowed(url) { // rules for "*" or for this bot; the longest match wins
+  const o = new URL(url); let rules = [], mine = false, ag = false, r;
+  try { r = await get(o.origin + '/robots.txt', 15000); } catch { return true; } // the page itself will show whether the site is down
+  if (r.s >= 400 || /<html/i.test(r.t)) return true;
+  for (const raw of r.t.split(/\r?\n/)) {
+    const m = raw.replace(/#.*/, '').match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2];
+    if (k === 'user-agent') { if (!ag) mine = false; ag = true; if (v === '*' || /jobastrabot/i.test(v)) mine = true; }
+    else { ag = false; if (mine && v && (k === 'allow' || k === 'disallow')) rules.push([k === 'allow', v]); }
+  }
+  const p = o.pathname + o.search; let b = [true, ''];
+  for (const [ok, x] of rules) { const re = new RegExp('^' + x.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')); if (re.test(p) && x.length >= b[1].length) b = [ok, x]; }
+  return b[0];
+}
+const GROUP = [['result', /result|merit|select(ion)? list|परिणाम/i], ['jobs', /recruit|career|vacanc|advertis|\bjobs?\b|opportunit|engagement|भर्ती|विज्ञापन/i], ['notice', /notice|notification|what'?s new|latest|announce|सूचना/i]];
+function find(html, base) {
+  const out = { result: [], jobs: [], notice: [] }, seen = new Set(), re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi; let m;
+  while ((m = re.exec(html))) {
+    const h = m[1].match(/href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i), raw = h && (h[2] ?? h[3] ?? h[4]);
+    if (!raw || /^(#|javascript:|mailto:|tel:)/i.test(raw.trim())) continue;
+    let u; try { u = new URL(raw.trim().replace(/&amp;/g, '&'), base).href; } catch { continue; }
+    const t = (txt(m[2]) || (m[1].match(/title\s*=\s*"([^"]*)"/i) || [])[1] || '').slice(0, 90); if (!t || seen.has(u)) continue;
+    const g = GROUP.find(([, r]) => r.test(t) || r.test(decodeURI2(new URL(u).pathname))); if (!g || out[g[0]].length >= 7) continue;
+    seen.add(u); out[g[0]].push([t, u]);
+  }
+  return out;
+}
+function decodeURI2(s) { try { return decodeURIComponent(s); } catch { return s; } }
+async function check(row) {
+  const tries = [];
+  for (const url of row.u) {
+    try {
+      if (!await allowed(url)) { tries.push({ url, why: 'robots.txt says no' }); continue; }
+      const r = await get(url, 30000), title = txt((r.t.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 160);
+      tries.push({ url, s: r.s, to: r.u, title, kb: Math.round(r.t.length / 1024) });
+      if (r.s < 400) return { n: row.n, ok: 1, url, to: r.u, title, tries, ...find(r.t, r.u) };
+    } catch (e) { tries.push({ url, why: String(e.cause?.code || e.cause?.message || e.message).slice(0, 80) }); }
+  }
+  return { n: row.n, ok: 0, tries };
+}
+const out = []; let i = 0;
+await Promise.all(Array.from({ length: 12 }, async () => { while (i < ROWS.length) { const k = i++; out[k] = await check(ROWS[k]); } }));
+await writeFile(process.argv[3], JSON.stringify(out, null, 1));
+console.log(out.filter(x => x.ok).length, 'of', out.length, 'opened');
