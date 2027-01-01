@@ -1,19 +1,26 @@
 name: Check links
-on: workflow_dispatch   # by hand only
+on:   # by hand only
+  workflow_dispatch:
+    inputs:
+      what: { type: choice, options: [sites, pages], default: sites }
 permissions:
   contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/linkcheck.mjs data/check-orgs.txt /tmp/orgs.json && node scripts/linkcheck.mjs data/check-sites.txt /tmp/sites.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - if: inputs.what != 'pages'
+        run: node scripts/linkcheck.mjs data/check-orgs.txt /tmp/orgs.json && node scripts/linkcheck.mjs data/check-sites.txt /tmp/sites.json
+      - if: inputs.what == 'pages'
+        run: node scripts/linkcheck.mjs data/check-pages.txt /tmp/pages.json text
       - name: Save the report on its own branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout --orphan link-report && git rm -rfq . && cp /tmp/orgs.json /tmp/sites.json . && git add orgs.json sites.json
+          git checkout --orphan link-report && git rm -rfq . && cp /tmp/*.json . && git add *.json
           git commit -qm 'Link report' && git push -f origin link-report

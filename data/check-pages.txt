@@ -1,0 +1,80 @@
+# Exact notice pages to read before a job is added or its link is shown. Name, address
+Geedam|https://dantewada.nic.in/notice/%e0%a4%9c%e0%a4%a8%e0%a4%aa%e0%a4%a6-%e0%a4%aa%e0%a4%82%e0%a4%9a%e0%a4%be%e0%a4%af%e0%a4%a4-%e0%a4%97%e0%a5%80%e0%a4%a6%e0%a4%ae-%e0%a4%9c%e0%a4%bf%e0%a4%b2%e0%a4%be-%e0%a4%a6%e0%a4%a8%e0%a5%8d/
+Kuakonda|https://dantewada.nic.in/notice/%e0%a4%9c%e0%a4%a8%e0%a4%aa%e0%a4%a6-%e0%a4%aa%e0%a4%82%e0%a4%9a%e0%a4%be%e0%a4%af%e0%a4%a4-%e0%a4%95%e0%a5%81%e0%a4%86%e0%a4%95%e0%a5%8b%e0%a4%a3%e0%a5%8d%e0%a4%a1%e0%a4%be-%e0%a4%9c%e0%a4%bf/
+Bijapur CMHO|https://bijapur.gov.in/notice/%e0%a4%95%e0%a4%be%e0%a4%b0%e0%a5%8d%e0%a4%af%e0%a4%be%e0%a4%b2%e0%a4%af-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%8d%e0%a4%af-%e0%a4%9a%e0%a4%bf%e0%a4%95%e0%a4%bf%e0%a4%a4%e0%a5%8d%e0%a4%b8%e0%a4%be-207/
+Orchha|https://narayanpur.gov.in/notice/%e0%a4%95%e0%a4%be%e0%a4%b0%e0%a5%8d%e0%a4%af%e0%a4%be%e0%a4%b2%e0%a4%af-%e0%a4%9c%e0%a4%a8%e0%a4%aa%e0%a4%a6-%e0%a4%aa%e0%a4%82%e0%a4%9a%e0%a4%be%e0%a4%af%e0%a4%a4-%e0%a4%93%e0%a4%b0%e0%a4%9b-3/
+Maharajganj NRLM|https://cdn.s3waas.gov.in/s3eecca5b6365d9607ee5a9d336962c534/uploads/2026/12/17982713084570.pdf
+Maharajganj NRLM page|https://maharajganj.nic.in/notice/recruitment-notice-under-office-of-state-rural-livelihood-mission-maharajganj-2/
+Ri Bhoi|https://ribhoi.gov.in/notice/online-applications-are-invited-from-permanent-residents-of-ri-bhoi-district-who-are-desirous-to-apply-as-per-the-terms-and-conditions-in-the-advertisement-for-filling-up-the-vacancies/
+Vellore|https://vellore.nic.in/notice/department-of-public-health-preventive-medicine-national-health-mission-vellore-district-recruitment-of-various-vaccancies-on-contract-basis-under-district-health-society-4/
+Budgam extension|https://cdn.s3waas.gov.in/s31141938ba2c2b13f5505d7c424ebae5f/uploads/2027/01/17987774777058.pdf
+Budgam advert|https://cdn.s3waas.gov.in/s31141938ba2c2b13f5505d7c424ebae5f/uploads/2026/12/17969777664228.pdf
+Meghalaya nurse|https://meghealth.gov.in/news/2026-12-16-HSM-NS-Contractual-10-26-50620-ADVERTISEMENT%20CONTRACTUAL%20STAFF%20NURSE.pdf
+CBRI technician|https://cbri.res.in/hi/%e0%a4%b5%e0%a4%bf%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%aa%e0%a4%a8-%e0%a4%b8%e0%a4%82%e0%a4%96%e0%a5%8d%e0%a4%af%e0%a4%be-csir-cbri-04-2026-%e0%a4%a4%e0%a4%95%e0%a4%a8%e0%a5%80%e0%a4%b6/
+CBRI MTS|https://cbri.res.in/hi/%e0%a4%b5%e0%a4%bf%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%aa%e0%a4%a8-%e0%a4%b8%e0%a4%82%e0%a4%96%e0%a5%8d%e0%a4%af%e0%a4%be-csir-cbri-03-2026-%e0%a4%ae%e0%a4%b2%e0%a5%8d%e0%a4%9f%e0%a5%80/
+NIPER|https://niperguwahati.ac.in/permanent_recruitment.html
+Belagavi page|https://belagavi.dcourts.gov.in/online-application-for-the-recruitment-of-stenographer-grade-iii-typist-typist-copiest-process-server-peon-2026/
+Belagavi peon|https://cdnbbsr.s3waas.gov.in/s3ec01a74c3bae3e13616104c1b25f9da1/uploads/2026/12/2026122273.pdf
+Belagavi typist|https://cdnbbsr.s3waas.gov.in/s3ec01a74c3bae3e13616104c1b25f9da1/uploads/2026/12/2026122233.pdf
+Belagavi process server|https://cdnbbsr.s3waas.gov.in/s3ec01a74c3bae3e13616104c1b25f9da1/uploads/2026/12/2026122250.pdf
+Belagavi typist copyist|https://cdnbbsr.s3waas.gov.in/s3ec01a74c3bae3e13616104c1b25f9da1/uploads/2026/12/2026122232.pdf
+Chikkaballapur|https://chikkaballapur.dcourts.gov.in/recruitment-notification-no-adm-01-2026-for-the-post-of-stenographer-grade-iii-typist-typist-copyist-process-servers-and-peons/
+Mancherial PwD|https://mancherial.telangana.gov.in/notification-for-filling-up-the-backlog-vacancies-under-pwds/
+Mancherial anganwadi|https://mancherial.telangana.gov.in/notice/anganwadi-teacher-and-helper-notification-vacant-list-with-category-mancherial-district/
+Mahabubabad PwD|https://mahabubabad.telangana.gov.in/notice/recruitment-notification-for-backlog-vacancies-for-persons-with-disabilities-pwds-2026-2027/
+Jagtial PwD|https://jagtial.telangana.gov.in/notice/special-recruitment-drive-for-filling-up-of-backlog-vacancies-meant-for-persons-with-disabilities/
+Latehar|https://latehar.nic.in/notice/notice-regarding-recruitment-under-the-divisional-forest-office-latehar-2/
+Kamrup court|https://cdnbbsr.s3waas.gov.in/s3ec0120479c788fb27378c2c99eadcf20/uploads/2026/12/2026122380.pdf
+Malda medical|https://malda.gov.in/notice/notice-for-recruitment-to-the-various-post-under-office-of-the-principal-malda-medical-college-malda/
+Krishnagar|https://nadia.gov.in/notice/vacancy-notification-engagement-of-guest-lecturer-teacher-and-karmabandhu-at-krishnagar-govt-p-t-t-i-on-a-purely-temporary-basis/
+Sivaganga|https://sivaganga.nic.in/notice/applications-are-invited-for-various-posts-on-a-contract-basis-under-the-national-health-mission-nhm-scheme-in-sivaganga-district-under-the-control-of-the-district-siddha-medical-officer/
+Chengalpattu|https://chengalpattu.nic.in/notice/applications-are-invited-for-the-post-of-social-worker-cum-counsellor-at-govt-special-home-in-chengalpattu-district/
+Murshidabad 19|https://murshidabad.gov.in/notice/recruitment-notice-19/
+Murshidabad NHM|https://murshidabad.gov.in/notice/recruitment-notice-for-different-post-under-rbsk-nhm-muhm/
+MH driver pdf|https://transport.maharashtra.gov.in/Site/Upload/GR/Vehicle-Driver-Recruitment-Advertisement-2026.pdf
+NIT Silchar PA|https://www.nits.ac.in/storage/CareerDocument/Career_6b2d0234d557e.pdf
+Virudhunagar|https://virudhunagar.nic.in/notice/applications-are-invited-for-contract-based-ayush-medical-officer-staff-in-virudhunagar-district-under-national-health-mission-nhm/
+CGSSB|https://cgssb.cgstate.gov.in/uploads/pdfs/1798548105154-99491880.pdf
+CGSSB home|https://cgssb.cgstate.gov.in/
+WBPSC SI|https://psc.wb.gov.in/Download?param1=Ad_20261231200815_Detailed_Advt_09-2026_SI_of_Schools.pdf&param2=advertisement
+MPPSC mining|https://mppsc.mp.gov.in/uploads/advertisement/Advt__Mining_Inspector__2027_Dated_30_12_2026.pdf
+KEA MVI|https://cetonline.karnataka.gov.in/keawebentry456/rtokk2026/Notification_KKkannada.pdf
+WBPRB|https://prb.wb.gov.in/uploads/recruitment/179863425656807.pdf
+OPSC|https://opsc.gov.in/wp-content/uploads/2026/12/172627_OCS26_Advt.pdf
+OPSC advert page|https://opsc.gov.in/advertisement/
+DSSSB notice|https://dsssb.delhi.gov.in/dsssb/vacancy-noticeadvertisement-no-072026-0
+MHRB|https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job248-doc-1.pdf
+ARIAS|https://www.arias.in/download/SWIFT/Dec2026/Web%20Version-Recruitment%20Notice%20(Walk%20In%20Interview)-SWIFT_JE_signed.pdf
+Bongaigaon|https://bongaigaon.assam.gov.in/sites/default/files/public_utility/x3715/bongaigaon/assets/2026/12/v2-bg6n2w/New%20Doc%2012-29-2026%2016.00-compressed.pdf
+SCPS|https://scps.assam.gov.in/
+HSSC notice|https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cde0490a004a/advertisements
+HSSC|https://www.hssc.gov.in/
+HSSC apply|https://adv052027.hryssc.com
+NaBFID careers|https://nabfid.org/careers
+AIIMS Jodhpur|https://aiimsjodhpur.edu.in/
+AIIMS Jodhpur www|https://www.aiimsjodhpur.edu.in/
+Mormugao Port|https://mptgoa.gov.in/
+Mormugao Port 2|https://www.mptgoa.com/
+Rampur Raza|https://www.razalibrary.gov.in/
+Rampur Raza 2|https://rrl.gov.in/
+IASRI|https://iasri.icar.gov.in/
+IASRI 2|https://www.iasri.res.in/
+SBI|https://sbi.bank.in/web/careers
+SBI current|https://sbi.bank.in/web/careers/current-openings
+PMB Andaman|https://pmb.andaman.gov.in/
+Andaman|https://www.andaman.gov.in/
+ALHW|https://alhw.gov.in/
+Sainik Chhingchhip|https://sschhingchhip.mizoram.gov.in/
+Damoh|https://damoh.dcourts.gov.in/
+SLSA Chandigarh|https://slsachandigarh.gov.in/
+Tripura Sports|https://tripurasports.gov.in/
+Tripura yas|https://yas.tripura.gov.in/
+AFT|https://www.aftdelhi.nic.in/
+NABARD careers|https://www.nabard.org/careers-notices1.aspx?cid=693&id=26
+Canara careers|https://canarabank.bank.in/pages/Recruitment
+UPMSCL|https://upmsc.in/
+ICSIL|https://icsil.in/
+AAI careers|https://www.aai.aero/en/careers/recruitment
+Meghalaya PSC|https://mpsc.nic.in/
+Meghalaya PSC 2|https://mpsc.meghalaya.gov.in/
+CMAAA|https://cmaaa.assam.gov.in/
